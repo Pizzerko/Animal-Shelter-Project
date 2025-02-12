@@ -8,7 +8,7 @@ An online U-Fund system built in Java **21** and ___ _replace with other platfor
 - Anthony Jayson
 - Benson Zhou
 - Boya Li
-- MEMBER4
+- Jimmy Li
 
 
 ## Prerequisites
