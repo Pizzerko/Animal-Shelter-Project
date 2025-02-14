@@ -1,0 +1,40 @@
+package com.ufund.api.ufundapi.model;
+import java.util.logging.Logger;
+
+import com.fasterxml.jackson.annotation.JsonProperty;
+public class Need {
+    static final String STRING_FORMAT = "Cupboard [id=%d, name=%s]";
+
+    @JsonProperty("quantity") private int quantity;
+    @JsonProperty("cost") private int cost;
+    @JsonProperty("name") private String name;
+
+    public Need(@JsonProperty("name") String name, @JsonProperty("quantity") int quantity, @JsonProperty("cost") int cost) {
+        this.quantity = quantity;
+        this.name = name;
+        this.cost = cost;
+    }
+
+    public int getCost() {
+        return cost;
+    }
+    public int getQuantity() {
+        return quantity;
+    }
+    public String getName() {
+        return name;
+    }
+    public void setCost(int cost) {
+        this.cost = cost;
+    }
+    public void setName(String name) {
+        this.name = name;
+    }
+    public void setQuantity(int quantity) {
+        this.quantity = quantity;
+    }
+    @Override
+    public String toString() {
+        return String.format(STRING_FORMAT,name, quantity, cost);
+    }
+}

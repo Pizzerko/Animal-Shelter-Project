@@ -13,6 +13,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import com.ufund.api.ufundapi.model.Cupboard;
+import com.ufund.api.ufundapi.model.Need;
 
 /**
  * Implements the functionality for JSON file-based peristance for Heroes
@@ -25,7 +26,7 @@ import com.ufund.api.ufundapi.model.Cupboard;
 @Component
 public class CupboardFileDAO implements CupboardDAO {
     private static final Logger LOG = Logger.getLogger(CupboardFileDAO.class.getName());
-    Map<Integer,Cupboard> heroes;   // Provides a local cache of the hero objects
+    Map<String,Need> needs;   // Provides a local cache of the hero objects
                                 // so that we don't need to read from the file
                                 // each time
     private ObjectMapper objectMapper;  // Provides conversion between Cupboard
@@ -174,14 +175,14 @@ public class CupboardFileDAO implements CupboardDAO {
     ** {@inheritDoc}
      */
     @Override
-    public Cupboard createHero(Cupboard hero) throws IOException {
-        synchronized(heroes) {
+    public Need createNeed(Need need) throws IOException {
+        synchronized(needs) {
             // We create a new hero object because the id field is immutable
             // and we need to assign the next unique id
-            Cupboard newHero = new Cupboard(nextId(),hero.getName());
-            heroes.put(newHero.getId(),newHero);
+            Need newNeed = new Need(need.getName(), need.getQuantity(), need.getCost());
+            needs.put(newNeed.getName(),need);
             save(); // may throw an IOException
-            return newHero;
+            return newNeed;
         }
     }
 

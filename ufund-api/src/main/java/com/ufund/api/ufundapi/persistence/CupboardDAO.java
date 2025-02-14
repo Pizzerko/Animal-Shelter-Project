@@ -2,6 +2,7 @@ package com.ufund.api.ufundapi.persistence;
 
 import java.io.IOException;
 import com.ufund.api.ufundapi.model.Cupboard;
+import com.ufund.api.ufundapi.model.Need;
 
 /**
  * Defines the interface for Cupboard object persistence
@@ -53,7 +54,7 @@ public interface CupboardDAO {
      * 
      * @throws IOException if an issue with underlying storage
      */
-    Cupboard createCupboard(Cupboard Cupboard) throws IOException;
+    Need createNeed(Need need) throws IOException;
 
     /**
      * Updates and saves a {@linkplain Cupboard Cupboard}
