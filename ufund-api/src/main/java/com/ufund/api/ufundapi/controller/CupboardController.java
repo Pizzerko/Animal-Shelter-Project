@@ -18,7 +18,7 @@ import java.util.logging.Logger;
 
 import com.ufund.api.ufundapi.persistence.CupboardDAO;
 import com.ufund.api.ufundapi.model.Cupboard;
-
+import com.ufund.api.ufundapi.model.Need;
 
 /**
  * Handles the REST API requests for the Cupboard resource
@@ -33,17 +33,17 @@ import com.ufund.api.ufundapi.model.Cupboard;
  @RequestMapping("heroes")
  public class CupboardController {
      private static final Logger LOG = Logger.getLogger(CupboardController.class.getName());
-     private CupboardDAO heroDao;
+     private CupboardDAO cupboardDao;
  
      /**
       * Creates a REST API controller to reponds to requests
       * 
-      * @param heroDao The {@link CupboardDAO Cupboard Data Access Object} to perform CRUD operations
+      * @param cupboardDao The {@link CupboardDAO Cupboard Data Access Object} to perform CRUD operations
       * <br>
       * This dependency is injected by the Spring Framework
       */
-     public CupboardController(CupboardDAO heroDao) {
-         this.heroDao = heroDao;
+     public CupboardController(CupboardDAO cupboardDAO) {
+         this.cupboardDao = cupboardDAO;
      }
  
      /**
@@ -94,26 +94,26 @@ import com.ufund.api.ufundapi.model.Cupboard;
      }
  
      /**
-      * Responds to the GET request for all {@linkplain Cupboard heroes} whose name contains
+      * Responds to the GET request for all {@linkplain Need needs} whose name contains
       * the text in name
       * 
-      * @param name The name parameter which contains the text used to find the {@link Cupboard heroes}
+      * @param name The name parameter which contains the text used to find the {@link Need needs}
       * 
-      * @return ResponseEntity with array of {@link Cupboard hero} objects (may be empty) and
+      * @return ResponseEntity with array of {@link Need needs} objects (may be empty) and
       * HTTP status of OK<br>
       * ResponseEntity with HTTP status of INTERNAL_SERVER_ERROR otherwise
       * <p>
-      * Example: Find all heroes that contain the text "ma"
-      * GET http://localhost:8080/heroes/?name=ma
+      * Example: Find all needs that contain the text "paper"
+      * GET http://localhost:8080/heroes/?name=paper
       */
      @GetMapping("/")
-     public ResponseEntity<Cupboard[]> searchHeroes(@RequestParam String name) {
+     public ResponseEntity<Need[]> searchNeeds(@RequestParam String name) {
          LOG.info("GET /heroes/?name="+name);
  
          // Replace below with your implementation
          try {
-             Cupboard[] heroes = heroDao.findHeroes(name);
-             return new ResponseEntity<Cupboard[]>(heroes,HttpStatus.OK);
+             Need[] needs = cupboardDao.findNeeds(name);
+             return new ResponseEntity<Need[]>(needs,HttpStatus.OK);
          }
          catch(IOException e) {
              LOG.log(Level.SEVERE,e.getLocalizedMessage());

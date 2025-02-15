@@ -20,15 +20,15 @@ public interface CupboardDAO {
     Cupboard[] getCupboardes() throws IOException;
 
     /**
-     * Finds all {@linkplain Cupboard Cupboardes} whose name contains the given text
+     * Finds all {@linkplain Need needs} whose name contains the given text
      * 
      * @param containsText The text to match against
      * 
-     * @return An array of {@link Cupboard Cupboardes} whose nemes contains the given text, may be empty
+     * @return An array of {@link Need needs} whose nemes contains the given text, may be empty
      * 
      * @throws IOException if an issue with underlying storage
      */
-    Cupboard[] findCupboardes(String containsText) throws IOException;
+    Need[] findNeeds(String containsText) throws IOException;
 
     /**
      * Retrieves a {@linkplain Cupboard Cupboard} with the given id

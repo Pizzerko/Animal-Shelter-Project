@@ -52,6 +52,10 @@ public class Cupboard {
      */
     public String getName() {return name;}
 
+    /**
+     * Retrieves the name of the Need
+     * @return The name of the Need
+     */
     public Need[] getNeed() {
         return need;
     }

@@ -26,7 +26,7 @@ import com.ufund.api.ufundapi.model.Need;
 @Component
 public class CupboardFileDAO implements CupboardDAO {
     private static final Logger LOG = Logger.getLogger(CupboardFileDAO.class.getName());
-    Map<String,Need> needs;   // Provides a local cache of the hero objects
+    Map<Integer,Cupboard> cupboards;   // Provides a local cache of the hero objects
                                 // so that we don't need to read from the file
                                 // each time
     private ObjectMapper objectMapper;  // Provides conversion between Cupboard
@@ -65,8 +65,9 @@ public class CupboardFileDAO implements CupboardDAO {
      * 
      * @return  The array of {@link Cupboard heroes}, may be empty
      */
-    private Cupboard[] getHeroesArray() {
-        return getHeroesArray(null);
+    private Need[] getNeedsArray() {
+        // originally named getHeroesArray, renamed to getNeedsArray
+        return getNeedsArray(null);
     }
 
     /**
@@ -78,7 +79,8 @@ public class CupboardFileDAO implements CupboardDAO {
      * 
      * @return  The array of {@link Cupboard heroes}, may be empty
      */
-    private Cupboard[] getHeroesArray(String containsText) { // if containsText == null, no filter
+    private Need[] getNeedsArray(String containsText) { // if containsText == null, no filter
+        // originally named getHeroesArray, renamed to getNeedsArray
         ArrayList<Cupboard> heroArrayList = new ArrayList<>();
 
         for (Cupboard hero : heroes.values()) {
@@ -152,9 +154,9 @@ public class CupboardFileDAO implements CupboardDAO {
     ** {@inheritDoc}
      */
     @Override
-    public Cupboard[] findHeroes(String containsText) {
-        synchronized(heroes) {
-            return getHeroesArray(containsText);
+    public Need[] findNeeds(String containsText) {
+        synchronized(cupboards) {
+            return getNeedsArray(containsText);
         }
     }
 
@@ -175,14 +177,14 @@ public class CupboardFileDAO implements CupboardDAO {
     ** {@inheritDoc}
      */
     @Override
-    public Need createNeed(Need need) throws IOException {
-        synchronized(needs) {
+    public Cupboard createHero(Cupboard hero) throws IOException {
+        synchronized(heroes) {
             // We create a new hero object because the id field is immutable
             // and we need to assign the next unique id
-            Need newNeed = new Need(need.getName(), need.getQuantity(), need.getCost());
-            needs.put(newNeed.getName(),need);
+            Cupboard newHero = new Cupboard(nextId(),hero.getName());
+            heroes.put(newHero.getId(),newHero);
             save(); // may throw an IOException
-            return newNeed;
+            return newHero;
         }
     }
 
