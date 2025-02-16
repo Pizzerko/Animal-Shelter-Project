@@ -73,9 +73,9 @@ import com.ufund.api.ufundapi.model.Need;
      }
  
      /**
-      * Responds to the GET request for all {@linkplain Cupboard heroes}
+      * Responds to the GET request for all {@linkplain Need needs}
       * 
-      * @return ResponseEntity with array of {@link Cupboard hero} objects (may be empty) and
+      * @return ResponseEntity with array of {@link Need need} objects (may be empty) and
       * HTTP status of OK<br>
       * ResponseEntity with HTTP status of INTERNAL_SERVER_ERROR otherwise
       */
