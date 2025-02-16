@@ -26,7 +26,7 @@ import com.ufund.api.ufundapi.model.Need;
 @Component
 public class CupboardFileDAO implements CupboardDAO {
     private static final Logger LOG = Logger.getLogger(CupboardFileDAO.class.getName());
-    Map<Integer,Cupboard> cupboards;   // Provides a local cache of the hero objects
+    Map<Integer,Need> cupboards;   // Provides a local cache of the hero objects
                                 // so that we don't need to read from the file
                                 // each time
     private ObjectMapper objectMapper;  // Provides conversion between Cupboard
@@ -81,15 +81,15 @@ public class CupboardFileDAO implements CupboardDAO {
      */
     private Need[] getNeedsArray(String containsText) { // if containsText == null, no filter
         // originally named getHeroesArray, renamed to getNeedsArray
-        ArrayList<Cupboard> heroArrayList = new ArrayList<>();
+        ArrayList<Need> heroArrayList = new ArrayList<>();
 
-        for (Cupboard hero : heroes.values()) {
+        for (Need hero : cupboards.values()) {
             if (containsText == null || hero.getName().contains(containsText)) {
                 heroArrayList.add(hero);
             }
         }
 
-        Cupboard[] heroArray = new Cupboard[heroArrayList.size()];
+        Need[] heroArray = new Need[heroArrayList.size()];
         heroArrayList.toArray(heroArray);
         return heroArray;
     }
@@ -102,7 +102,7 @@ public class CupboardFileDAO implements CupboardDAO {
      * @throws IOException when file cannot be accessed or written to
      */
     private boolean save() throws IOException {
-        Cupboard[] heroArray = getHeroesArray();
+        Need[] heroArray = getNeedsArray();
 
         // Serializes the Java Objects to JSON objects into the file
         // writeValue will thrown an IOException if there is an issue
@@ -121,17 +121,17 @@ public class CupboardFileDAO implements CupboardDAO {
      * @throws IOException when file cannot be accessed or read from
      */
     private boolean load() throws IOException {
-        heroes = new TreeMap<>();
+        cupboards = new TreeMap<>();
         nextId = 0;
 
         // Deserializes the JSON objects from the file into an array of heroes
         // readValue will throw an IOException if there's an issue with the file
         // or reading from the file
-        Cupboard[] heroArray = objectMapper.readValue(new File(filename),Cupboard[].class);
+        Need[] heroArray = objectMapper.readValue(new File(filename),Need[].class);
 
         // Add each hero to the tree map and keep track of the greatest id
-        for (Cupboard hero : heroArray) {
-            heroes.put(hero.getId(),hero);
+        for (Need hero : heroArray) {
+            cupboards.put(hero.getId(),hero);
             if (hero.getId() > nextId)
                 nextId = hero.getId();
         }
@@ -144,9 +144,9 @@ public class CupboardFileDAO implements CupboardDAO {
     ** {@inheritDoc}
      */
     @Override
-    public Cupboard[] getHeroes() {
-        synchronized(heroes) {
-            return getHeroesArray();
+    public Need[] getNeeds() {
+        synchronized(cupboards) {
+            return getNeedsArray();
         }
     }
 
@@ -164,10 +164,10 @@ public class CupboardFileDAO implements CupboardDAO {
     ** {@inheritDoc}
      */
     @Override
-    public Cupboard getHero(int id) {
-        synchronized(heroes) {
-            if (heroes.containsKey(id))
-                return heroes.get(id);
+    public Need getNeed(int id) {
+        synchronized(cupboards) {
+            if (cupboards.containsKey(id))
+                return cupboards.get(id);
             else
                 return null;
         }

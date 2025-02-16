@@ -11,13 +11,13 @@ import com.ufund.api.ufundapi.model.Need;
  */
 public interface CupboardDAO {
     /**
-     * Retrieves all {@linkplain Cupboard Cupboardes}
+     * Retrieves all {@linkplain Need needs}
      * 
-     * @return An array of {@link Cupboard Cupboard} objects, may be empty
+     * @return An array of {@link Need need} objects, may be empty
      * 
      * @throws IOException if an issue with underlying storage
      */
-    Cupboard[] getCupboardes() throws IOException;
+    Need[] getNeeds() throws IOException;
 
     /**
      * Finds all {@linkplain Need needs} whose name contains the given text
@@ -31,17 +31,17 @@ public interface CupboardDAO {
     Need[] findNeeds(String containsText) throws IOException;
 
     /**
-     * Retrieves a {@linkplain Cupboard Cupboard} with the given id
+     * Retrieves a {@linkplain Need need} with the given id
      * 
-     * @param id The id of the {@link Cupboard Cupboard} to get
+     * @param id The id of the {@link Need need} to get
      * 
-     * @return a {@link Cupboard Cupboard} object with the matching id
+     * @return a {@link Need need} object with the matching id
      * <br>
-     * null if no {@link Cupboard Cupboard} with a matching id is found
+     * null if no {@link Need need} with a matching id is found
      * 
      * @throws IOException if an issue with underlying storage
      */
-    Cupboard getCupboard(int id) throws IOException;
+    Need getNeed(int id) throws IOException;
 
     /**
      * Creates and saves a {@linkplain Cupboard Cupboard}

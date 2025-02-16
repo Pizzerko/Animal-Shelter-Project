@@ -5,16 +5,21 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 public class Need {
     static final String STRING_FORMAT = "Cupboard [id=%d, name=%s]";
 
+    @JsonProperty("id") private int id;
     @JsonProperty("quantity") private int quantity;
     @JsonProperty("cost") private int cost;
     @JsonProperty("name") private String name;
 
-    public Need(@JsonProperty("name") String name, @JsonProperty("quantity") int quantity, @JsonProperty("cost") int cost) {
+    public Need(@JsonProperty("id") int id, @JsonProperty("name") String name, @JsonProperty("quantity") int quantity, @JsonProperty("cost") int cost) {
+        this.id = id;
         this.quantity = quantity;
         this.name = name;
         this.cost = cost;
     }
 
+    public int getId() {
+        return id;
+    }
     public int getCost() {
         return cost;
     }
