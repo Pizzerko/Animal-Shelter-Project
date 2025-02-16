@@ -146,22 +146,22 @@ import com.ufund.api.ufundapi.model.Need;
      }
  
      /**
-      * Updates the {@linkplain Cupboard hero} with the provided {@linkplain Cupboard hero} object, if it exists
+      * Updates the {@linkplain Need need} with the provided {@linkplain Need need} object, if it exists
       * 
-      * @param hero The {@link Cupboard hero} to update
+      * @param need The {@link Need need} to update
       * 
-      * @return ResponseEntity with updated {@link Cupboard hero} object and HTTP status of OK if updated<br>
+      * @return ResponseEntity with updated {@link Need need} object and HTTP status of OK if updated<br>
       * ResponseEntity with HTTP status of NOT_FOUND if not found<br>
       * ResponseEntity with HTTP status of INTERNAL_SERVER_ERROR otherwise
       */
      @PutMapping("")
-     public ResponseEntity<Cupboard> updateHero(@RequestBody Cupboard hero) {
-         LOG.info("PUT /heroes " + hero);
+     public ResponseEntity<Need> updateNeed(@RequestBody Need need) {
+         LOG.info("PUT /heroes " + need);
  
          // Replace below with your implementation
          try {
-             if (heroDao.updateHero(hero) != null)
-                 return new ResponseEntity<Cupboard>(hero,HttpStatus.OK);
+             if (cupboardDao.updateNeed(need) != null)
+                 return new ResponseEntity<Need>(need,HttpStatus.OK);
              else
                  return new ResponseEntity<>(HttpStatus.NOT_FOUND);
          }
@@ -172,20 +172,20 @@ import com.ufund.api.ufundapi.model.Need;
      }
  
      /**
-      * Deletes a {@linkplain Cupboard hero} with the given id
+      * Deletes a {@linkplain Need need} with the given id
       * 
-      * @param id The id of the {@link Cupboard hero} to deleted
+      * @param id The id of the {@link Need need} to deleted
       * 
       * @return ResponseEntity HTTP status of OK if deleted<br>
       * ResponseEntity with HTTP status of NOT_FOUND if not found<br>
       * ResponseEntity with HTTP status of INTERNAL_SERVER_ERROR otherwise
       */
      @DeleteMapping("/{id}")
-     public ResponseEntity<Cupboard> deleteHero(@PathVariable int id) {
+     public ResponseEntity<Need> deleteNeed(@PathVariable int id) {
          LOG.info("DELETE /heroes/" + id);
  
          try {
-             if (heroDao.deleteHero(id))
+             if (cupboardDao.deleteNeed(id))
                  return new ResponseEntity<>(HttpStatus.OK);
              else
                  return new ResponseEntity<>(HttpStatus.NOT_FOUND);

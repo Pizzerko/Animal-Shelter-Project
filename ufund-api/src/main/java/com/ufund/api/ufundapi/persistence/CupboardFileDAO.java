@@ -192,14 +192,14 @@ public class CupboardFileDAO implements CupboardDAO {
     ** {@inheritDoc}
      */
     @Override
-    public Cupboard updateHero(Cupboard hero) throws IOException {
-        synchronized(heroes) {
-            if (heroes.containsKey(hero.getId()) == false)
+    public Need updateNeed(Need Need) throws IOException {
+        synchronized(cupboards) {
+            if (cupboards.containsKey(Need.getId()) == false)
                 return null;  // hero does not exist
 
-            heroes.put(hero.getId(),hero);
+                cupboards.put(Need.getId(), Need);
             save(); // may throw an IOException
-            return hero;
+            return Need;
         }
     }
 
@@ -207,10 +207,10 @@ public class CupboardFileDAO implements CupboardDAO {
     ** {@inheritDoc}
      */
     @Override
-    public boolean deleteHero(int id) throws IOException {
-        synchronized(heroes) {
-            if (heroes.containsKey(id)) {
-                heroes.remove(id);
+    public boolean deleteNeed(int id) throws IOException {
+        synchronized(cupboards) {
+            if (cupboards.containsKey(id)) {
+                cupboards.remove(id);
                 return save();
             }
             else

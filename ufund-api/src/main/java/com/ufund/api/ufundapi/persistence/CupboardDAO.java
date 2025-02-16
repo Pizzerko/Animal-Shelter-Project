@@ -57,27 +57,27 @@ public interface CupboardDAO {
     Need createNeed(Need need) throws IOException;
 
     /**
-     * Updates and saves a {@linkplain Cupboard Cupboard}
+     * Updates and saves a {@linkplain Need Need}
      * 
-     * @param {@link Cupboard Cupboard} object to be updated and saved
+     * @param {@link Need Need} object to be updated and saved
      * 
-     * @return updated {@link Cupboard Cupboard} if successful, null if
-     * {@link Cupboard Cupboard} could not be found
+     * @return updated {@link Need Need} if successful, null if
+     * {@link Need Need} could not be found
      * 
      * @throws IOException if underlying storage cannot be accessed
      */
-    Cupboard updateCupboard(Cupboard Cupboard) throws IOException;
+    Need updateNeed(Need Need) throws IOException;
 
     /**
-     * Deletes a {@linkplain Cupboard Cupboard} with the given id
+     * Deletes a {@linkplain Need Need} with the given id
      * 
-     * @param id The id of the {@link Cupboard Cupboard}
+     * @param id The id of the {@link Need Need}
      * 
-     * @return true if the {@link Cupboard Cupboard} was deleted
+     * @return true if the {@link Need Need} was deleted
      * <br>
-     * false if Cupboard with the given id does not exist
+     * false if Need with the given id does not exist
      * 
      * @throws IOException if underlying storage cannot be accessed
      */
-    boolean deleteCupboard(int id) throws IOException;
+    boolean deleteNeed(int id) throws IOException;
 }
