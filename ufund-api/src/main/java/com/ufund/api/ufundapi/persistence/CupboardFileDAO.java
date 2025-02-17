@@ -81,16 +81,16 @@ public class CupboardFileDAO implements CupboardDAO {
      */
     private Need[] getNeedsArray(String containsText) { // if containsText == null, no filter
         // originally named getHeroesArray, renamed to getNeedsArray
-        ArrayList<Need> heroArrayList = new ArrayList<>();
+        ArrayList<Need> needArrayList = new ArrayList<>();
 
-        for (Need hero : cupboards.values()) {
-            if (containsText == null || hero.getName().contains(containsText)) {
-                heroArrayList.add(hero);
+        for (Need need : cupboards.values()) {
+            if (containsText == null || need.getName().contains(containsText)) {
+                needArrayList.add(need);
             }
         }
 
-        Need[] heroArray = new Need[heroArrayList.size()];
-        heroArrayList.toArray(heroArray);
+        Need[] heroArray = new Need[needArrayList.size()];
+        needArrayList.toArray(heroArray);
         return heroArray;
     }
 
@@ -102,12 +102,12 @@ public class CupboardFileDAO implements CupboardDAO {
      * @throws IOException when file cannot be accessed or written to
      */
     private boolean save() throws IOException {
-        Need[] heroArray = getNeedsArray();
+        Need[] needArray = getNeedsArray();
 
         // Serializes the Java Objects to JSON objects into the file
         // writeValue will thrown an IOException if there is an issue
         // with the file or reading from the file
-        objectMapper.writeValue(new File(filename),heroArray);
+        objectMapper.writeValue(new File(filename),needArray);
         return true;
     }
 
@@ -127,13 +127,13 @@ public class CupboardFileDAO implements CupboardDAO {
         // Deserializes the JSON objects from the file into an array of heroes
         // readValue will throw an IOException if there's an issue with the file
         // or reading from the file
-        Need[] heroArray = objectMapper.readValue(new File(filename),Need[].class);
+        Need[] needArray = objectMapper.readValue(new File(filename),Need[].class);
 
         // Add each hero to the tree map and keep track of the greatest id
-        for (Need hero : heroArray) {
-            cupboards.put(hero.getId(),hero);
-            if (hero.getId() > nextId)
-                nextId = hero.getId();
+        for (Need need : needArray) {
+            cupboards.put(need.getId(),need);
+            if (need.getId() > nextId)
+                nextId = need.getId();
         }
         // Make the next id one greater than the maximum from the file
         ++nextId;
@@ -177,14 +177,14 @@ public class CupboardFileDAO implements CupboardDAO {
     ** {@inheritDoc}
      */
     @Override
-    public Cupboard createHero(Cupboard hero) throws IOException {
-        synchronized(heroes) {
+    public Need createNeed(Need need) throws IOException {
+        synchronized(cupboards) {
             // We create a new hero object because the id field is immutable
             // and we need to assign the next unique id
-            Cupboard newHero = new Cupboard(nextId(),hero.getName());
-            heroes.put(newHero.getId(),newHero);
+            Need newNeed = new Need(nextId(), need.getName(), need.getQuantity(), need.getCost());
+            cupboards.put(newNeed.getId(),newNeed);
             save(); // may throw an IOException
-            return newHero;
+            return newNeed;
         }
     }
 

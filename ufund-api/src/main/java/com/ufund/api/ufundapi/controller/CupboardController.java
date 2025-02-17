@@ -1,6 +1,7 @@
 package com.ufund.api.ufundapi.controller;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -131,13 +132,17 @@ import com.ufund.api.ufundapi.model.Need;
       * ResponseEntity with HTTP status of INTERNAL_SERVER_ERROR otherwise
       */
      @PostMapping("")
-     public ResponseEntity<Cupboard> createHero(@RequestBody Cupboard hero) {
-         LOG.info("POST /heroes " + hero);
+     public ResponseEntity<Need> createNeed(@RequestBody Need need) {
+         LOG.info("POST /heroes " + need);
  
          // Replace below with your implementation
          try {
-             Cupboard newHero = heroDao.createHero(hero);
-             return new ResponseEntity<Cupboard>(newHero,HttpStatus.OK);
+            Need[] needs = cupboardDao.findNeeds(need.getName());
+            if(needs.length != 0) {
+                return new ResponseEntity<>(HttpStatus.CONFLICT);
+            }
+            Need newNeed = cupboardDao.createNeed(need);
+            return new ResponseEntity<Need>(newNeed, HttpStatus.CREATED);
          }
          catch(IOException e) {
              LOG.log(Level.SEVERE,e.getLocalizedMessage());
