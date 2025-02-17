@@ -104,8 +104,6 @@ import com.ufund.api.ufundapi.model.Need;
       * HTTP status of OK<br>
       * ResponseEntity with HTTP status of INTERNAL_SERVER_ERROR otherwise
       * <p>
-      * Example: Find all needs that contain the text "paper"
-      * GET http://localhost:8080/heroes/?name=paper
       */
      @GetMapping("/")
      public ResponseEntity<Need[]> searchNeeds(@RequestParam String name) {

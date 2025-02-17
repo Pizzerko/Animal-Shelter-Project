@@ -43,7 +43,7 @@ public class CupboardFileDAO implements CupboardDAO {
      * 
      * @throws IOException when file cannot be accessed or read from
      */
-    public CupboardFileDAO(@Value("${heroes.file}") String filename,ObjectMapper objectMapper) throws IOException {
+    public CupboardFileDAO(@Value("${needs.file}") String filename,ObjectMapper objectMapper) throws IOException {
         this.filename = filename;
         this.objectMapper = objectMapper;
         load();  // load the heroes from the file
@@ -89,9 +89,9 @@ public class CupboardFileDAO implements CupboardDAO {
             }
         }
 
-        Need[] heroArray = new Need[needArrayList.size()];
-        needArrayList.toArray(heroArray);
-        return heroArray;
+        Need[] needArray = new Need[needArrayList.size()];
+        needArrayList.toArray(needArray);
+        return needArray;
     }
 
     /**
