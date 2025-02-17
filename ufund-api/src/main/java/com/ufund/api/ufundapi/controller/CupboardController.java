@@ -31,7 +31,7 @@ import com.ufund.api.ufundapi.model.Need;
  */
 
  @RestController
- @RequestMapping("heroes")
+ @RequestMapping("needs")
  public class CupboardController {
      private static final Logger LOG = Logger.getLogger(CupboardController.class.getName());
      private CupboardDAO cupboardDao;
@@ -82,7 +82,7 @@ import com.ufund.api.ufundapi.model.Need;
       */
      @GetMapping("")
      public ResponseEntity<Need[]> getNeeds() {
-         LOG.info("GET /heroes");
+         LOG.info("GET /needs");
  
          try {
              Need[] needs = cupboardDao.getNeeds();
@@ -109,7 +109,7 @@ import com.ufund.api.ufundapi.model.Need;
       */
      @GetMapping("/")
      public ResponseEntity<Need[]> searchNeeds(@RequestParam String name) {
-         LOG.info("GET /heroes/?name="+name);
+         LOG.info("GET /needs/?name="+name);
  
          // Replace below with your implementation
          try {
@@ -133,7 +133,7 @@ import com.ufund.api.ufundapi.model.Need;
       */
      @PostMapping("")
      public ResponseEntity<Need> createNeed(@RequestBody Need need) {
-         LOG.info("POST /heroes " + need);
+         LOG.info("POST /needs " + need);
  
          // Replace below with your implementation
          try {
@@ -161,7 +161,7 @@ import com.ufund.api.ufundapi.model.Need;
       */
      @PutMapping("")
      public ResponseEntity<Need> updateNeed(@RequestBody Need need) {
-         LOG.info("PUT /heroes " + need);
+         LOG.info("PUT /needs " + need);
  
          // Replace below with your implementation
          try {
@@ -187,7 +187,7 @@ import com.ufund.api.ufundapi.model.Need;
       */
      @DeleteMapping("/{id}")
      public ResponseEntity<Need> deleteNeed(@PathVariable int id) {
-         LOG.info("DELETE /heroes/" + id);
+         LOG.info("DELETE /needs/" + id);
  
          try {
              if (cupboardDao.deleteNeed(id))
