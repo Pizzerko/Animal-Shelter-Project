@@ -105,8 +105,8 @@ import com.ufund.api.ufundapi.model.Need;
       * ResponseEntity with HTTP status of INTERNAL_SERVER_ERROR otherwise
       * <p>
       */
-     @GetMapping("/")
-     public ResponseEntity<Need[]> searchNeeds(@RequestParam String name) {
+     @GetMapping("/search/{name}")
+     public ResponseEntity<Need[]> searchNeeds(@PathVariable String name) {
          LOG.info("GET /needs/?name="+name);
  
          // Replace below with your implementation
@@ -131,7 +131,7 @@ import com.ufund.api.ufundapi.model.Need;
       */
      @PostMapping("")
      public ResponseEntity<Need> createNeed(@RequestBody Need need) {
-         LOG.info("POST /needs " + need);
+         //LOG.info("POST /needs " + need);
  
          // Replace below with your implementation
          try {
@@ -159,7 +159,7 @@ import com.ufund.api.ufundapi.model.Need;
       */
      @PutMapping("")
      public ResponseEntity<Need> updateNeed(@RequestBody Need need) {
-         LOG.info("PUT /needs " + need);
+         // LOG.info("PUT /needs " + need);
  
          // Replace below with your implementation
          try {

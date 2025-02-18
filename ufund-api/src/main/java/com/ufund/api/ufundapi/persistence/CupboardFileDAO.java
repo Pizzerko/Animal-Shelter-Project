@@ -26,7 +26,7 @@ import com.ufund.api.ufundapi.model.Need;
 @Component
 public class CupboardFileDAO implements CupboardDAO {
     private static final Logger LOG = Logger.getLogger(CupboardFileDAO.class.getName());
-    Map<Integer,Need> cupboards;   // Provides a local cache of the hero objects
+    Map<Integer,Need> cupboard;   // Provides a local cache of the hero objects
                                 // so that we don't need to read from the file
                                 // each time
     private ObjectMapper objectMapper;  // Provides conversion between Cupboard
@@ -83,7 +83,7 @@ public class CupboardFileDAO implements CupboardDAO {
         // originally named getHeroesArray, renamed to getNeedsArray
         ArrayList<Need> needArrayList = new ArrayList<>();
 
-        for (Need need : cupboards.values()) {
+        for (Need need : cupboard.values()) {
             if (containsText == null || need.getName().contains(containsText)) {
                 needArrayList.add(need);
             }
@@ -121,7 +121,7 @@ public class CupboardFileDAO implements CupboardDAO {
      * @throws IOException when file cannot be accessed or read from
      */
     private boolean load() throws IOException {
-        cupboards = new TreeMap<>();
+        cupboard = new TreeMap<>();
         nextId = 0;
 
         // Deserializes the JSON objects from the file into an array of heroes
@@ -131,7 +131,7 @@ public class CupboardFileDAO implements CupboardDAO {
 
         // Add each hero to the tree map and keep track of the greatest id
         for (Need need : needArray) {
-            cupboards.put(need.getId(),need);
+            cupboard.put(need.getId(),need);
             if (need.getId() > nextId)
                 nextId = need.getId();
         }
@@ -145,7 +145,7 @@ public class CupboardFileDAO implements CupboardDAO {
      */
     @Override
     public Need[] getNeeds() {
-        synchronized(cupboards) {
+        synchronized(cupboard) {
             return getNeedsArray();
         }
     }
@@ -155,7 +155,7 @@ public class CupboardFileDAO implements CupboardDAO {
      */
     @Override
     public Need[] findNeeds(String containsText) {
-        synchronized(cupboards) {
+        synchronized(cupboard) {
             return getNeedsArray(containsText);
         }
     }
@@ -165,9 +165,9 @@ public class CupboardFileDAO implements CupboardDAO {
      */
     @Override
     public Need getNeed(int id) {
-        synchronized(cupboards) {
-            if (cupboards.containsKey(id))
-                return cupboards.get(id);
+        synchronized(cupboard) {
+            if (cupboard.containsKey(id))
+                return cupboard.get(id);
             else
                 return null;
         }
@@ -178,11 +178,11 @@ public class CupboardFileDAO implements CupboardDAO {
      */
     @Override
     public Need createNeed(Need need) throws IOException {
-        synchronized(cupboards) {
+        synchronized(cupboard) {
             // We create a new hero object because the id field is immutable
             // and we need to assign the next unique id
             Need newNeed = new Need(nextId(), need.getName(), need.getQuantity(), need.getCost());
-            cupboards.put(newNeed.getId(),newNeed);
+            cupboard.put(newNeed.getId(),newNeed);
             save(); // may throw an IOException
             return newNeed;
         }
@@ -193,11 +193,11 @@ public class CupboardFileDAO implements CupboardDAO {
      */
     @Override
     public Need updateNeed(Need Need) throws IOException {
-        synchronized(cupboards) {
-            if (cupboards.containsKey(Need.getId()) == false)
+        synchronized(cupboard) {
+            if (cupboard.containsKey(Need.getId()) == false)
                 return null;  // hero does not exist
 
-                cupboards.put(Need.getId(), Need);
+                cupboard.put(Need.getId(), Need);
             save(); // may throw an IOException
             return Need;
         }
@@ -208,9 +208,9 @@ public class CupboardFileDAO implements CupboardDAO {
      */
     @Override
     public boolean deleteNeed(int id) throws IOException {
-        synchronized(cupboards) {
-            if (cupboards.containsKey(id)) {
-                cupboards.remove(id);
+        synchronized(cupboard) {
+            if (cupboard.containsKey(id)) {
+                cupboard.remove(id);
                 return save();
             }
             else
