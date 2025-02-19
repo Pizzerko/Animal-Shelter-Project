@@ -69,7 +69,6 @@ This section describes the application architecture.
 
 The following Tiers/Layers model shows a high-level view of the webapp's architecture. 
 **NOTE**: detailed diagrams are required in later sections of this document.
-> _**[Sprint 1]** (Augment this diagram with your **own** rendition and representations of sample system classes, placing them into the appropriate M/V/VM (orange rectangle) tier section. Focus on what is currently required to support **Sprint 1 - Demo requirements**. Make sure to describe your design choices in the corresponding _**Tier Section**_ and also in the _**OO Design Principles**_ section below.)_
 
 ![The Tiers & Layers of the Architecture](architecture-tiers-and-layers.png)
 
@@ -109,7 +108,8 @@ This section describes the web interface flow; this is how the user views and in
  >* _Include other details such as attributes and method signatures that you think are needed to support the level of detail in your discussion._
 
 ### ViewModel Tier
-> _**[Sprint 1]** List the classes supporting this tier and provide a description of there purpose._
+The class supporting this tier is CupboardController.java and its job is to utilize the implemented methods in CupboardFileDAO and send an appropriate HTTP response. It essentially is the connection to the view tier with the model tier. 
+While the view tier is not implemented yet, the class is also mainly responsible for returning HTTPstatus codes and checking whether user request's are valid, or have conflict, or have errors.
 
 > _**[Sprint 4]** Provide a summary of this tier of your architecture. This
 > section will follow the same instructions that are given for the View
@@ -121,7 +121,8 @@ This section describes the web interface flow; this is how the user views and in
 ![Replace with your ViewModel Tier class diagram 1, etc.](model-placeholder.png)
 
 ### Model Tier
-> _**[Sprint 1]** List the classes supporting this tier and provide a description of there purpose._
+The Model Tier consists of classes that define the program's core data structures and logic. They act as the foundation of the application's data handling. The Need class represents an essential item that is required with attributes: id, name, quantity, and cost. 
+They provide getter and setter methods for modifying and retrieving need-related data. The cupboard class represents a storage unit that holds various Need items. Additionally, the CupboardDao and CupboardFileDAO classes facilitate the abstraction and implementation of the methods for the basic functions required for Sprint 1.
 
 > _**[Sprint 2, 3 & 4]** Provide a summary of this tier of your architecture. This
 > section will follow the same instructions that are given for the View
@@ -134,7 +135,22 @@ This section describes the web interface flow; this is how the user views and in
 
 ## OO Design Principles
 
-> _**[Sprint 1]** Name and describe the initial OO Principles that your team has considered in support of your design (and implementation) for this first Sprint._
+Single responsibility: Our team considered this since it is important to implement early on and we created classes that would have a single responsibilty, such as the CupboardController.
+
+Low coupling: Instead of having a class with too many responsibilities, we decideded that it would be best if we divided the responsibilities into more classes. For instance, we had a CupboardController, CupboardDAO (The interface), CupboardFileDAO, and Cupboard classes, where they are various relationships are established between them.
+
+Information Expert: We wanted to assign responsibility to the class that has the information needed to fulfill the responsibility because it wouldn't make sense otherwise. In other words, we wanted to place code that uses or processes attribute data in the class that holds the attributes. To accomplish this, we had a Cupboard and Need class with their respective methods in each. 
+
+Controller: Since we want a class to have the responsibility to receive and coordinate a system operation, we thought it would make sense for it to be the CupboardController, which would fulfill the duties of the GRASP Controller.
+
+Open/Closed: The need class remainds untouched whenever new features will be developed in the future. Other classes extend Needs so that new functionality can be added in those classes instead. 
+
+Dependancy Inversion: Our group met this principle by utilizing an interface, which is CupboardDAO.java. This file holds all the methods to be implemented, leading all the other files to depend on the abstraction instead of concrete implementations.
+
+Law of Demeter: Every class only references methods within its own class or methods of objects passed as parameters. No class was made to method chain.
+
+Pure Fabrication: Every class handles a specific job or responsibility. No additional classes have been made to handle responsibilities that the current classes don't already handle.
+
 
 > _**[Sprint 2, 3 & 4]** Will eventually address upto **4 key OO Principles** in your final design. Follow guidance in augmenting those completed in previous Sprints as indicated to you by instructor. Be sure to include any diagrams (or clearly refer to ones elsewhere in your Tier sections above) to support your claims._
 
@@ -170,3 +186,8 @@ This section describes the web interface flow; this is how the user views and in
 
 ## Ongoing Rationale
 >_**[Sprint 1, 2, 3 & 4]** Throughout the project, provide a time stamp **(yyyy/mm/dd): Sprint # and description** of any _**mayor**_ team decisions or design milestones/changes and corresponding justification._
+(2025/02/13): Sprint 1 Created the Cupboard branch, where we created the controller, mode, and persistence files for Cupboard
+(2025/02/14): Sprint 1 Created the Need.java file and implemented its methods
+(2025/02/17): Sprint 1 Finished implementing the various methods and connecting the files with each other
+(2025/02/18): Sprint 1 Debugged the demo file for recording the demo video
+(2025/02/19): Sprint 1 Filmed the demo video and ensured everything works as expected
