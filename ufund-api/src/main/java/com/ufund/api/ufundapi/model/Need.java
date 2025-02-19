@@ -6,14 +6,15 @@ public class Need {
     static final String STRING_FORMAT = "Cupboard [id=%d, name=%s]";
 
     @JsonProperty("id") private int id;
+    @JsonProperty("name") private String name;
     @JsonProperty("quantity") private int quantity;
     @JsonProperty("cost") private int cost;
-    @JsonProperty("name") private String name;
+    
 
     public Need(@JsonProperty("id") int id, @JsonProperty("name") String name, @JsonProperty("quantity") int quantity, @JsonProperty("cost") int cost) {
         this.id = id;
-        this.quantity = quantity;
         this.name = name;
+        this.quantity = quantity;
         this.cost = cost;
     }
 
