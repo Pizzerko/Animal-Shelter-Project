@@ -1,4 +1,4 @@
-// package com.heroes.api.heroesapi.controller;
+// package com.ufund.api.ufundapi.controller;
 
 // import static org.junit.jupiter.api.Assertions.assertEquals;
 // import static org.mockito.Mockito.doThrow;
@@ -7,8 +7,9 @@
 
 // import java.io.IOException;
 
-// import com.heroes.api.heroesapi.persistence.HeroDAO;
-// import com.heroes.api.heroesapi.model.Hero;
+// import com.ufund.api.ufundapi.persistence.CupboardDAO;
+// import com.ufund.api.ufundapi.model.Cupboard;
+// import com.ufund.api.ufundapi.model.Need;
 
 // import org.junit.jupiter.api.BeforeEach;
 // import org.junit.jupiter.api.Tag;
@@ -17,267 +18,271 @@
 // import org.springframework.http.ResponseEntity;
 
 // /**
-//  * Test the Hero Controller class
+//  * Test the Need Controller class
 //  * 
 //  * @author SWEN Faculty
 //  */
 // @Tag("Controller-tier")
 // public class CupboardControllerTest {
-//     private HeroController heroController;
-//     private HeroDAO mockHeroDAO;
+//     private CupboardController cupboardController;
+//     private CupboardDAO mockCupboardDAO;
 
 //     /**
-//      * Before each test, create a new HeroController object and inject
-//      * a mock Hero DAO
+//      * Before each test, create a new CupboardController object and inject
+//      * a mock Need DAO
 //      */
 //     @BeforeEach
-//     public void setupHeroController() {
-//         mockHeroDAO = mock(HeroDAO.class);
-//         heroController = new HeroController(mockHeroDAO);
+//     public void setupCupboardController() {
+//         mockCupboardDAO = mock(CupboardDAO.class);
+//         cupboardController = new CupboardController(mockCupboardDAO);
 //     }
 
 //     @Test
-//     public void testGetHero() throws IOException {  // getHero may throw IOException
+//     public void testGetNeed() throws IOException {  // getNeed may throw IOException
 //         // Setup
-//         Hero hero = new Hero(99,"Galactic Agent");
-//         // When the same id is passed in, our mock Hero DAO will return the Hero object
-//         when(mockHeroDAO.getHero(hero.getId())).thenReturn(hero);
+//         Need[] needArray = new Need[1];
+//         needArray[0] = new Need(21, "Paper Towels", 100, 10.00);
+
+//         Cupboard cupboard = new Cupboard(1, "Wonderful", needArray);
+    
+//         // When the same id is passed in, our mock Need DAO will return the Need object
+//         when(mockCupboardDAO.getNeed(need.getId())).thenReturn(need);
 
 //         // Invoke
-//         ResponseEntity<Hero> response = heroController.getHero(hero.getId());
+//         ResponseEntity<Need> response = cupboardController.getNeed(need.getId());
 
 //         // Analyze
 //         assertEquals(HttpStatus.OK,response.getStatusCode());
-//         assertEquals(hero,response.getBody());
+//         assertEquals(need,response.getBody());
 //     }
 
 //     @Test
-//     public void testGetHeroNotFound() throws Exception { // createHero may throw IOException
+//     public void testGetNeedNotFound() throws Exception { // createNeed may throw IOException
 //         // Setup
-//         int heroId = 99;
-//         // When the same id is passed in, our mock Hero DAO will return null, simulating
-//         // no hero found
-//         when(mockHeroDAO.getHero(heroId)).thenReturn(null);
+//         int needId = 99;
+//         // When the same id is passed in, our mock Need DAO will return null, simulating
+//         // no need found
+//         when(mockCupboardDAO.getNeed(needId)).thenReturn(null);
 
 //         // Invoke
-//         ResponseEntity<Hero> response = heroController.getHero(heroId);
+//         ResponseEntity<Need> response = cupboardController.getNeed(needId);
 
 //         // Analyze
 //         assertEquals(HttpStatus.NOT_FOUND,response.getStatusCode());
 //     }
 
 //     @Test
-//     public void testGetHeroHandleException() throws Exception { // createHero may throw IOException
+//     public void testGetNeedHandleException() throws Exception { // createNeed may throw IOException
 //         // Setup
-//         int heroId = 99;
-//         // When getHero is called on the Mock Hero DAO, throw an IOException
-//         doThrow(new IOException()).when(mockHeroDAO).getHero(heroId);
+//         int needId = 99;
+//         // When getNeed is called on the Mock Need DAO, throw an IOException
+//         doThrow(new IOException()).when(mockCupboardDAO).getNeed(needId);
 
 //         // Invoke
-//         ResponseEntity<Hero> response = heroController.getHero(heroId);
+//         ResponseEntity<Need> response = cupboardController.getNeed(needId);
 
 //         // Analyze
 //         assertEquals(HttpStatus.INTERNAL_SERVER_ERROR,response.getStatusCode());
 //     }
 
 //     /*****************************************************************
-//      * The following tests will fail until all HeroController methods
+//      * The following tests will fail until all CupboardController methods
 //      * are implemented.
 //      ****************************************************************/
 
 //     @Test
-//     public void testCreateHero() throws IOException {  // createHero may throw IOException
+//     public void testCreateNeed() throws IOException {  // createNeed may throw IOException
 //         // Setup
-//         Hero hero = new Hero(99,"Wi-Fire");
-//         // when createHero is called, return true simulating successful
+//         Cupboard need = new Cup(99,"Wi-Fire");
+//         // when createNeed is called, return true simulating successful
 //         // creation and save
-//         when(mockHeroDAO.createHero(hero)).thenReturn(hero);
+//         when(mockCupboardDAO.createNeed(need)).thenReturn(need);
 
 //         // Invoke
-//         ResponseEntity<Hero> response = heroController.createHero(hero);
+//         ResponseEntity<Need> response = cupboardController.createNeed(need);
 
 //         // Analyze
 //         assertEquals(HttpStatus.CREATED,response.getStatusCode());
-//         assertEquals(hero,response.getBody());
+//         assertEquals(need,response.getBody());
 //     }
 
 //     @Test
-//     public void testCreateHeroFailed() throws IOException {  // createHero may throw IOException
+//     public void testCreateNeedFailed() throws IOException {  // createNeed may throw IOException
 //         // Setup
-//         Hero hero = new Hero(99,"Bolt");
-//         // when createHero is called, return false simulating failed
+//         Need need = new Need(99,"Bolt");
+//         // when createNeed is called, return false simulating failed
 //         // creation and save
-//         when(mockHeroDAO.createHero(hero)).thenReturn(null);
+//         when(mockCupboardDAO.createNeed(need)).thenReturn(null);
 
 //         // Invoke
-//         ResponseEntity<Hero> response = heroController.createHero(hero);
+//         ResponseEntity<Need> response = cupboardController.createNeed(need);
 
 //         // Analyze
 //         assertEquals(HttpStatus.CONFLICT,response.getStatusCode());
 //     }
 
 //     @Test
-//     public void testCreateHeroHandleException() throws IOException {  // createHero may throw IOException
+//     public void testCreateNeedHandleException() throws IOException {  // createNeed may throw IOException
 //         // Setup
-//         Hero hero = new Hero(99,"Ice Gladiator");
+//         Need need = new Need(99,"Ice Gladiator");
 
-//         // When createHero is called on the Mock Hero DAO, throw an IOException
-//         doThrow(new IOException()).when(mockHeroDAO).createHero(hero);
+//         // When createNeed is called on the Mock Need DAO, throw an IOException
+//         doThrow(new IOException()).when(mockCupboardDAO).createNeed(need);
 
 //         // Invoke
-//         ResponseEntity<Hero> response = heroController.createHero(hero);
+//         ResponseEntity<Need> response = cupboardController.createNeed(need);
 
 //         // Analyze
 //         assertEquals(HttpStatus.INTERNAL_SERVER_ERROR,response.getStatusCode());
 //     }
 
 //     @Test
-//     public void testUpdateHero() throws IOException { // updateHero may throw IOException
+//     public void testUpdateNeed() throws IOException { // updateNeed may throw IOException
 //         // Setup
-//         Hero hero = new Hero(99,"Wi-Fire");
-//         // when updateHero is called, return true simulating successful
+//         Need need = new Need(99,"Wi-Fire");
+//         // when updateNeed is called, return true simulating successful
 //         // update and save
-//         when(mockHeroDAO.updateHero(hero)).thenReturn(hero);
-//         ResponseEntity<Hero> response = heroController.updateHero(hero);
-//         hero.setName("Bolt");
+//         when(mockCupboardDAO.updateNeed(need)).thenReturn(need);
+//         ResponseEntity<Need> response = cupboardController.updateNeed(need);
+//         need.setName("Bolt");
 
 //         // Invoke
-//         response = heroController.updateHero(hero);
+//         response = cupboardController.updateNeed(need);
 
 //         // Analyze
 //         assertEquals(HttpStatus.OK,response.getStatusCode());
-//         assertEquals(hero,response.getBody());
+//         assertEquals(need,response.getBody());
 //     }
 
 //     @Test
-//     public void testUpdateHeroFailed() throws IOException { // updateHero may throw IOException
+//     public void testUpdateNeedFailed() throws IOException { // updateNeed may throw IOException
 //         // Setup
-//         Hero hero = new Hero(99,"Galactic Agent");
-//         // when updateHero is called, return true simulating successful
+//         Need need = new Need(99,"Galactic Agent");
+//         // when updateNeed is called, return true simulating successful
 //         // update and save
-//         when(mockHeroDAO.updateHero(hero)).thenReturn(null);
+//         when(mockCupboardDAO.updateNeed(need)).thenReturn(null);
 
 //         // Invoke
-//         ResponseEntity<Hero> response = heroController.updateHero(hero);
+//         ResponseEntity<Need> response = cupboardController.updateNeed(need);
 
 //         // Analyze
 //         assertEquals(HttpStatus.NOT_FOUND,response.getStatusCode());
 //     }
 
 //     @Test
-//     public void testUpdateHeroHandleException() throws IOException { // updateHero may throw IOException
+//     public void testUpdateNeedHandleException() throws IOException { // updateNeed may throw IOException
 //         // Setup
-//         Hero hero = new Hero(99,"Galactic Agent");
-//         // When updateHero is called on the Mock Hero DAO, throw an IOException
-//         doThrow(new IOException()).when(mockHeroDAO).updateHero(hero);
+//         Need need = new Need(99,"Galactic Agent");
+//         // When updateNeed is called on the Mock Need DAO, throw an IOException
+//         doThrow(new IOException()).when(mockCupboardDAO).updateNeed(need);
 
 //         // Invoke
-//         ResponseEntity<Hero> response = heroController.updateHero(hero);
+//         ResponseEntity<Need> response = cupboardController.updateNeed(need);
 
 //         // Analyze
 //         assertEquals(HttpStatus.INTERNAL_SERVER_ERROR,response.getStatusCode());
 //     }
 
 //     @Test
-//     public void testGetHeroes() throws IOException { // getHeroes may throw IOException
+//     public void testGetNeedes() throws IOException { // getNeedes may throw IOException
 //         // Setup
-//         Hero[] heroes = new Hero[2];
-//         heroes[0] = new Hero(99,"Bolt");
-//         heroes[1] = new Hero(100,"The Great Iguana");
-//         // When getHeroes is called return the heroes created above
-//         when(mockHeroDAO.getHeroes()).thenReturn(heroes);
+//         Need[] needes = new Need[2];
+//         needes[0] = new Need(99,"Bolt");
+//         needes[1] = new Need(100,"The Great Iguana");
+//         // When getNeedes is called return the needes created above
+//         when(mockCupboardDAO.getNeedes()).thenReturn(needes);
 
 //         // Invoke
-//         ResponseEntity<Hero[]> response = heroController.getHeroes();
+//         ResponseEntity<Need[]> response = cupboardController.getNeedes();
 
 //         // Analyze
 //         assertEquals(HttpStatus.OK,response.getStatusCode());
-//         assertEquals(heroes,response.getBody());
+//         assertEquals(needes,response.getBody());
 //     }
 
 //     @Test
-//     public void testGetHeroesHandleException() throws IOException { // getHeroes may throw IOException
+//     public void testGetNeedesHandleException() throws IOException { // getNeedes may throw IOException
 //         // Setup
-//         // When getHeroes is called on the Mock Hero DAO, throw an IOException
-//         doThrow(new IOException()).when(mockHeroDAO).getHeroes();
+//         // When getNeedes is called on the Mock Need DAO, throw an IOException
+//         doThrow(new IOException()).when(mockCupboardDAO).getNeedes();
 
 //         // Invoke
-//         ResponseEntity<Hero[]> response = heroController.getHeroes();
+//         ResponseEntity<Need[]> response = cupboardController.getNeedes();
 
 //         // Analyze
 //         assertEquals(HttpStatus.INTERNAL_SERVER_ERROR,response.getStatusCode());
 //     }
 
 //     @Test
-//     public void testSearchHeroes() throws IOException { // findHeroes may throw IOException
+//     public void testSearchNeedes() throws IOException { // findNeedes may throw IOException
 //         // Setup
 //         String searchString = "la";
-//         Hero[] heroes = new Hero[2];
-//         heroes[0] = new Hero(99,"Galactic Agent");
-//         heroes[1] = new Hero(100,"Ice Gladiator");
-//         // When findHeroes is called with the search string, return the two
-//         /// heroes above
-//         when(mockHeroDAO.findHeroes(searchString)).thenReturn(heroes);
+//         Need[] needes = new Need[2];
+//         needes[0] = new Need(99,"Galactic Agent");
+//         needes[1] = new Need(100,"Ice Gladiator");
+//         // When findNeedes is called with the search string, return the two
+//         /// needes above
+//         when(mockCupboardDAO.findNeedes(searchString)).thenReturn(needes);
 
 //         // Invoke
-//         ResponseEntity<Hero[]> response = heroController.searchHeroes(searchString);
+//         ResponseEntity<Need[]> response = cupboardController.searchNeedes(searchString);
 
 //         // Analyze
 //         assertEquals(HttpStatus.OK,response.getStatusCode());
-//         assertEquals(heroes,response.getBody());
+//         assertEquals(needes,response.getBody());
 //     }
 
 //     @Test
-//     public void testSearchHeroesHandleException() throws IOException { // findHeroes may throw IOException
+//     public void testSearchNeedesHandleException() throws IOException { // findNeedes may throw IOException
 //         // Setup
 //         String searchString = "an";
-//         // When createHero is called on the Mock Hero DAO, throw an IOException
-//         doThrow(new IOException()).when(mockHeroDAO).findHeroes(searchString);
+//         // When createNeed is called on the Mock Need DAO, throw an IOException
+//         doThrow(new IOException()).when(mockCupboardDAO).findNeedes(searchString);
 
 //         // Invoke
-//         ResponseEntity<Hero[]> response = heroController.searchHeroes(searchString);
+//         ResponseEntity<Need[]> response = cupboardController.searchNeedes(searchString);
 
 //         // Analyze
 //         assertEquals(HttpStatus.INTERNAL_SERVER_ERROR,response.getStatusCode());
 //     }
 
 //     @Test
-//     public void testDeleteHero() throws IOException { // deleteHero may throw IOException
+//     public void testDeleteNeed() throws IOException { // deleteNeed may throw IOException
 //         // Setup
-//         int heroId = 99;
-//         // when deleteHero is called return true, simulating successful deletion
-//         when(mockHeroDAO.deleteHero(heroId)).thenReturn(true);
+//         int needId = 99;
+//         // when deleteNeed is called return true, simulating successful deletion
+//         when(mockCupboardDAO.deleteNeed(needId)).thenReturn(true);
 
 //         // Invoke
-//         ResponseEntity<Hero> response = heroController.deleteHero(heroId);
+//         ResponseEntity<Need> response = cupboardController.deleteNeed(needId);
 
 //         // Analyze
 //         assertEquals(HttpStatus.OK,response.getStatusCode());
 //     }
 
 //     @Test
-//     public void testDeleteHeroNotFound() throws IOException { // deleteHero may throw IOException
+//     public void testDeleteNeedNotFound() throws IOException { // deleteNeed may throw IOException
 //         // Setup
-//         int heroId = 99;
-//         // when deleteHero is called return false, simulating failed deletion
-//         when(mockHeroDAO.deleteHero(heroId)).thenReturn(false);
+//         int needId = 99;
+//         // when deleteNeed is called return false, simulating failed deletion
+//         when(mockCupboardDAO.deleteNeed(needId)).thenReturn(false);
 
 //         // Invoke
-//         ResponseEntity<Hero> response = heroController.deleteHero(heroId);
+//         ResponseEntity<Need> response = cupboardController.deleteNeed(needId);
 
 //         // Analyze
 //         assertEquals(HttpStatus.NOT_FOUND,response.getStatusCode());
 //     }
 
 //     @Test
-//     public void testDeleteHeroHandleException() throws IOException { // deleteHero may throw IOException
+//     public void testDeleteNeedHandleException() throws IOException { // deleteNeed may throw IOException
 //         // Setup
-//         int heroId = 99;
-//         // When deleteHero is called on the Mock Hero DAO, throw an IOException
-//         doThrow(new IOException()).when(mockHeroDAO).deleteHero(heroId);
+//         int needId = 99;
+//         // When deleteNeed is called on the Mock Need DAO, throw an IOException
+//         doThrow(new IOException()).when(mockCupboardDAO).deleteNeed(needId);
 
 //         // Invoke
-//         ResponseEntity<Hero> response = heroController.deleteHero(heroId);
+//         ResponseEntity<Need> response = cupboardController.deleteNeed(needId);
 
 //         // Analyze
 //         assertEquals(HttpStatus.INTERNAL_SERVER_ERROR,response.getStatusCode());
