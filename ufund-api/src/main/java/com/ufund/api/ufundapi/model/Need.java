@@ -8,10 +8,10 @@ public class Need {
     @JsonProperty("id") private int id;
     @JsonProperty("name") private String name;
     @JsonProperty("quantity") private int quantity;
-    @JsonProperty("cost") private int cost;
+    @JsonProperty("cost") private double cost;
     
 
-    public Need(@JsonProperty("id") int id, @JsonProperty("name") String name, @JsonProperty("quantity") int quantity, @JsonProperty("cost") int cost) {
+    public Need(@JsonProperty("id") int id, @JsonProperty("name") String name, @JsonProperty("quantity") int quantity, @JsonProperty("cost") double cost) {
         this.id = id;
         this.name = name;
         this.quantity = quantity;
@@ -21,7 +21,7 @@ public class Need {
     public int getId() {
         return id;
     }
-    public int getCost() {
+    public double getCost() {
         return cost;
     }
     public int getQuantity() {
@@ -30,7 +30,7 @@ public class Need {
     public String getName() {
         return name;
     }
-    public void setCost(int cost) {
+    public void setCost(double cost) {
         this.cost = cost;
     }
     public void setName(String name) {
@@ -41,6 +41,6 @@ public class Need {
     }
     @Override
     public String toString() {
-        return String.format(STRING_FORMAT,name, quantity, cost);
+        return String.format(STRING_FORMAT, id, name, quantity, cost);
     }
 }
