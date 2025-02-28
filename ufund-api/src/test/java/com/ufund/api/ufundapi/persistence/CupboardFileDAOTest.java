@@ -1,197 +1,199 @@
-// package com.heroes.api.heroesapi.persistence;
+package com.ufund.api.ufundapi.persistence;
 
-// import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
-// import static org.junit.jupiter.api.Assertions.assertEquals;
-// import static org.junit.jupiter.api.Assertions.assertNotNull;
-// import static org.junit.jupiter.api.Assertions.assertNull;
-// import static org.junit.jupiter.api.Assertions.assertThrows;
-// import static org.mockito.ArgumentMatchers.any;
-// import static org.mockito.Mockito.doThrow;
-// import static org.mockito.Mockito.mock;
-// import static org.mockito.Mockito.when;
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.doThrow;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 
-// import java.io.File;
-// import java.io.IOException;
+import java.io.File;
+import java.io.IOException;
 
-// import com.fasterxml.jackson.databind.ObjectMapper;
-// import com.heroes.api.heroesapi.model.Hero;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.ufund.api.ufundapi.model.Need;
 
-// import org.junit.jupiter.api.BeforeEach;
-// import org.junit.jupiter.api.Tag;
-// import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Tag;
+import org.junit.jupiter.api.Test;
 
-// /**
-//  * Test the Hero File DAO class
-//  * 
-//  * @author SWEN Faculty
-//  */
-// @Tag("Persistence-tier")
-// public class CupboardFileDAOTest {
-//     HeroFileDAO heroFileDAO;
-//     Hero[] testHeroes;
-//     ObjectMapper mockObjectMapper;
+/**
+ * Test the Cupboard File DAO class
+ * 
+ * @author Anthony Jayson (Courtesy of SWEN Faculty)
+ */
+@Tag("Persistence-tier")
+public class CupboardFileDAOTest {
+    CupboardFileDAO cupboardFileDAO;
+    Need[] testNeeds;
+    ObjectMapper mockObjectMapper;
 
-//     /**
-//      * Before each test, we will create and inject a Mock Object Mapper to
-//      * isolate the tests from the underlying file
-//      * @throws IOException
-//      */
-//     @BeforeEach
-//     public void setupHeroFileDAO() throws IOException {
-//         mockObjectMapper = mock(ObjectMapper.class);
-//         testHeroes = new Hero[3];
-//         testHeroes[0] = new Hero(99,"Wi-Fire");
-//         testHeroes[1] = new Hero(100,"Galactic Agent");
-//         testHeroes[2] = new Hero(101,"Ice Gladiator");
+    /**
+     * Before each test, we will create and inject a Mock Object Mapper to
+     * isolate the tests from the underlying file
+     * @throws IOException
+     */
+    @BeforeEach
+    public void setupCupboardFileDAO() throws IOException {
+        mockObjectMapper = mock(ObjectMapper.class);
+        testNeeds = new Need[3];
+        testNeeds[0] = new Need(99,"Toilet Paper",100,10.00);
+        testNeeds[1] = new Need(100,"Paper Plates",50,5.00);
+        testNeeds[2] = new Need(101,"Paper Platters",50,5.00);
 
-//         // When the object mapper is supposed to read from the file
-//         // the mock object mapper will return the hero array above
-//         when(mockObjectMapper
-//             .readValue(new File("doesnt_matter.txt"),Hero[].class))
-//                 .thenReturn(testHeroes);
-//         heroFileDAO = new HeroFileDAO("doesnt_matter.txt",mockObjectMapper);
-//     }
+        // When the object mapper is supposed to read from the file
+        // the mock object mapper will return the needs array above
+        when(mockObjectMapper
+            .readValue(new File("doesnt_matter.txt"),Need[].class))
+                .thenReturn(testNeeds);
+        cupboardFileDAO = new CupboardFileDAO("doesnt_matter.txt",mockObjectMapper);
+    }
 
-//     @Test
-//     public void testGetHeroes() {
-//         // Invoke
-//         Hero[] heroes = heroFileDAO.getHeroes();
+    @Test
+    public void testGetNeeds() {
+        // Invoke
+        Need[] cupboard = cupboardFileDAO.getNeeds();
 
-//         // Analyze
-//         assertEquals(heroes.length,testHeroes.length);
-//         for (int i = 0; i < testHeroes.length;++i)
-//             assertEquals(heroes[i],testHeroes[i]);
-//     }
+        // Analyze
+        assertEquals(cupboard.length,testNeeds.length);
+        for (int i = 0; i < testNeeds.length;++i)
+            assertEquals(cupboard[i],testNeeds[i]);
+    }
 
-//     @Test
-//     public void testFindHeroes() {
-//         // Invoke
-//         Hero[] heroes = heroFileDAO.findHeroes("la");
+    @Test
+    public void testFindNeeds() {
+        // Invoke
+        Need[] cupboard = cupboardFileDAO.findNeeds("la");
 
-//         // Analyze
-//         assertEquals(heroes.length,2);
-//         assertEquals(heroes[0],testHeroes[1]);
-//         assertEquals(heroes[1],testHeroes[2]);
-//     }
+        // Analyze
+        assertEquals(cupboard.length,2);
+        assertEquals(cupboard[0],testNeeds[1]);
+        assertEquals(cupboard[1],testNeeds[2]);
+    }
 
-//     @Test
-//     public void testGetHero() {
-//         // Invoke
-//         Hero hero = heroFileDAO.getHero(99);
+    @Test
+    public void testGetNeed() {
+        // Invoke
+        Need need = cupboardFileDAO.getNeed(99);
 
-//         // Analzye
-//         assertEquals(hero,testHeroes[0]);
-//     }
+        // Analzye
+        assertEquals(need,testNeeds[0]);
+    }
 
-//     @Test
-//     public void testDeleteHero() {
-//         // Invoke
-//         boolean result = assertDoesNotThrow(() -> heroFileDAO.deleteHero(99),
-//                             "Unexpected exception thrown");
+    @Test
+    public void testDeleteNeed() {
+        // Invoke
+        boolean result = assertDoesNotThrow(() -> cupboardFileDAO.deleteNeed(99),
+                            "Unexpected exception thrown");
 
-//         // Analzye
-//         assertEquals(result,true);
-//         // We check the internal tree map size against the length
-//         // of the test heroes array - 1 (because of the delete)
-//         // Because heroes attribute of HeroFileDAO is package private
-//         // we can access it directly
-//         assertEquals(heroFileDAO.heroes.size(),testHeroes.length-1);
-//     }
+        // Analzye
+        assertEquals(result,true);
+        // We check the internal tree map size against the length
+        // of the test heroes array - 1 (because of the delete)
+        // Because heroes attribute of HeroFileDAO is package private
+        // we can access it directly
+        assertEquals(cupboardFileDAO.cupboard.size(),testNeeds.length-1);
+    }
 
-//     @Test
-//     public void testCreateHero() {
-//         // Setup
-//         Hero hero = new Hero(102,"Wonder-Person");
+    @Test
+    public void testCreateNeed() {
+        // Setup
+        Need need = new Need(102, "Pencils", 1000, 0.50);
 
-//         // Invoke
-//         Hero result = assertDoesNotThrow(() -> heroFileDAO.createHero(hero),
-//                                 "Unexpected exception thrown");
+        // Invoke
+        Need result = assertDoesNotThrow(() -> cupboardFileDAO.createNeed(need),
+                                "Unexpected exception thrown");
 
-//         // Analyze
-//         assertNotNull(result);
-//         Hero actual = heroFileDAO.getHero(hero.getId());
-//         assertEquals(actual.getId(),hero.getId());
-//         assertEquals(actual.getName(),hero.getName());
-//     }
+        // Analyze
+        assertNotNull(result);
+        Need actual = cupboardFileDAO.getNeed(need.getId());
+        assertEquals(actual.getId(),need.getId());
+        assertEquals(actual.getName(),need.getName());
+        assertEquals(actual.getQuantity(),need.getQuantity());
+        assertEquals(actual.getCost(),need.getCost());
+    }
 
-//     @Test
-//     public void testUpdateHero() {
-//         // Setup
-//         Hero hero = new Hero(99,"Galactic Agent");
+    @Test
+    public void testUpdateNeed() {
+        // Setup
+        Need need = new Need(99, "Pens", 1000, 0.75);
 
-//         // Invoke
-//         Hero result = assertDoesNotThrow(() -> heroFileDAO.updateHero(hero),
-//                                 "Unexpected exception thrown");
+        // Invoke
+        Need result = assertDoesNotThrow(() -> cupboardFileDAO.updateNeed(need),
+                                "Unexpected exception thrown");
 
-//         // Analyze
-//         assertNotNull(result);
-//         Hero actual = heroFileDAO.getHero(hero.getId());
-//         assertEquals(actual,hero);
-//     }
+        // Analyze
+        assertNotNull(result);
+        Need actual = cupboardFileDAO.getNeed(need.getId());
+        assertEquals(actual,need);
+    }
 
-//     @Test
-//     public void testSaveException() throws IOException{
-//         doThrow(new IOException())
-//             .when(mockObjectMapper)
-//                 .writeValue(any(File.class),any(Hero[].class));
+    @Test
+    public void testSaveException() throws IOException{
+        doThrow(new IOException())
+            .when(mockObjectMapper)
+                .writeValue(any(File.class),any(Need[].class));
 
-//         Hero hero = new Hero(102,"Wi-Fire");
+        Need need = new Need(102, "Q-Tips", 500, 0.25);
 
-//         assertThrows(IOException.class,
-//                         () -> heroFileDAO.createHero(hero),
-//                         "IOException not thrown");
-//     }
+        assertThrows(IOException.class,
+                        () -> cupboardFileDAO.createNeed(need),
+                        "IOException not thrown");
+    }
 
-//     @Test
-//     public void testGetHeroNotFound() {
-//         // Invoke
-//         Hero hero = heroFileDAO.getHero(98);
+    @Test
+    public void testGetNeedNotFound() {
+        // Invoke
+        Need need = cupboardFileDAO.getNeed(98);
 
-//         // Analyze
-//         assertEquals(hero,null);
-//     }
+        // Analyze
+        assertEquals(need,null);
+    }
 
-//     @Test
-//     public void testDeleteHeroNotFound() {
-//         // Invoke
-//         boolean result = assertDoesNotThrow(() -> heroFileDAO.deleteHero(98),
-//                                                 "Unexpected exception thrown");
+    @Test
+    public void testDeleteNeedNotFound() {
+        // Invoke
+        boolean result = assertDoesNotThrow(() -> cupboardFileDAO.deleteNeed(98),
+                                                "Unexpected exception thrown");
 
-//         // Analyze
-//         assertEquals(result,false);
-//         assertEquals(heroFileDAO.heroes.size(),testHeroes.length);
-//     }
+        // Analyze
+        assertEquals(result,false);
+        assertEquals(cupboardFileDAO.cupboard.size(),testNeeds.length);
+    }
 
-//     @Test
-//     public void testUpdateHeroNotFound() {
-//         // Setup
-//         Hero hero = new Hero(98,"Bolt");
+    @Test
+    public void testUpdateNeedNotFound() {
+        // Setup
+        Need need = new Need(98, "Steak", 50, 15.00);
 
-//         // Invoke
-//         Hero result = assertDoesNotThrow(() -> heroFileDAO.updateHero(hero),
-//                                                 "Unexpected exception thrown");
+        // Invoke
+        Need result = assertDoesNotThrow(() -> cupboardFileDAO.updateNeed(need),
+                                                "Unexpected exception thrown");
 
-//         // Analyze
-//         assertNull(result);
-//     }
+        // Analyze
+        assertNull(result);
+    }
 
-//     @Test
-//     public void testConstructorException() throws IOException {
-//         // Setup
-//         ObjectMapper mockObjectMapper = mock(ObjectMapper.class);
-//         // We want to simulate with a Mock Object Mapper that an
-//         // exception was raised during JSON object deseerialization
-//         // into Java objects
-//         // When the Mock Object Mapper readValue method is called
-//         // from the HeroFileDAO load method, an IOException is
-//         // raised
-//         doThrow(new IOException())
-//             .when(mockObjectMapper)
-//                 .readValue(new File("doesnt_matter.txt"),Hero[].class);
+    @Test
+    public void testConstructorException() throws IOException {
+        // Setup
+        ObjectMapper mockObjectMapper = mock(ObjectMapper.class);
+        // We want to simulate with a Mock Object Mapper that an
+        // exception was raised during JSON object deseerialization
+        // into Java objects
+        // When the Mock Object Mapper readValue method is called
+        // from the HeroFileDAO load method, an IOException is
+        // raised
+        doThrow(new IOException())
+            .when(mockObjectMapper)
+                .readValue(new File("doesnt_matter.txt"),Need[].class);
 
-//         // Invoke & Analyze
-//         assertThrows(IOException.class,
-//                         () -> new HeroFileDAO("doesnt_matter.txt",mockObjectMapper),
-//                         "IOException not thrown");
-//     }
-// }
+        // Invoke & Analyze
+        assertThrows(IOException.class,
+                        () -> new CupboardFileDAO("doesnt_matter.txt",mockObjectMapper),
+                        "IOException not thrown");
+    }
+}
