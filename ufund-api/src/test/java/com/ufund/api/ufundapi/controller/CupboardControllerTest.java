@@ -8,7 +8,6 @@ import static org.mockito.Mockito.when;
 import java.io.IOException;
 
 import com.ufund.api.ufundapi.persistence.CupboardDAO;
-import com.ufund.api.ufundapi.model.Cupboard;
 import com.ufund.api.ufundapi.model.Need;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -43,8 +42,6 @@ public class CupboardControllerTest {
         Need[] needArray = new Need[1];
         needArray[0] = new Need(21, "Paper Towels", 100, 10.00);
         Need need = needArray[0];   // needed because when() was calling a need.getId() that didn't exist [AJ]
-
-        Cupboard cupboard = new Cupboard(1, "Wonderful", needArray);    // Why is this here? Cupboard is not used in this test [AJ]
     
         // When the same id is passed in, our mock Need DAO will return the Need object
         when(mockCupboardDAO.getNeed(need.getId())).thenReturn(need);

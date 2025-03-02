@@ -12,27 +12,26 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
-import com.ufund.api.ufundapi.model.Cupboard;
 import com.ufund.api.ufundapi.model.Need;
 
 /**
- * Implements the functionality for JSON file-based peristance for Heroes
+ * Implements the functionality for JSON file-based peristance for Needs
  * 
  * {@literal @}Component Spring annotation instantiates a single instance of this
  * class and injects the instance into other classes as needed
  * 
- * @author SWEN Faculty
+ * @author Team 9 (Courtesy of: SWEN Faculty)
  */
 @Component
 public class CupboardFileDAO implements CupboardDAO {
     private static final Logger LOG = Logger.getLogger(CupboardFileDAO.class.getName());
-    Map<Integer,Need> cupboard;   // Provides a local cache of the hero objects
+    Map<Integer,Need> cupboard;   // Provides a local cache of the need objects
                                 // so that we don't need to read from the file
                                 // each time
     private ObjectMapper objectMapper;  // Provides conversion between Cupboard
                                         // objects and JSON text format written
                                         // to the file
-    private static int nextId;  // The next Id to assign to a new hero
+    private static int nextId;  // The next Id to assign to a new need
     private String filename;    // Filename to read from and write to
 
     /**
@@ -46,11 +45,11 @@ public class CupboardFileDAO implements CupboardDAO {
     public CupboardFileDAO(@Value("${needs.file}") String filename,ObjectMapper objectMapper) throws IOException {
         this.filename = filename;
         this.objectMapper = objectMapper;
-        load();  // load the heroes from the file
+        load();  // load the needs from the file
     }
 
     /**
-     * Generates the next id for a new {@linkplain Cupboard hero}
+     * Generates the next id for a new {@linkplain Need need}
      * 
      * @return The next id
      */
@@ -61,26 +60,24 @@ public class CupboardFileDAO implements CupboardDAO {
     }
 
     /**
-     * Generates an array of {@linkplain Cupboard heroes} from the tree map
+     * Generates an array of {@linkplain Need needs} from the tree map
      * 
-     * @return  The array of {@link Cupboard heroes}, may be empty
+     * @return  The array of {@link Need needs}, may be empty
      */
     private Need[] getNeedsArray() {
-        // originally named getHeroesArray, renamed to getNeedsArray
         return getNeedsArray(null);
     }
 
     /**
-     * Generates an array of {@linkplain Cupboard heroes} from the tree map for any
-     * {@linkplain Cupboard heroes} that contains the text specified by containsText
+     * Generates an array of {@linkplain Need needs} from the tree map for any
+     * {@linkplain Need needs} that contains the text specified by containsText
      * <br>
-     * If containsText is null, the array contains all of the {@linkplain Cupboard heroes}
+     * If containsText is null, the array contains all of the {@linkplain Need needs}
      * in the tree map
      * 
-     * @return  The array of {@link Cupboard heroes}, may be empty
+     * @return  The array of {@link Need needs}, may be empty
      */
     private Need[] getNeedsArray(String containsText) { // if containsText == null, no filter
-        // originally named getHeroesArray, renamed to getNeedsArray
         ArrayList<Need> needArrayList = new ArrayList<>();
 
         for (Need need : cupboard.values()) {
@@ -95,9 +92,9 @@ public class CupboardFileDAO implements CupboardDAO {
     }
 
     /**
-     * Saves the {@linkplain Cupboard heroes} from the map into the file as an array of JSON objects
+     * Saves the {@linkplain Need needs} from the map into the file as an array of JSON objects
      * 
-     * @return true if the {@link Cupboard heroes} were written successfully
+     * @return true if the {@link Need needs} were written successfully
      * 
      * @throws IOException when file cannot be accessed or written to
      */
@@ -112,7 +109,7 @@ public class CupboardFileDAO implements CupboardDAO {
     }
 
     /**
-     * Loads {@linkplain Cupboard heroes} from the JSON file into the map
+     * Loads {@linkplain Need needs} from the JSON file into the map
      * <br>
      * Also sets next id to one more than the greatest id found in the file
      * 
@@ -124,12 +121,12 @@ public class CupboardFileDAO implements CupboardDAO {
         cupboard = new TreeMap<>();
         nextId = 0;
 
-        // Deserializes the JSON objects from the file into an array of heroes
+        // Deserializes the JSON objects from the file into an array of needs
         // readValue will throw an IOException if there's an issue with the file
         // or reading from the file
         Need[] needArray = objectMapper.readValue(new File(filename),Need[].class);
 
-        // Add each hero to the tree map and keep track of the greatest id
+        // Add each need to the tree map and keep track of the greatest id
         for (Need need : needArray) {
             cupboard.put(need.getId(),need);
             if (need.getId() > nextId)
@@ -154,7 +151,7 @@ public class CupboardFileDAO implements CupboardDAO {
     ** {@inheritDoc}
      */
     @Override
-    public Need[] findNeeds(String containsText) {
+    public Need[] findNeeds(String containsText) {  // Do we prefer the naming convention findNeeds or searchNeeds? [AJ]
         synchronized(cupboard) {
             return getNeedsArray(containsText);
         }
@@ -179,7 +176,7 @@ public class CupboardFileDAO implements CupboardDAO {
     @Override
     public Need createNeed(Need need) throws IOException {
         synchronized(cupboard) {
-            // We create a new hero object because the id field is immutable
+            // We create a new need object because the id field is immutable
             // and we need to assign the next unique id
             Need newNeed = new Need(nextId(), need.getName(), need.getQuantity(), need.getCost());
             cupboard.put(newNeed.getId(),newNeed);
@@ -195,7 +192,7 @@ public class CupboardFileDAO implements CupboardDAO {
     public Need updateNeed(Need Need) throws IOException {
         synchronized(cupboard) {
             if (cupboard.containsKey(Need.getId()) == false)
-                return null;  // hero does not exist
+                return null;  // need does not exist
 
                 cupboard.put(Need.getId(), Need);
             save(); // may throw an IOException
