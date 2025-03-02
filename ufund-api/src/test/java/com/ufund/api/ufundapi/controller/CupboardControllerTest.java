@@ -94,6 +94,7 @@ public class CupboardControllerTest {
         Need need = new Need(21, "Pencil Sharpener", 20, 30.00);
         // when createNeed is called, return true simulating successful
         // creation and save
+        when(mockCupboardDAO.findNeeds(need.getName())).thenReturn(new Need[0]);
         when(mockCupboardDAO.createNeed(need)).thenReturn(need);
 
         // Invoke
@@ -110,6 +111,7 @@ public class CupboardControllerTest {
         Need need = new Need(21, "Pencil", 1000, 0.50);
         // when createNeed is called, return false simulating failed
         // creation and save
+        when(mockCupboardDAO.findNeeds(need.getName())).thenReturn(new Need[1]);
         when(mockCupboardDAO.createNeed(need)).thenReturn(null);
 
         // Invoke
@@ -125,6 +127,7 @@ public class CupboardControllerTest {
         Need need = new Need(21, "Pencil", 1000, 0.50);
 
         // When createNeed is called on the Mock Need DAO, throw an IOException
+        when(mockCupboardDAO.findNeeds(need.getName())).thenReturn(new Need[0]);
         doThrow(new IOException()).when(mockCupboardDAO).createNeed(need);
 
         // Invoke
