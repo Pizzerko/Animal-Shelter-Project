@@ -53,7 +53,7 @@ public class CupboardFileDAOTest {
     }
 
     @Test
-    public void testGetNeeds() {
+    public void testGetNeeds1() {
         // Invoke
         Need[] cupboard = cupboardFileDAO.getNeeds();
 
@@ -92,7 +92,7 @@ public class CupboardFileDAOTest {
     }
 
     @Test
-    public void testGetNeed() {
+    public void testGetNeed1() {
         // Invoke
         Need need = cupboardFileDAO.getNeed(99);
 
@@ -139,6 +139,26 @@ public class CupboardFileDAOTest {
         // Because need attribute of NeedFileDAO is package private
         // we can access it directly
         assertEquals(cupboardFileDAO.cupboard.size(),testNeeds.length-3);
+    }
+
+    @Test
+    public void testGetNeeds2() {
+        // Invoke
+        Need[] cupboard = cupboardFileDAO.getNeeds();
+
+        // Analyze
+        assertEquals(cupboard.length,testNeeds.length);
+        for (int i = 0; i < testNeeds.length;++i)
+            assertEquals(cupboard[i],testNeeds[i]);
+    }
+
+    @Test
+    public void testGetNeed2() {
+        // Invoke
+        Need need = cupboardFileDAO.getNeed(100);
+
+        // Analzye
+        assertEquals(need,testNeeds[1]);
     }
 
     @Test
@@ -191,6 +211,26 @@ public class CupboardFileDAOTest {
         assertEquals(actual.getName(),need.getName());
         assertEquals(actual.getQuantity(),need.getQuantity());
         assertEquals(actual.getCost(),need.getCost());
+    }
+
+    @Test
+    public void testGetNeeds3() {
+        // Invoke
+        Need[] cupboard = cupboardFileDAO.getNeeds();
+
+        // Analyze
+        assertEquals(cupboard.length,testNeeds.length);
+        for (int i = 0; i < testNeeds.length;++i)
+            assertEquals(cupboard[i],testNeeds[i]);
+    }
+
+    @Test
+    public void testGetNeed3() {
+        // Invoke
+        Need need = cupboardFileDAO.getNeed(101);
+
+        // Analzye
+        assertEquals(need,testNeeds[2]);
     }
 
     @Test
