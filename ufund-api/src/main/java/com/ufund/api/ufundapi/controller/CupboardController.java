@@ -109,7 +109,6 @@ import com.ufund.api.ufundapi.model.Need;
      public ResponseEntity<Need[]> searchNeeds(@PathVariable String name) {
          LOG.info("GET /needs/?name="+name);
  
-         // Replace below with your implementation
          try {
              Need[] needs = cupboardDao.findNeeds(name);
              return new ResponseEntity<Need[]>(needs,HttpStatus.OK);
@@ -121,19 +120,18 @@ import com.ufund.api.ufundapi.model.Need;
      }
  
      /**
-      * Creates a {@linkplain Cupboard hero} with the provided hero object
+      * Creates a {@linkplain Need need} with the provided need object
       * 
-      * @param hero - The {@link Cupboard hero} to create
+      * @param need - The {@link Need need} to create
       * 
-      * @return ResponseEntity with created {@link Cupboard hero} object and HTTP status of CREATED<br>
-      * ResponseEntity with HTTP status of CONFLICT if {@link Cupboard hero} object already exists<br>
+      * @return ResponseEntity with created {@link Need need} object and HTTP status of CREATED<br>
+      * ResponseEntity with HTTP status of CONFLICT if {@link Need need} object already exists<br>
       * ResponseEntity with HTTP status of INTERNAL_SERVER_ERROR otherwise
       */
      @PostMapping("")
      public ResponseEntity<Need> createNeed(@RequestBody Need need) {
          //LOG.info("POST /needs " + need);
  
-         // Replace below with your implementation
          try {
             Need[] needs = cupboardDao.findNeeds(need.getName());
             if(needs.length != 0) {
@@ -160,8 +158,7 @@ import com.ufund.api.ufundapi.model.Need;
      @PutMapping("")
      public ResponseEntity<Need> updateNeed(@RequestBody Need need) {
          // LOG.info("PUT /needs " + need);
- 
-         // Replace below with your implementation
+
          try {
              if (cupboardDao.updateNeed(need) != null)
                  return new ResponseEntity<Need>(need,HttpStatus.OK);
