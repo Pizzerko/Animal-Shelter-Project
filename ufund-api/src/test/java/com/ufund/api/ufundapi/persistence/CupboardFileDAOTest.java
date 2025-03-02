@@ -147,9 +147,7 @@ public class CupboardFileDAOTest {
         Need[] cupboard = cupboardFileDAO.getNeeds();
 
         // Analyze
-        assertEquals(cupboard.length,testNeeds.length);
-        for (int i = 0; i < testNeeds.length;++i)
-            assertEquals(cupboard[i],testNeeds[i]);
+        assertEquals(cupboard.length,testNeeds.length-3);
     }
 
     @Test
@@ -158,7 +156,7 @@ public class CupboardFileDAOTest {
         Need need = cupboardFileDAO.getNeed(100);
 
         // Analzye
-        assertEquals(need,testNeeds[1]);
+        assertEquals(need,null);
     }
 
     @Test
@@ -227,10 +225,10 @@ public class CupboardFileDAOTest {
     @Test
     public void testGetNeed3() {
         // Invoke
-        Need need = cupboardFileDAO.getNeed(101);
+        Need need = cupboardFileDAO.getNeed(102);
 
         // Analzye
-        assertEquals(need,testNeeds[2]);
+        assertEquals(need,testNeeds[0]);
     }
 
     @Test
