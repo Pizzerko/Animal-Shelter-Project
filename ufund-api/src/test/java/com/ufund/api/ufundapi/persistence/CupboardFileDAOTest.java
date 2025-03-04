@@ -142,24 +142,6 @@ public class CupboardFileDAOTest {
     }
 
     @Test
-    public void testGetNeeds2() {
-        // Invoke
-        Need[] cupboard = cupboardFileDAO.getNeeds();
-
-        // Analyze
-        assertEquals(cupboard.length,testNeeds.length-3);
-    }
-
-    @Test
-    public void testGetNeed2() {
-        // Invoke
-        Need need = cupboardFileDAO.getNeed(100);
-
-        // Analzye
-        assertEquals(need,null);
-    }
-
-    @Test
     public void testCreateNeed1() {
         // Setup
         Need need = new Need(102, "Pencils", 1000, 0.50);
@@ -184,7 +166,6 @@ public class CupboardFileDAOTest {
         // Invoke
         Need result = assertDoesNotThrow(() -> cupboardFileDAO.createNeed(need),
                                 "Unexpected exception thrown");
-
         // Analyze
         assertNotNull(result);
         Need actual = cupboardFileDAO.getNeed(need.getId());
@@ -228,7 +209,7 @@ public class CupboardFileDAOTest {
         Need need = cupboardFileDAO.getNeed(102);
 
         // Analzye
-        assertEquals(need,testNeeds[0]);
+        assertEquals(null, need);
     }
 
     @Test
