@@ -1,25 +1,27 @@
 package com.ufund.api.ufundapi.persistence;
-import com.ufund.api.ufundapi.model.User;
+import java.io.IOException;
+import com.ufund.api.ufundapi.model.UserLogin;
 
-public class UserFileDAO {
+public class UserFileDAO implements UserDAO{
     
-    private User currentUser = null;
+    private UserLogin currentUser = null;
 
-    private User logIn(String username) {
-        if(username.equals("admin")) {
-            currentUser = new User("admin");
+    public UserLogin logIn(String username, String password) throws IOException{
+        if(password == null || password.isEmpty() || username == null || username.isEmpty()) {
+            return null;
         }
-        else {
-            currentUser = new User(username);
-        }
+        currentUser = new UserLogin(username, password);
         return currentUser;
     }
 
-    private void logout() {
+    public void logout() throws IOException {
+        if(currentUser != null) {
+            currentUser.setLoggedIn(false);
+        }
         currentUser = null;
     }
 
-    private User getCurrentUser() {
+    public UserLogin getCurrentUser() throws IOException {
         return currentUser;
     }
 
