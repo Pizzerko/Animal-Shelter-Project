@@ -14,12 +14,6 @@ export class NeedsComponent {
 
   constructor(private needService: NeedService, private messageService: MessageService) { }
 
-  selectedNeed?: Need;
-  onSelect(need: Need): void {
-    this.selectedNeed = need;
-    this.messageService.add(`NeedsComponent: Selected need id=${need.id}`);
-  }
-
   getNeeds(): void {
     this.needService.getNeeds()
       .subscribe(needs => this.needs = needs);

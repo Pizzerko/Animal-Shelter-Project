@@ -13,5 +13,10 @@ export class NeedService {
     return of(NEEDS);
   }
 
+  getNeed(id: number): Observable<Need> {
+    this.messageService.add(`NeedService: fetched need id=${id}`);
+    return of(NEEDS.find(need => need.id === id)!);
+  }
+
   constructor(private messageService: MessageService) { }
 }
