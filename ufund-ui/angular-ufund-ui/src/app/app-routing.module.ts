@@ -1,7 +1,10 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
+import { NeedsComponent } from './needs/needs.component';
 
-const routes: Routes = [];
+const routes: Routes = [
+  { path: 'needs', component: NeedsComponent }
+];
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
