@@ -9,8 +9,6 @@ import { NeedDetailComponent } from './need-detail/need-detail.component';
 import { MessagesComponent } from './messages/messages.component';
 import { DashboardComponent } from './dashboard/dashboard.component';
 import { HttpClientModule } from '@angular/common/http';
-import { HttpClientInMemoryWebApiModule } from 'angular-in-memory-web-api';
-import { InMemoryDataService } from './in-memory-data.service';
 import { NeedSearchComponent } from './need-search/need-search.component';
 
 @NgModule({
@@ -27,10 +25,7 @@ import { NeedSearchComponent } from './need-search/need-search.component';
     AppRoutingModule,
     FormsModule,
     NgFor,
-    HttpClientModule,
-    HttpClientInMemoryWebApiModule.forRoot(
-      InMemoryDataService, { dataEncapsulation: false }
-    )
+    HttpClientModule
   ],
   providers: [],
   bootstrap: [AppComponent]
