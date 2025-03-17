@@ -19,6 +19,11 @@ public class authenticationprovider implements AuthenticationProvider{
     @Autowired
     private UserDAO userDAO;
 
+    @Autowired
+    public authenticationprovider(UserDAO userDAO) {
+        this.userDAO = userDAO;
+    }
+
     @Override
     public Authentication authenticate(Authentication authentication) throws BadCredentialsException {
         String username = authentication.getName();

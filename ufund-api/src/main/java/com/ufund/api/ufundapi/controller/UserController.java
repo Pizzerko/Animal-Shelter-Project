@@ -49,8 +49,10 @@ public class UserController {
             UsernamePasswordAuthenticationToken authToken = new UsernamePasswordAuthenticationToken(user.getUsername(), user.getPassword());
             Authentication auth = authenticationManager.authenticate(authToken);
             if(auth.isAuthenticated()) {
+                LOG.info("User " + user.getUsername() + " logged in successfully.");
                 return new ResponseEntity<>(user, HttpStatus.OK);
             } else {
+                LOG.warning("Failed login attempt for user " + user.getUsername());
                 return new ResponseEntity<>(HttpStatus.UNAUTHORIZED);
             }
         }

@@ -1,7 +1,9 @@
 package com.ufund.api.ufundapi.persistence;
 import java.io.IOException;
 import com.ufund.api.ufundapi.model.UserLogin;
+import org.springframework.stereotype.Service;
 
+@Service
 public class UserFileDAO implements UserDAO{
     
     private UserLogin currentUser = null;
