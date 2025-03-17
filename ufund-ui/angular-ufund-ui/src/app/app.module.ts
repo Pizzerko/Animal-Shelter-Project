@@ -8,6 +8,10 @@ import { NgFor } from '@angular/common';
 import { NeedDetailComponent } from './need-detail/need-detail.component';
 import { MessagesComponent } from './messages/messages.component';
 import { DashboardComponent } from './dashboard/dashboard.component';
+import { HttpClientModule } from '@angular/common/http';
+import { HttpClientInMemoryWebApiModule } from 'angular-in-memory-web-api';
+import { InMemoryDataService } from './in-memory-data.service';
+import { NeedSearchComponent } from './need-search/need-search.component';
 
 @NgModule({
   declarations: [
@@ -15,13 +19,18 @@ import { DashboardComponent } from './dashboard/dashboard.component';
     NeedsComponent,
     NeedDetailComponent,
     MessagesComponent,
-    DashboardComponent
+    DashboardComponent,
+    NeedSearchComponent
   ],
   imports: [
     BrowserModule,
     AppRoutingModule,
     FormsModule,
-    NgFor
+    NgFor,
+    HttpClientModule,
+    HttpClientInMemoryWebApiModule.forRoot(
+      InMemoryDataService, { dataEncapsulation: false }
+    )
   ],
   providers: [],
   bootstrap: [AppComponent]

@@ -19,6 +19,20 @@ export class NeedsComponent {
       .subscribe(needs => this.needs = needs);
   }
 
+  add(name: string): void {
+    name = name.trim();
+    if (!name) { return; }
+    this.needService.addNeed({ name } as Need)
+      .subscribe(need => {
+        this.needs.push(need);
+      });
+  }
+
+  delete(need: Need): void {
+    this.needs = this.needs.filter(n => n !== need);
+    this.needService.deleteNeed(need.id).subscribe();
+  }
+
   ngOnInit() {
     this.getNeeds();
   }
