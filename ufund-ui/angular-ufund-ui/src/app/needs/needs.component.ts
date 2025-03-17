@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { Need } from '../need';
+import { NEEDS } from '../mock-needs';
 
 @Component({
   selector: 'app-needs',
@@ -8,10 +9,10 @@ import { Need } from '../need';
   styleUrl: './needs.component.css'
 })
 export class NeedsComponent {
-  need: Need = {
-    id: 1,
-    name: 'Apple',
-    quantity: 20,
-    cost: 2.00
-  };
+  needs = NEEDS;
+
+  selectedNeed?: Need;
+  onSelect(need: Need): void {
+    this.selectedNeed = need;
+  }
 }
