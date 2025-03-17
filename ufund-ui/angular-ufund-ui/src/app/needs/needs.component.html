@@ -8,13 +8,4 @@
     </li>
   </ul>
 
-  <div *ngIf="selectedNeed">
-    <h2>{{selectedNeed.name | uppercase}} Details</h2>
-    <div>id: {{selectedNeed.id}}</div>
-    <div>
-      <label for="Need-name">Name: </label>
-      <input id="Need-name" [(ngModel)]="selectedNeed.name" placeholder="name">
-    </div>
-    <div>Quantity: {{selectedNeed.quantity}}</div>
-    <div>Cost: {{selectedNeed.cost}}</div>
-  </div>
+<app-need-detail [need]="selectedNeed"></app-need-detail>

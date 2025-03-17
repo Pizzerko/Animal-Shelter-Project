@@ -7,5 +7,5 @@ import { Component } from '@angular/core';
   styleUrl: './app.component.css'
 })
 export class AppComponent {
-  title = 'Ufund UI - Version 0.0.3 (major.minor.patch)';
+  title = 'Ufund UI - Version 0.1.0 (major.minor.patch)';
 }

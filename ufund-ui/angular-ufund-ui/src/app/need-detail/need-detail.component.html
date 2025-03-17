@@ -1,0 +1,10 @@
+<div *ngIf="need">
+    <h2>{{need.name | uppercase}} Details</h2>
+    <div>id: {{need.id}}</div>
+    <div>
+      <label for="Need-name">Name: </label>
+      <input id="Need-name" [(ngModel)]="need.name" placeholder="name">
+    </div>
+    <div>Quantity: {{need.quantity}}</div>
+    <div>Cost: {{need.cost}}</div>
+  </div>
