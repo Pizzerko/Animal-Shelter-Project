@@ -6,12 +6,14 @@ import { AppComponent } from './app.component';
 import { NeedsComponent } from './needs/needs.component';
 import { NgFor } from '@angular/common';
 import { NeedDetailComponent } from './need-detail/need-detail.component';
+import { MessagesComponent } from './messages/messages.component';
 
 @NgModule({
   declarations: [
     AppComponent,
     NeedsComponent,
-    NeedDetailComponent
+    NeedDetailComponent,
+    MessagesComponent
   ],
   imports: [
     BrowserModule,

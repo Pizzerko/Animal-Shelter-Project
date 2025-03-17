@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { Need } from '../need';
 import { NeedService } from '../need.service';
+import { MessageService } from '../message.service';
 
 @Component({
   selector: 'app-needs',
@@ -11,11 +12,12 @@ import { NeedService } from '../need.service';
 export class NeedsComponent {
   needs: Need[] = [];
 
-  constructor(private needService: NeedService) { }
+  constructor(private needService: NeedService, private messageService: MessageService) { }
 
   selectedNeed?: Need;
   onSelect(need: Need): void {
     this.selectedNeed = need;
+    this.messageService.add(`NeedsComponent: Selected need id=${need.id}`);
   }
 
   getNeeds(): void {
