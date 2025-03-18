@@ -44,19 +44,25 @@ public class SecurityConfig {
                 .requestMatchers("/users/login").permitAll() // Allow access to login and register endpoints
                 .anyRequest().authenticated() // Require authentication for any other request
             )
-            //.formLogin(formLogin -> formLogin
-            //    .loginPage("/users/login") // Specify the custom login page URL
-            //    .permitAll()
-            //)
-            .csrf(csrf -> csrf.disable()) // Disable CSRF for API usage
-            .logout(logout -> logout
-                .logoutUrl("/users/logout")
-                .logoutSuccessHandler((request, response, authentication) -> {
-                    response.setStatus(HttpServletResponse.SC_OK);
-                    response.getWriter().write("{\"message\": \"Logout successful\"}");
-                    response.setContentType("application/json");
-                })
-            );
+        // Enable form-based login (optional if you are using it)
+        //.formLogin(formLogin -> formLogin
+        //    .loginPage("/users/login") // Specify the custom login page URL
+        //    .permitAll() // Allow access to the login page without authentication
+        //)
+        // Enable logout functionality
+        .logout(logout -> logout
+            .logoutUrl("/users/logout")
+            .logoutSuccessHandler((request, response, authentication) -> {
+                response.setStatus(HttpServletResponse.SC_OK);
+                response.getWriter().write("{\"message\": \"Logout successful\"}");
+                response.setContentType("application/json");
+            })
+        )
+        // Enable session management
+        .sessionManagement(session -> session
+            .sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED) // Create a session if needed
+            .invalidSessionUrl("/users/login?error=session") // Redirect to the login page if session is invalid
+        );
         return http.build();
 	}
 

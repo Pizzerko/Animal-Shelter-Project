@@ -25,7 +25,7 @@ public class authenticationprovider implements AuthenticationProvider{
     }
 
     @Override
-    public Authentication authenticate(Authentication authentication) throws AuthenticationException {
+    public Authentication authenticate(Authentication authentication) throws BadCredentialsException {
         String username = authentication.getName();
         String password = authentication.getCredentials().toString();
         try{
