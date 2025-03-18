@@ -9,6 +9,7 @@ geometry: margin=1in
 > and appear in the generated PDF in italics but do so only **after** all team members agree that the requirements for that section and current Sprint have been met. **Do not** delete future Sprint expectations._
 
 ## Team Information
+
 * Team name: TEAMNAME
 * Team members
   * Benson Zhou
@@ -21,16 +22,19 @@ geometry: margin=1in
 This is a summary of the project.
 
 ### Purpose
->  _**[Sprint 2 & 4]** Provide a very brief statement about the project and the most
+
+> _**[Sprint 2 & 4]** Provide a very brief statement about the project and the most
 > important user group and user goals._
+>
+> Sprint 2: 
 
 ### Glossary and Acronyms
+
 > _**[Sprint 2 & 4]** Provide a table of terms and acronyms._
 
-| Term | Definition |
-|------|------------|
-| SPA | Single Page |
-
+| Term | Definition  |
+| ---- | ----------- |
+| SPA  | Single Page |
 
 ## Requirements
 
@@ -41,14 +45,21 @@ This section describes the features of the application.
 > maybe Epics and critical Stories._
 
 ### Definition of MVP
+
 > _**[Sprint 2 & 4]** Provide a simple description of the Minimum Viable Product._
+> Sprint 2: For our Minimum Viable Product, we currently have a Login page, where users can login with their credentials.
+> From this, we are able to determine who is an Admin and Helper and divide up their respective roles. We also have a
+> basket feature for the Helper, where they are able to add and remove needs from and to a basket.
+>
+> Sprint 2: 
 
 ### MVP Features
->  _**[Sprint 4]** Provide a list of top-level Epics and/or Stories of the MVP._
+
+> _**[Sprint 4]** Provide a list of top-level Epics and/or Stories of the MVP._
 
 ### Enhancements
-> _**[Sprint 4]** Describe what enhancements you have implemented for the project._
 
+> _**[Sprint 4]** Describe what enhancements you have implemented for the project._
 
 ## Application Domain
 
@@ -59,7 +70,9 @@ This section describes the application domain.
 > _**[Sprint 2 & 4]** Provide a high-level overview of the domain for this application. You
 > can discuss the more important domain entities and their relationship
 > to each other._
-
+>
+>
+> Sprint 2:
 
 ## Architecture and Design
 
@@ -67,48 +80,49 @@ This section describes the application architecture.
 
 ### Summary
 
-The following Tiers/Layers model shows a high-level view of the webapp's architecture. 
+The following Tiers/Layers model shows a high-level view of the webapp's architecture.
 **NOTE**: detailed diagrams are required in later sections of this document.
 
 ![The Tiers & Layers of the Architecture](architecture-tiers-and-layers.png)
 
-The web application, is built using the Model–View–ViewModel (MVVM) architecture pattern. 
+The web application, is built using the Model–View–ViewModel (MVVM) architecture pattern.
 
-The Model stores the application data objects including any functionality to provide persistance. 
+The Model stores the application data objects including any functionality to provide persistance.
 
 The View is the client-side SPA built with Angular utilizing HTML, CSS and TypeScript. The ViewModel provides RESTful APIs to the client (View) as well as any logic required to manipulate the data objects from the Model.
 
 Both the ViewModel and Model are built using Java and Spring Framework. Details of the components within these tiers are supplied below.
-
 
 ### Overview of User Interface
 
 This section describes the web interface flow; this is how the user views and interacts with the web application.
 
 > _Provide a summary of the application's user interface.  Describe, from the user's perspective, the flow of the pages/navigation in the web application.
->  (Add low-fidelity mockups prior to initiating your **[Sprint 2]**  work so you have a good idea of the user interactions.) Eventually replace with representative screen shots of your high-fidelity results as these become available and finally include future recommendations improvement recommendations for your **[Sprint 4]** )_
-
+> (Add low-fidelity mockups prior to initiating your **[Sprint 2]**  work so you have a good idea of the user interactions.) Eventually replace with representative screen shots of your high-fidelity results as these become available and finally include future recommendations improvement recommendations for your **[Sprint 4]** )_
 
 ### View Tier
+
 > _**[Sprint 4]** Provide a summary of the View Tier UI of your architecture.
 > Describe the types of components in the tier and describe their
 > responsibilities.  This should be a narrative description, i.e. it has
 > a flow or "story line" that the reader can follow._
 
-> _**[Sprint 4]** You must  provide at least **2 sequence diagrams** as is relevant to a particular aspects 
-> of the design that you are describing.  (**For example**, in a shopping experience application you might create a 
+> _**[Sprint 4]** You must  provide at least **2 sequence diagrams** as is relevant to a particular aspects
+> of the design that you are describing.  (**For example**, in a shopping experience application you might create a
 > sequence diagram of a customer searching for an item and adding to their cart.)
-> As these can span multiple tiers, be sure to include an relevant HTTP requests from the client-side to the server-side 
+> As these can span multiple tiers, be sure to include an relevant HTTP requests from the client-side to the server-side
 > to help illustrate the end-to-end flow._
 
 > _**[Sprint 4]** To adequately show your system, you will need to present the **class diagrams** where relevant in your design. Some additional tips:_
- >* _Class diagrams only apply to the **ViewModel** and **Model** Tier_
->* _A single class diagram of the entire system will not be effective. You may start with one, but will be need to break it down into smaller sections to account for requirements of each of the Tier static models below._
- >* _Correct labeling of relationships with proper notation for the relationship type, multiplicities, and navigation information will be important._
- >* _Include other details such as attributes and method signatures that you think are needed to support the level of detail in your discussion._
+>
+> * _Class diagrams only apply to the **ViewModel** and **Model** Tier_
+> * _A single class diagram of the entire system will not be effective. You may start with one, but will be need to break it down into smaller sections to account for requirements of each of the Tier static models below._
+> * _Correct labeling of relationships with proper notation for the relationship type, multiplicities, and navigation information will be important._
+> * _Include other details such as attributes and method signatures that you think are needed to support the level of detail in your discussion._
 
 ### ViewModel Tier
-The class supporting this tier is CupboardController.java and its job is to utilize the implemented methods in CupboardFileDAO and send an appropriate HTTP response. It essentially is the connection to the view tier with the model tier. 
+
+The class supporting this tier is CupboardController.java and its job is to utilize the implemented methods in CupboardFileDAO and send an appropriate HTTP response. It essentially is the connection to the view tier with the model tier.
 While the view tier is not implemented yet, the class is also mainly responsible for returning HTTPstatus codes and checking whether user request's are valid, or have conflict, or have errors.
 
 > _**[Sprint 4]** Provide a summary of this tier of your architecture. This
@@ -117,11 +131,12 @@ While the view tier is not implemented yet, the class is also mainly responsible
 
 > _At appropriate places as part of this narrative provide **one** or more updated and **properly labeled**
 > static models (UML class diagrams) with some details such as associations (connections) between classes, and critical attributes and methods. (**Be sure** to revisit the Static **UML Review Sheet** to ensure your class diagrams are using correct format and syntax.)_
-> 
+
 ![Replace with your ViewModel Tier class diagram 1, etc.](model-placeholder.png)
 
 ### Model Tier
-The Model Tier consists of classes that define the program's core data structures and logic. They act as the foundation of the application's data handling. The Need class represents an essential item that is required with attributes: id, name, quantity, and cost. 
+
+The Model Tier consists of classes that define the program's core data structures and logic. They act as the foundation of the application's data handling. The Need class represents an essential item that is required with attributes: id, name, quantity, and cost.
 They provide getter and setter methods for modifying and retrieving need-related data. The cupboard class represents a storage unit that holds various Need items. Additionally, the CupboardDao and CupboardFileDAO classes facilitate the abstraction and implementation of the methods for the basic functions required for Sprint 1.
 
 > _**[Sprint 2, 3 & 4]** Provide a summary of this tier of your architecture. This
@@ -130,7 +145,7 @@ They provide getter and setter methods for modifying and retrieving need-related
 
 > _At appropriate places as part of this narrative provide **one** or more updated and **properly labeled**
 > static models (UML class diagrams) with some details such as associations (connections) between classes, and critical attributes and methods. (**Be sure** to revisit the Static **UML Review Sheet** to ensure your class diagrams are using correct format and syntax.)_
-> 
+
 ![Replace with your Model Tier class diagram 1, etc.](model-placeholder.png)
 
 ## OO Design Principles
@@ -139,11 +154,11 @@ Single responsibility: Our team considered this since it is important to impleme
 
 Low coupling: Instead of having a class with too many responsibilities, we decideded that it would be best if we divided the responsibilities into more classes. For instance, we had a CupboardController, CupboardDAO (The interface), CupboardFileDAO, and Cupboard classes, where they are various relationships are established between them.
 
-Information Expert: We wanted to assign responsibility to the class that has the information needed to fulfill the responsibility because it wouldn't make sense otherwise. In other words, we wanted to place code that uses or processes attribute data in the class that holds the attributes. To accomplish this, we had a Cupboard and Need class with their respective methods in each. 
+Information Expert: We wanted to assign responsibility to the class that has the information needed to fulfill the responsibility because it wouldn't make sense otherwise. In other words, we wanted to place code that uses or processes attribute data in the class that holds the attributes. To accomplish this, we had a Cupboard and Need class with their respective methods in each.
 
 Controller: Since we want a class to have the responsibility to receive and coordinate a system operation, we thought it would make sense for it to be the CupboardController, which would fulfill the duties of the GRASP Controller.
 
-Open/Closed: The need class remainds untouched whenever new features will be developed in the future. Other classes extend Needs so that new functionality can be added in those classes instead. 
+Open/Closed: The need class remainds untouched whenever new features will be developed in the future. Other classes extend Needs so that new functionality can be added in those classes instead.
 
 Dependancy Inversion: Our group met this principle by utilizing an interface, which is CupboardDAO.java. This file holds all the methods to be implemented, leading all the other files to depend on the abstraction instead of concrete implementations.
 
@@ -151,43 +166,56 @@ Law of Demeter: Every class only references methods within its own class or meth
 
 Pure Fabrication: Every class handles a specific job or responsibility. No additional classes have been made to handle responsibilities that the current classes don't already handle.
 
-
 > _**[Sprint 2, 3 & 4]** Will eventually address upto **4 key OO Principles** in your final design. Follow guidance in augmenting those completed in previous Sprints as indicated to you by instructor. Be sure to include any diagrams (or clearly refer to ones elsewhere in your Tier sections above) to support your claims._
 
 > _**[Sprint 3 & 4]** OO Design Principles should span across **all tiers.**_
 
 ## Static Code Analysis/Future Design Improvements
-> _**[Sprint 4]** With the results from the Static Code Analysis exercise, 
-> **Identify 3-4** areas within your code that have been flagged by the Static Code 
-> Analysis Tool (SonarQube) and provide your analysis and recommendations.  
+
+> _**[Sprint 4]** With the results from the Static Code Analysis exercise,
+> **Identify 3-4** areas within your code that have been flagged by the Static Code
+> Analysis Tool (SonarQube) and provide your analysis and recommendations.
 > Include any relevant screenshot(s) with each area._
 
 > _**[Sprint 4]** Discuss **future** refactoring and other design improvements your team would explore if the team had additional time._
 
 ## Testing
+
 > _This section will provide information about the testing performed
 > and the results of the testing._
 
 ### Acceptance Testing
+
 > _**[Sprint 2 & 4]** Report on the number of user stories that have passed all their
 > acceptance criteria tests, the number that have some acceptance
 > criteria tests failing, and the number of user stories that
 > have not had any testing yet. Highlight the issues found during
 > acceptance testing and if there are any concerns._
+>
+> Sprint 2:
 
 ### Unit Testing and Code Coverage
+
 > _**[Sprint 4]** Discuss your unit testing strategy. Report on the code coverage
 > achieved from unit testing of the code base. Discuss the team's
 > coverage targets, why you selected those values, and how well your
 > code coverage met your targets._
 
->_**[Sprint 2, 3 & 4]** **Include images of your code coverage report.** If there are any anomalies, discuss
+> _**[Sprint 2, 3 & 4]** **Include images of your code coverage report.** If there are any anomalies, discuss
 > those._
+>
+> Spring 2: 
 
 ## Ongoing Rationale
->_**[Sprint 1, 2, 3 & 4]** Throughout the project, provide a time stamp **(yyyy/mm/dd): Sprint # and description** of any _**mayor**_ team decisions or design milestones/changes and corresponding justification._
-(2025/02/13): Sprint 1 Created the Cupboard branch, where we created the controller, mode, and persistence files for Cupboard
-(2025/02/14): Sprint 1 Created the Need.java file and implemented its methods
-(2025/02/17): Sprint 1 Finished implementing the various methods and connecting the files with each other
-(2025/02/18): Sprint 1 Debugged the demo file for recording the demo video
-(2025/02/19): Sprint 1 Filmed the demo video and ensured everything works as expected
+
+> _**[Sprint 1, 2, 3 & 4]** Throughout the project, provide a time stamp **(yyyy/mm/dd): Sprint # and description** of any _**mayor**_ team decisions or design milestones/changes and corresponding justification._
+> (2025/02/13): Sprint 1 Created the Cupboard branch, where we created the controller, mode, and persistence files for Cupboard
+> (2025/02/14): Sprint 1 Created the Need.java file and implemented its methods
+> (2025/02/17): Sprint 1 Finished implementing the various methods and connecting the files with each other
+> (2025/02/18): Sprint 1 Debugged the demo file for recording the demo video
+> (2025/02/19): Sprint 1 Filmed the demo video and ensured everything works as expected
+> (2025/02/26): Sprint 2 Finished implementing the test cases for NeedTest
+> (2025/03/02): Sprint 2 Finished implementing the test cases for CupboardControllerTest
+> (2025/03/03): Sprint 2 Finished implementing the test cases for CupboardFileDAOTest
+> (2025/03/17): Sprint 2 Created the Login branch, where we we created the controller, mode, and persistence files for Login
+> (2025/03/17): Spring 2 Created the angular ui branch, which would be used for the front end part of our project
