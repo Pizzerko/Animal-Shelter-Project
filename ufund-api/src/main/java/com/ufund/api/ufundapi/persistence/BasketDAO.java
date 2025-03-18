@@ -34,4 +34,13 @@ public interface BasketDAO {
      * @throws IOException if underlying storage cannot be accessed
      */
     boolean deleteNeed(int id) throws IOException;
+
+    /**
+     * Retrieves all {@linkplain Need needs}
+     * 
+     * @return An array of {@link Need need} objects, may be empty
+     * 
+     * @throws IOException if an issue with underlying storage
+     */
+    Need[] getNeeds() throws IOException;
 }
