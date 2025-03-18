@@ -11,10 +11,10 @@ public class UserLogin {
     @JsonProperty("isLoggedIn") private boolean isLoggedIn;
 
 
-    public UserLogin(@JsonProperty String user, @JsonProperty String pass) {
-        username = user;
+    public UserLogin(@JsonProperty String username, @JsonProperty String password) {
+        this.username = username;
         role = "helper";
-        password = pass;
+        this.password = password;
         if(username.equals("admin")) {
             role = "admin";
         }

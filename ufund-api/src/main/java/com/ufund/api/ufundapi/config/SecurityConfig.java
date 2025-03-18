@@ -10,9 +10,13 @@ import org.springframework.security.config.annotation.authentication.builders.Au
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+
+import jakarta.servlet.http.HttpServletResponse;
+
 import java.util.List;
 
 @Configuration
@@ -37,14 +41,21 @@ public class SecurityConfig {
 	public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
         .authorizeHttpRequests(authorizeRequests -> authorizeRequests
-                .requestMatchers("/users/login").permitAll() // Allow access to login and register endpoints
+                .requestMatchers("/users/login", "/users/logout").permitAll() // Allow access to login and register endpoints
                 .anyRequest().authenticated() // Require authentication for any other request
             )
-            .formLogin(formLogin -> formLogin
-                .loginPage("/users/login") // Specify the custom login page URL
-                .permitAll()
-            )
+            //.formLogin(formLogin -> formLogin
+            //    .loginPage("/users/login") // Specify the custom login page URL
+            //    .permitAll()
+            //)
+            .sessionManagement(session -> session
+                .sessionCreationPolicy(SessionCreationPolicy.STATELESS)) // Ensure stateless authentication for APIs
+            .csrf(csrf -> csrf.disable()) // Disable CSRF for API usage
             .logout(logout -> logout
+                .logoutUrl("/users/logout")
+                .logoutSuccessHandler((request, response, authentication) -> {
+                    response.setStatus(HttpServletResponse.SC_OK);  // Return 200 OK instead of redirect
+                })
                 .permitAll()
             );
         return http.build();
