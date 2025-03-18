@@ -24,6 +24,7 @@ This is a summary of the project.
 >  _**[Sprint 2 & 4]** Provide a very brief statement about the project and the most
 > important user group and user goals._
 
+
 ### Glossary and Acronyms
 > _**[Sprint 2 & 4]** Provide a table of terms and acronyms._
 
@@ -42,6 +43,9 @@ This section describes the features of the application.
 
 ### Definition of MVP
 > _**[Sprint 2 & 4]** Provide a simple description of the Minimum Viable Product._
+Sprint 2: For our Minimum Viable Product, we currently have a Login page, where users can login with their credentials.
+From this, we are able to determine who is an Admin and Helper and divide up their respective roles. We also have a 
+basket feature for the Helper, where they are able to add and remove needs from and to a basket. 
 
 ### MVP Features
 >  _**[Sprint 4]** Provide a list of top-level Epics and/or Stories of the MVP._
@@ -59,6 +63,7 @@ This section describes the application domain.
 > _**[Sprint 2 & 4]** Provide a high-level overview of the domain for this application. You
 > can discuss the more important domain entities and their relationship
 > to each other._
+Sprint 2: 
 
 
 ## Architecture and Design
@@ -191,3 +196,8 @@ Pure Fabrication: Every class handles a specific job or responsibility. No addit
 (2025/02/17): Sprint 1 Finished implementing the various methods and connecting the files with each other
 (2025/02/18): Sprint 1 Debugged the demo file for recording the demo video
 (2025/02/19): Sprint 1 Filmed the demo video and ensured everything works as expected
+(2025/02/26): Sprint 2 Finished implementing the test cases for NeedTest
+(2025/03/02): Sprint 2 Finished implementing the test cases for CupboardControllerTest
+(2025/03/03): Sprint 2 Finished implementing the test cases for CupboardFileDAOTest
+(2025/03/17): Sprint 2 Created the Login branch, where we we created the controller, mode, and persistence files for Login
+(2025/03/17): Spring 2 Created the angular ui branch, which would be used for the front end part of our project
