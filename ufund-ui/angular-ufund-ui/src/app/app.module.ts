@@ -10,6 +10,7 @@ import { MessagesComponent } from './messages/messages.component';
 import { DashboardComponent } from './dashboard/dashboard.component';
 import { HttpClientModule } from '@angular/common/http';
 import { NeedSearchComponent } from './need-search/need-search.component';
+import { LoginComponent } from './login/login.component';
 
 @NgModule({
   declarations: [
@@ -18,7 +19,8 @@ import { NeedSearchComponent } from './need-search/need-search.component';
     NeedDetailComponent,
     MessagesComponent,
     DashboardComponent,
-    NeedSearchComponent
+    NeedSearchComponent,
+    LoginComponent
   ],
   imports: [
     BrowserModule,
