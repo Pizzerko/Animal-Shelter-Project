@@ -1,0 +1,9 @@
+<div *ngIf="need">
+    <h2>{{need.name | uppercase}} Details</h2>
+    <div>id: {{need.id}}</div>
+    <div>Name: {{need.name}}</div>
+    <div>Quantity: {{need.quantity}}</div>
+    <div>Cost: {{need.cost}}</div>
+  </div>
+
+  <button type="button" (click)="goBack()">Back</button>
