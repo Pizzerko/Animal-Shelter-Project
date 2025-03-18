@@ -1,0 +1,20 @@
+<h2>My Needs</h2>
+<div>
+  <label for="new-needName">Need name: </label>
+  <input id="new-needName" #newNeedName />
+  <label for="new-needQuantity">Need quantity: </label>
+  <input id="new-needQuantity" #newNeedQuantity />
+  <label for="new-needCost">Need cost: </label>
+  <input id="new-needCost" #newNeedCost />
+  <button type="button" class="add-button" (click)="add(newNeedName.value, newNeedQuantity.value, newNeedCost.value); newNeedName.value=''; newNeedQuantity.value=''; newNeedCost.value='';">
+    Add
+  </button>
+</div>
+<ul class="needs">
+    <li *ngFor="let need of needs">
+      <a routerLink="/detail/{{need.id}}">
+        <span class="badge">{{need.id}}</span> {{need.name}}
+      </a>
+      <button type="button" class="delete-button" title="delete need" (click)="delete(need)">x</button>
+    </li>
+  </ul>
