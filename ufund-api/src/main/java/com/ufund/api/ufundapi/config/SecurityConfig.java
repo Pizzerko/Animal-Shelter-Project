@@ -45,10 +45,10 @@ public class SecurityConfig {
                 .anyRequest().authenticated() // Require authentication for any other request
             )
         // Enable form-based login (optional if you are using it)
-        //.formLogin(formLogin -> formLogin
-        //    .loginPage("/users/login") // Specify the custom login page URL
-        //    .permitAll() // Allow access to the login page without authentication
-        //)
+        .formLogin(formLogin -> formLogin
+            .loginPage("/users/login") // Specify the custom login page URL
+            .permitAll() // Allow access to the login page without authentication
+        )
         // Enable logout functionality
         .logout(logout -> logout
             .logoutUrl("/users/logout")

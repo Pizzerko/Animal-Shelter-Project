@@ -1,4 +1,4 @@
-package com.ufund.api.ufundapi.config;
+/package com.ufund.api.ufundapi.config;
 
 import com.ufund.api.ufundapi.persistence.UserDAO;
 import com.ufund.api.ufundapi.model.UserLogin;
@@ -49,4 +49,4 @@ public class authenticationprovider implements AuthenticationProvider{
     public boolean supports(Class<?> authentication) {
         return UsernamePasswordAuthenticationToken.class.isAssignableFrom(authentication);
     }
-}
+} */
