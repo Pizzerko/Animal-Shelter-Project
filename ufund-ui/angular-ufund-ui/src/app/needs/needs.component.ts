@@ -19,10 +19,18 @@ export class NeedsComponent {
       .subscribe(needs => this.needs = needs);
   }
 
-  add(name: string): void {
+  add(name: string, quantity_str: string, cost_str: string): void {
+    // trims to avoid empty strings
     name = name.trim();
-    if (!name) { return; }
-    this.needService.addNeed({ name } as Need)
+    quantity_str = quantity_str.trim();
+    let quantity: number;
+    quantity = Number(quantity_str);
+    cost_str = cost_str.trim();
+    let cost: number;
+    cost = Number(cost_str);
+    if (!name || !quantity_str || !cost_str) { return; }
+
+    this.needService.addNeed({ id: 0, name, quantity, cost } as Need)
       .subscribe(need => {
         this.needs.push(need);
       });
