@@ -24,7 +24,8 @@ This is a summary of the project.
 ### Purpose
 
 > _**[Sprint 2 & 4]** Provide a very brief statement about the project and the most important user group and user goals._
-
+>
+> Our project will be focused on helping animals at an Animal Shelter, where Needs required by the shelter are displayed for Helpers so that they can hopefully be purchased. The most important user groups are the Admin and Helpers. Goals for the Admin would be to create, add, delete, update, and view the Needs in the Cupboard. Along with that, they would answer any questions on the Q&A Forum posted by any Helpers. Goals for the Helper would be the ability to view and search for Needs, posts questions on the Q&A Forum, add and remove Needs from the basket, and ultimately checkout the Needs from their basket.
 
 ### Glossary and Acronyms
 
@@ -45,7 +46,7 @@ This section describes the features of the application.
 ### Definition of MVP
 
 > _**[Sprint 2 & 4]** Provide a simple description of the Minimum Viable Product._
-Our Minimum Viable Product for Sprint 2 is basically the foundation of system. It implements the essentials features we need to start the program which includes basic user interactions and functions. To start off, we build a login page that allows users to login with their credentials. From this, the system determines if the account is linked to a helper or admin role. Based on the role, the user will have permission to different functions and responsibilities. In addition, we created a basket feature that allows helpers to add or remove needs for efficient access to important needs. Lastly, the angular part of the program allows us to create a user web interface, providing a smooth experience for users. The website will include all the features and overall will make the application easier to use.
+> Our Minimum Viable Product for Sprint 2 is basically the foundation of system. It implements the essentials features we need to start the program which includes basic user interactions and functions. To start off, we build a login page that allows users to login with their credentials. From this, the system determines if the account is linked to a helper or admin role. Based on the role, the user will have permission to different functions and responsibilities. In addition, we created a basket feature that allows helpers to add or remove needs for efficient access to important needs. Lastly, the angular part of the program allows us to create a user web interface, providing a smooth experience for users. The website will include all the features and overall will make the application easier to use.
 
 ### MVP Features
 
@@ -59,10 +60,10 @@ Our Minimum Viable Product for Sprint 2 is basically the foundation of system. I
 
 This section describes the application domain.
 
-![Domain Model](domain-model-placeholder.png)
+![1742342047055](image/DesignDoc/1742342047055.png)
 
 > _**[Sprint 2 & 4]** Provide a high-level overview of the domain for this application. You can discuss the more important domain entities and their relationship to each other._
-Currently in sprint 2, the applications includes admin, helper, login, cupboard, need, and basket as part of the domain. The program initially starts at the login stage where users enter in credentials and are given the role as admin or helper. Admin have more control over the system and manages the cupboard by adding or removing any items they see fit. Helpers are the ones that directly interact with the needs. They can view all the needs or search for a specific one while also being able to add or remove needs in the basket. The cupboard is the inventory of all the needs while basket only stores a few temperory needs that more currently being prioritized over others.
+> Currently in sprint 2, the applications includes admin, helper, login, cupboard, need, and basket as part of the domain. The program initially starts at the login stage where users enter in credentials and are given the role as admin or helper. Admin have more control over the system and manages the cupboard by adding or removing any items they see fit. Helpers are the ones that directly interact with the needs. They can view all the needs or search for a specific one while also being able to add or remove needs in the basket. The cupboard is the inventory of all the needs while basket only stores a few temperory needs that more currently being prioritized over others.
 
 ## Architecture and Design
 
@@ -194,7 +195,7 @@ Pure Fabrication: Every class handles a specific job or responsibility. No addit
 > _**[Sprint 2, 3 & 4]** **Include images of your code coverage report.** If there are any anomalies, discuss
 > those._
 >
-> Spring 2: 
+> Spring 2:
 
 ## Ongoing Rationale
 
