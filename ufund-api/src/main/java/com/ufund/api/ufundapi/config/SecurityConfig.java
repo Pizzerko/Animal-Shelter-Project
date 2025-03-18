@@ -41,22 +41,21 @@ public class SecurityConfig {
 	public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
         .authorizeHttpRequests(authorizeRequests -> authorizeRequests
-                .requestMatchers("/users/login", "/users/logout").permitAll() // Allow access to login and register endpoints
+                .requestMatchers("/users/login").permitAll() // Allow access to login and register endpoints
                 .anyRequest().authenticated() // Require authentication for any other request
             )
             //.formLogin(formLogin -> formLogin
             //    .loginPage("/users/login") // Specify the custom login page URL
             //    .permitAll()
             //)
-            .sessionManagement(session -> session
-                .sessionCreationPolicy(SessionCreationPolicy.STATELESS)) // Ensure stateless authentication for APIs
             .csrf(csrf -> csrf.disable()) // Disable CSRF for API usage
             .logout(logout -> logout
                 .logoutUrl("/users/logout")
                 .logoutSuccessHandler((request, response, authentication) -> {
-                    response.setStatus(HttpServletResponse.SC_OK);  // Return 200 OK instead of redirect
+                    response.setStatus(HttpServletResponse.SC_OK);
+                    response.getWriter().write("{\"message\": \"Logout successful\"}");
+                    response.setContentType("application/json");
                 })
-                .permitAll()
             );
         return http.build();
 	}

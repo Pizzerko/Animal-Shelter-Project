@@ -79,7 +79,7 @@ import com.ufund.api.ufundapi.model.Need;
       * HTTP status of OK<br>
       * ResponseEntity with HTTP status of INTERNAL_SERVER_ERROR otherwise
       */
-     @GetMapping("")
+     @GetMapping("/")
      public ResponseEntity<Need[]> getNeeds() {
          LOG.info("GET /needs");
  
