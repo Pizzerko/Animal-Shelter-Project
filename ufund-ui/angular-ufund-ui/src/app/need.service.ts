@@ -60,7 +60,7 @@ export class NeedService {
       // if not search term, return empty need array.
       return of([]);
     }
-    return this.http.get<Need[]>(`${this.needsUrl}/?name=${term}`).pipe(
+    return this.http.get<Need[]>(`${this.needsUrl}/search/${term}`).pipe(
       tap(x => x.length ?
         this.log(`found needs matching "${term}"`) :
         this.log(`no needs matching "${term}"`)),
@@ -70,7 +70,7 @@ export class NeedService {
 
   constructor(private messageService: MessageService, private http: HttpClient) { }
 
-  private needsUrl = 'http://localhost:8080/needs';  // URL to web api
+  private needsUrl = 'http://localhost:8080/needs';  // URL to needs page
 
   httpOptions = {
     headers: new HttpHeaders({ 'Content-Type': 'application/json' })
