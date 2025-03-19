@@ -8,7 +8,7 @@ import { NeedService } from '../need.service';
   selector: 'app-need-detail',
   standalone: false,
   templateUrl: './need-detail.component.html',
-  styleUrl: './need-detail.component.css'
+  styleUrls: ['./need-detail.component.css']
 })
 export class NeedDetailComponent {
   @Input() need?: Need;
