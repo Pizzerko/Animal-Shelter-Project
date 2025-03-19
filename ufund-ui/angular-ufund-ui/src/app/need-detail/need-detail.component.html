@@ -1,4 +1,27 @@
-<div *ngIf="need">
+<a *ngIf="isAdmin()">
+  <div *ngIf="need">
+    <h2>{{need.name | uppercase}} Details</h2>
+    <div>id: {{need.id}}</div>
+    <div>
+      <label for="needName">Name: </label>
+      <input id="needName" [(ngModel)]="need.name" placeholder="need name"/>
+    </div>
+    <div>
+      <label for="needQuantity">Quantity: </label>
+      <input id="needQuantity" [(ngModel)]="need.quantity" placeholder="need quantity"/>
+    </div>
+    <div>
+      <label for="needCost">Cost: </label>
+      <input id="needCost" [(ngModel)]="need.cost" placeholder="need cost"/>
+    </div>
+  </div>
+
+  <button type="button" (click)="goBack()">Back</button>
+  <button type="button" (click)="save()">Save</button>
+</a>
+
+<a *ngIf="!isAdmin()">
+  <div *ngIf="need">
     <h2>{{need.name | uppercase}} Details</h2>
     <div>id: {{need.id}}</div>
     <div>Name: {{need.name}}</div>
@@ -7,3 +30,4 @@
   </div>
 
   <button type="button" (click)="goBack()">Back</button>
+</a>
