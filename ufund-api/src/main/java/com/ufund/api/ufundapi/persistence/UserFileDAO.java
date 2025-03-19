@@ -27,4 +27,11 @@ public class UserFileDAO implements UserDAO{
         return currentUser;
     }
 
+    public void createUser(String username, String password) throws IOException {
+        if(password == null || password.isEmpty() || username == null || username.isEmpty()) {
+            return;
+        }
+        currentUser = new UserLogin(username, password);
+    }
+
 }

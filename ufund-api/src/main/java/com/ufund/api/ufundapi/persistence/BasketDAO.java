@@ -20,7 +20,7 @@ public interface BasketDAO {
      * 
      * @throws IOException if underlying storage cannot be accessed
      */
-    boolean addNeed(int id) throws IOException;
+    boolean addNeed(int id, int num) throws IOException;
     
     /**
      * Deletes a {@linkplain Need Need} with the given id

@@ -30,7 +30,7 @@ import com.ufund.api.ufundapi.model.Need;
  */
 
  @RestController
- @RequestMapping("cupboard/needs")
+ @RequestMapping("cupboard")
  public class CupboardController {
      private static final Logger LOG = Logger.getLogger(CupboardController.class.getName());
      private CupboardDAO cupboardDao;
@@ -79,7 +79,7 @@ import com.ufund.api.ufundapi.model.Need;
       * HTTP status of OK<br>
       * ResponseEntity with HTTP status of INTERNAL_SERVER_ERROR otherwise
       */
-     @GetMapping("/")
+     @GetMapping("")
      public ResponseEntity<Need[]> getNeeds() {
          LOG.info("GET /needs");
  
@@ -129,8 +129,7 @@ import com.ufund.api.ufundapi.model.Need;
       */
      @PostMapping("")
      public ResponseEntity<Need> createNeed(@RequestBody Need need) {
-         //LOG.info("POST /needs " + need);
- 
+         LOG.info("POST /needs " + need);
          try {
             Need[] needs = cupboardDao.findNeeds(need.getName());
             if(needs.length != 0) {
