@@ -42,7 +42,7 @@ public class UserFileDAOTest {
         testUser = new UserLogin[3];
         testUser[0] = new UserLogin("admin", "12345");
         testUser[1] = new UserLogin("benson", "hello");
-        testUser[2] = new UserLogin("jimmy", "lol");
+        testUser[2] = new UserLogin("jimmy", "");
 
         // When the object mapper is supposed to read from the file
         // the mock object mapper will return the needs array above
@@ -53,23 +53,33 @@ public class UserFileDAOTest {
     }
 
     @Test
-    public void testLogIn() {
-        
+    public void testLogIn() throws IOException {
+        testUser[1] = userFileDAO.logIn("benson", "hello");
+        assertEquals(testUser[0].isLoggedIn(), true);
+    }
+
+    @Test
+    public void testLogInFail() throws IOException {
+        testUser[2] = userFileDAO.logIn("jimmy", "");
+        assertEquals(testUser[1].isLoggedIn(), false);
     }
 
     @Test 
-    public void testLogout() {
-        
+    public void testLogout() throws IOException {
+        userFileDAO.logout();
+        assertEquals(testUser[0].isLoggedIn(), false);
     }
 
     @Test 
-    public void testGetCurrentUser() {
+    public void testGetCurrentUser() throws IOException {
+        testUser[1] = userFileDAO.logIn("benson", "hello");
         UserLogin user = userFileDAO.getCurrentUser();
         assertEquals(user, testUser[1]);
     }
 
     @Test 
-    public void testGetCurrentUserNotFound() {
+    public void testGetCurrentUserNotFound() throws IOException {
+        userFileDAO.logout();
         UserLogin user = userFileDAO.getCurrentUser();
         assertEquals(user, null);
     }
