@@ -16,5 +16,7 @@
       <a *ngIf="!isAdmin()" routerLink="/helper/detail/{{need.id}}">
         <span class="badge">{{need.id}}</span> {{need.name}}
       </a>
+      <input type="number" [(ngModel)]="need.quantityToAdd" placeholder="Enter quantity" />
+        <button (click)="addNeedToBasket(need.id, need.quantityToAdd)">+</button>
     </li>
   </ul>
