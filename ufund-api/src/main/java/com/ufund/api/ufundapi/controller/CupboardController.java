@@ -30,7 +30,7 @@ import com.ufund.api.ufundapi.model.Need;
  */
 
  @RestController
- @RequestMapping("cupboard/needs")
+ @RequestMapping("cupboard")
  public class CupboardController {
      private static final Logger LOG = Logger.getLogger(CupboardController.class.getName());
      private CupboardDAO cupboardDao;
