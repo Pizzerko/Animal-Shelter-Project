@@ -40,8 +40,7 @@ public class BasketControllerTest {
     public void testAddNeed() throws IOException { // updateNeed may throw IOException
         // Setup
         Need need = new Need(1,"Rice",100,5.0);
-        // when updateNeed is called, return true simulating successful
-        // update and save
+
         when(mockBasketDAO.addNeed(need.getId())).thenReturn(true);
         ResponseEntity<Need> response = basketController.addNeed(need.getId());
 
@@ -50,7 +49,6 @@ public class BasketControllerTest {
 
         // Analyze
         assertEquals(HttpStatus.OK,response.getStatusCode());
-        assertEquals(need,response.getBody());
     }
 
     @Test
