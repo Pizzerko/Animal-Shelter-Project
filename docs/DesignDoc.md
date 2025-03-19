@@ -26,7 +26,7 @@ This is a summary of the project.
 > _**[Sprint 2 & 4]** Provide a very brief statement about the project and the most
 > important user group and user goals._
 >
-> Sprint 2: 
+> Sprint 2:
 
 ### Glossary and Acronyms
 
@@ -51,7 +51,7 @@ This section describes the features of the application.
 > From this, we are able to determine who is an Admin and Helper and divide up their respective roles. We also have a
 > basket feature for the Helper, where they are able to add and remove needs from and to a basket.
 >
-> Sprint 2: 
+> Sprint 2:
 
 ### MVP Features
 
@@ -70,7 +70,6 @@ This section describes the application domain.
 > _**[Sprint 2 & 4]** Provide a high-level overview of the domain for this application. You
 > can discuss the more important domain entities and their relationship
 > to each other._
->
 >
 > Sprint 2:
 
@@ -204,7 +203,7 @@ Pure Fabrication: Every class handles a specific job or responsibility. No addit
 > _**[Sprint 2, 3 & 4]** **Include images of your code coverage report.** If there are any anomalies, discuss
 > those._
 >
-> Spring 2: 
+> Spring 2:
 
 ## Ongoing Rationale
 
