@@ -70,7 +70,7 @@ export class NeedService {
 
   constructor(private messageService: MessageService, private http: HttpClient) { }
 
-  private needsUrl = 'http://localhost:8080/needs';  // URL to needs page
+  private needsUrl = 'http://localhost:8080/cupboard';  // URL to needs page
 
   httpOptions = {
     headers: new HttpHeaders({ 'Content-Type': 'application/json' })
