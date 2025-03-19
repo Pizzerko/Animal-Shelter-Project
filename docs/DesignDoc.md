@@ -186,8 +186,7 @@ Pure Fabrication: Every class handles a specific job or responsibility. No addit
 > criteria tests failing, and the number of user stories that
 > have not had any testing yet. Highlight the issues found during
 > acceptance testing and if there are any concerns._
->
-> Sprint 2:
+As of sprint 2, there are currently 3 user stories. One for user, one for helper, and one for admin. User has 2 acceptance criteria tests. Both helper and admin have 6 acceptance criteria tests. All the acceptance criterias have been tested and passed with no issues.
 
 ### Unit Testing and Code Coverage
 
