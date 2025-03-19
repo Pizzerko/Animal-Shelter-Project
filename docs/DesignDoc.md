@@ -213,4 +213,5 @@ Abstraction: The DAO classes are examples of abstraction in the current design. 
 > (2025/03/02): Sprint 2 Finished implementing the test cases for CupboardControllerTest
 > (2025/03/03): Sprint 2 Finished implementing the test cases for CupboardFileDAOTest
 > (2025/03/17): Sprint 2 Created the Login branch, where we we created the controller, mode, and persistence files for Login
-> (2025/03/17): Spring 2 Created the angular ui branch, which would be used for the front end part of our project
+> (2025/03/17): Sprint 2 Created the angular ui branch, which would be used for the front end part of our project
+> (2025/03/18): Sprint 2 Finalized files for basket branch
