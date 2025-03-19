@@ -22,18 +22,18 @@ public class UserLoginTest {
         String expected_username1 = "admin";
         String expected_password1 = "12345";
         String expected_role1 = "admin";
-        Boolean expected_login1 = true;
+        Boolean expected_login1 = false;
 
         String expected_username2 = "benson";
         String expected_password2 = "hello";
         String expected_role2 = "helper";
-        Boolean expected_login2 = true;
+        Boolean expected_login2 = false;
 
 
         String expected_username3 = "jimmy";
         String expected_password3 = "lol";
         String expected_role3 = "helper";
-        Boolean expected_login3 = true;
+        Boolean expected_login3 = false;
 
         assertEquals(expected_username1, users[0].getUsername());
         assertEquals(expected_password1, users[0].getPassword());
@@ -90,24 +90,24 @@ public class UserLoginTest {
     @Test
     public void testIsLoggedIn() {
         boolean isLoggedIn1 = users[0].isLoggedIn();
-        assertEquals(isLoggedIn1, true);
+        assertEquals(isLoggedIn1, false);
 
         boolean isLoggedIn2 = users[1].isLoggedIn();
-        assertEquals(isLoggedIn2, true);
+        assertEquals(isLoggedIn2, false);
 
         boolean isLoggedIn3 = users[2].isLoggedIn();
-        assertEquals(isLoggedIn3, true);
+        assertEquals(isLoggedIn3, false);
     }
 
     @Test
     public void testSetLoggedIn() {
-        Boolean expected_login1 = false;
-        Boolean expected_login2 = false;
-        Boolean expected_login3 = false;
+        Boolean expected_login1 = true;
+        Boolean expected_login2 = true;
+        Boolean expected_login3 = true;
 
-        users[0].setLoggedIn(false);
-        users[1].setLoggedIn(false);
-        users[2].setLoggedIn(false);
+        users[0].setLoggedIn(true);
+        users[1].setLoggedIn(true);
+        users[2].setLoggedIn(true);
 
         assertEquals(expected_login1, users[0].isLoggedIn());
         assertEquals(expected_login2, users[1].isLoggedIn());
