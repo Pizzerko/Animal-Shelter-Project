@@ -1,9 +1,20 @@
 <h2>Top Needs</h2>
 <div class="needs-menu">
-    <a *ngFor="let need of needs"
+    <a *ngFor="let need of topNeeds"
         routerLink="/detail/{{need.id}}">
         {{need.name}}
     </a>
 </div>
 
 <app-need-search></app-need-search>
+
+<ul class="needs">
+    <li *ngFor="let need of needs">
+      <a *ngIf="isAdmin()" routerLink="/admin/detail/{{need.id}}">
+        <span class="badge">{{need.id}}</span> {{need.name}}
+      </a>
+      <a *ngIf="!isAdmin()" routerLink="/helper/detail/{{need.id}}">
+        <span class="badge">{{need.id}}</span> {{need.name}}
+      </a>
+    </li>
+  </ul>

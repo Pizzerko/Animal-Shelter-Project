@@ -2,14 +2,16 @@ package com.ufund.api.ufundapi.persistence;
 
 import java.io.IOException;
 
-import com.ufund.api.ufundapi.model.User;
+import com.ufund.api.ufundapi.model.UserLogin;
 
 public interface UserDAO {
+
     
-    User logIn(String username) throws IOException;
+    UserLogin logIn(String username, String pass) throws IOException;
 
     void logout() throws IOException;
 
-    User getCurrentUser() throws IOException;
+    UserLogin getCurrentUser() throws IOException;
 
+    void createUser(String username, String pass) throws IOException;
 }

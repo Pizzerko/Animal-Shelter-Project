@@ -1,4 +1,4 @@
-<h2>My Needs</h2>
+<h2>Shelter Needs</h2>
 <div>
   <label for="new-needName">Need name: </label>
   <input id="new-needName" #newNeedName />
@@ -12,7 +12,10 @@
 </div>
 <ul class="needs">
     <li *ngFor="let need of needs">
-      <a routerLink="/detail/{{need.id}}">
+      <a *ngIf="isAdmin()" routerLink="/admin/detail/{{need.id}}">
+        <span class="badge">{{need.id}}</span> {{need.name}}
+      </a>
+      <a *ngIf="!isAdmin()" routerLink="/helper/detail/{{need.id}}">
         <span class="badge">{{need.id}}</span> {{need.name}}
       </a>
       <button type="button" class="delete-button" title="delete need" (click)="delete(need)">x</button>

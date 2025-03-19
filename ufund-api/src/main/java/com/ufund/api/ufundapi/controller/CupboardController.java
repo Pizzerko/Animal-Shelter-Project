@@ -129,8 +129,7 @@ import com.ufund.api.ufundapi.model.Need;
       */
      @PostMapping("")
      public ResponseEntity<Need> createNeed(@RequestBody Need need) {
-         //LOG.info("POST /needs " + need);
- 
+         LOG.info("POST /needs " + need);
          try {
             Need[] needs = cupboardDao.findNeeds(need.getName());
             if(needs.length != 0) {

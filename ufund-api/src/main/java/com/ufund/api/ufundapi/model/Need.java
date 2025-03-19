@@ -1,7 +1,9 @@
 package com.ufund.api.ufundapi.model;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+
 public class Need {
+    
     static final String STRING_FORMAT = "Cupboard [id=%d, name=%s]";
 
     @JsonProperty("id") private int id;

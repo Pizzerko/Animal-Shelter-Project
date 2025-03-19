@@ -59,11 +59,11 @@ import com.ufund.api.ufundapi.model.Need;
       * ResponseEntity with HTTP status of INTERNAL_SERVER_ERROR otherwise
       */
      @PutMapping("/{id}")
-     public ResponseEntity<Need> addNeed(@PathVariable int id) {
+     public ResponseEntity<Need> addNeed(@PathVariable int id, @PathVariable int num) {
          // LOG.info("PUT /needs " + need);
 
          try {
-             if(basketDao.addNeed(id)) {
+             if(basketDao.addNeed(id, num)) {
                  return new ResponseEntity<>(HttpStatus.OK);
              }
              else {

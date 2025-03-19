@@ -11,6 +11,9 @@ import { DashboardComponent } from './dashboard/dashboard.component';
 import { HttpClientModule } from '@angular/common/http';
 import { NeedSearchComponent } from './need-search/need-search.component';
 import { LoginComponent } from './login/login.component';
+import { RouterModule } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { BasketComponent } from './basket/basket.component';
 
 @NgModule({
   declarations: [
@@ -20,14 +23,16 @@ import { LoginComponent } from './login/login.component';
     MessagesComponent,
     DashboardComponent,
     NeedSearchComponent,
-    LoginComponent
+    LoginComponent,
+    BasketComponent
   ],
   imports: [
     BrowserModule,
     AppRoutingModule,
     FormsModule,
     NgFor,
-    HttpClientModule
+    HttpClientModule,
+    CommonModule
   ],
   providers: [],
   bootstrap: [AppComponent]

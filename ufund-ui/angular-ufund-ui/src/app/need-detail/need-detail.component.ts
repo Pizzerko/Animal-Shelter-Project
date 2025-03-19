@@ -3,17 +3,18 @@ import { Need } from '../need';
 import { ActivatedRoute } from '@angular/router';
 import { Location } from '@angular/common';
 import { NeedService } from '../need.service';
+import { AuthService } from '../auth.service';
 
 @Component({
   selector: 'app-need-detail',
   standalone: false,
   templateUrl: './need-detail.component.html',
-  styleUrl: './need-detail.component.css'
+  styleUrls: ['./need-detail.component.css']
 })
 export class NeedDetailComponent {
   @Input() need?: Need;
 
-  constructor(private route: ActivatedRoute, private needService: NeedService, private location: Location) { }
+  constructor(private route: ActivatedRoute, private needService: NeedService, private location: Location, private authService: AuthService) { }
 
   ngOnInit(): void {
     this.getNeed();
@@ -34,5 +35,9 @@ export class NeedDetailComponent {
       this.needService.updateNeed(this.need)
         .subscribe(() => this.goBack());
     }
+  }
+
+  isAdmin(): boolean {
+    return this.authService.getRole() === 'admin';
   }
 }

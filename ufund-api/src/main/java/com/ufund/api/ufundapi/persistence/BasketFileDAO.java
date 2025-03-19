@@ -115,7 +115,7 @@ public class BasketFileDAO implements BasketDAO {
     ** {@inheritDoc}
      */
     @Override
-    public boolean addNeed(int id) throws IOException {
+    public boolean addNeed(int id, int num) throws IOException {
         synchronized(basket) {
             Need cupboardNeed = cupboardFileDAO.getNeed(id);
             if(cupboardNeed == null) {
@@ -124,7 +124,7 @@ public class BasketFileDAO implements BasketDAO {
 
             if(basket.containsKey(id)) {
                 Need existingNeed = basket.get(id);
-                existingNeed.setQuantity(existingNeed.getQuantity() + 1);
+                existingNeed.setQuantity(existingNeed.getQuantity() + num);
             }
             else {
                 basket.put(id, new Need(cupboardNeed.getId(), cupboardNeed.getName(), 1, cupboardNeed.getCost()));

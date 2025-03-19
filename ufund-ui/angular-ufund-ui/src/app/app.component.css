@@ -19,3 +19,7 @@ h1 {
   nav a:active {
     background-color: black;
   }
+  .center-title {
+    text-align: center;
+  }
+  
