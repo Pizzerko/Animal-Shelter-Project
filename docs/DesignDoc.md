@@ -23,10 +23,9 @@ This is a summary of the project.
 
 ### Purpose
 
-> _**[Sprint 2 & 4]** Provide a very brief statement about the project and the most
-> important user group and user goals._
+> _**[Sprint 2 & 4]** Provide a very brief statement about the project and the most important user group and user goals._
 >
-> Sprint 2:
+> Our project will be focused on helping animals at an Animal Shelter, where Needs required by the shelter are displayed for Helpers so that they can hopefully be purchased. The most important user groups are the Admin and Helpers. Goals for the Admin would be to create, add, delete, update, and view the Needs in the Cupboard. Along with that, they would answer any questions on the Q&A Forum posted by any Helpers. Goals for the Helper would be the ability to view and search for Needs, posts questions on the Q&A Forum, add and remove Needs from the basket, and ultimately checkout the Needs from their basket.
 
 ### Glossary and Acronyms
 
@@ -47,11 +46,7 @@ This section describes the features of the application.
 ### Definition of MVP
 
 > _**[Sprint 2 & 4]** Provide a simple description of the Minimum Viable Product._
-> Sprint 2: For our Minimum Viable Product, we currently have a Login page, where users can login with their credentials.
-> From this, we are able to determine who is an Admin and Helper and divide up their respective roles. We also have a
-> basket feature for the Helper, where they are able to add and remove needs from and to a basket.
->
-> Sprint 2:
+> Our Minimum Viable Product for Sprint 2 is basically the foundation of system. It implements the essentials features we need to start the program which includes basic user interactions and functions. To start off, we build a login page that allows users to login with their credentials. From this, the system determines if the account is linked to a helper or admin role. Based on the role, the user will have permission to different functions and responsibilities. In addition, we created a basket feature that allows helpers to add or remove needs for efficient access to important needs. Lastly, the angular part of the program allows us to create a user web interface, providing a smooth experience for users. The website will include all the features and overall will make the application easier to use.
 
 ### MVP Features
 
@@ -65,13 +60,10 @@ This section describes the features of the application.
 
 This section describes the application domain.
 
-![Domain Model](domain-model-placeholder.png)
+![Domain Model](image/DesignDoc/domain-model.png)
 
-> _**[Sprint 2 & 4]** Provide a high-level overview of the domain for this application. You
-> can discuss the more important domain entities and their relationship
-> to each other._
->
-> Sprint 2:
+> _**[Sprint 2 & 4]** Provide a high-level overview of the domain for this application. You can discuss the more important domain entities and their relationship to each other._
+> Currently in sprint 2, the applications includes admin, helper, login, cupboard, need, and basket as part of the domain. The program initially starts at the login stage where users enter in credentials and are given the role as admin or helper. Admin have more control over the system and manages the cupboard by adding or removing any items they see fit. Helpers are the ones that directly interact with the needs. They can view all the needs or search for a specific one while also being able to add or remove needs in the basket. The cupboard is the inventory of all the needs while basket only stores a few temperory needs that more currently being prioritized over others.
 
 ## Architecture and Design
 
@@ -97,7 +89,9 @@ Both the ViewModel and Model are built using Java and Spring Framework. Details 
 This section describes the web interface flow; this is how the user views and interacts with the web application.
 
 > _Provide a summary of the application's user interface.  Describe, from the user's perspective, the flow of the pages/navigation in the web application.
-> (Add low-fidelity mockups prior to initiating your **[Sprint 2]**  work so you have a good idea of the user interactions.) Eventually replace with representative screen shots of your high-fidelity results as these become available and finally include future recommendations improvement recommendations for your **[Sprint 4]** )_
+> (Add low-fidelity mockups prior to initiating your **[Sprint 2]**  work so you have a good idea of the user interactions.) Eventually replace with representative screen shots of your high-fidelity results as these become available and finally include future recommendations improvement recommendations for your **[Sprint 4]**
+> As soon as the application's UI is opened, the user is presented to a login page where they are prompted to enter their username. After they are authenticated, they are given the role helper or admin and are redirected to a dashboard based on their role. The login page's mockups will include a text box for username as well as a login button to submit their info. When a admin logins, they will have two tabs on their navigation bar. One tab is the dashboard with a list of all the needs in the cupboard. The second tab is where the admin can access the cupboard, allowing needs to be added, removed, or edited. When a helper logins, they will also have two tabs on their navigation bar. The first tab is also a dashboard with a list of all the needs but they are able to search for a specific need. The second tab is for editing the basket by adding or removing any need. For each dashboard, each need will be in a clickable box that when clicked, will redirect the user to another page containing the info of that specific need. Searching the need will involve a search box and results will be displayed in a list below. Adding a need will have text boxes for the information and an add button to display the new item. Lastly, there will also be messages at the bottom that shows the history of the user's actions.
+
 
 ### View Tier
 
@@ -141,6 +135,7 @@ They provide getter and setter methods for modifying and retrieving need-related
 > _**[Sprint 2, 3 & 4]** Provide a summary of this tier of your architecture. This
 > section will follow the same instructions that are given for the View
 > Tier above._
+> As of sprint 2, the main classes included in the program are BasketController, CupboardController, UserController, Need, User, BasketDAO, BasketFileDAO, CupboardDAO, CupboardFileDAO, UserDAO, and UserFileDAO. The BasketController is responsibile for managing the Basket functionality within the application. It processes requests related to adding, removing, and viewing items in the basket, enabling Helpers to manage needs effectively. The CupboardController handles operations related to the Cupboard class. It manages user requests to interact with the cupboard, such as viewing, adding, or removing needs. The UserController is responsible for managing user authentication and role assignment. It handles requests related to logging in users and assigning roles to users based on their credentials. The Need class represents items that need to be managed within the system. It includes attributes such as id, name, quantity, and cost and provides getter and setter methods for accessing and modifying these attributes. The User class represents a user of the application, with attributes like username and role. The DAO classes are responsible for storing, retrieving, updating, and deleting of their corresponding data. The FileDAO classes are responsible for the persistence part of the application using a file system.
 
 > _At appropriate places as part of this narrative provide **one** or more updated and **properly labeled**
 > static models (UML class diagrams) with some details such as associations (connections) between classes, and critical attributes and methods. (**Be sure** to revisit the Static **UML Review Sheet** to ensure your class diagrams are using correct format and syntax.)_
@@ -166,6 +161,8 @@ Law of Demeter: Every class only references methods within its own class or meth
 Pure Fabrication: Every class handles a specific job or responsibility. No additional classes have been made to handle responsibilities that the current classes don't already handle.
 
 > _**[Sprint 2, 3 & 4]** Will eventually address upto **4 key OO Principles** in your final design. Follow guidance in augmenting those completed in previous Sprints as indicated to you by instructor. Be sure to include any diagrams (or clearly refer to ones elsewhere in your Tier sections above) to support your claims._
+> Encapsulation: The Need class encapsulates the attributes like id, name, quantity, and cost and provides getter and setter methods to access and modify these attributes. This prevents direct access to the attributes and ensures that the data is modified in a controlled manner.
+> Abstraction: The DAO classes are examples of abstraction in the current design. These classes provide abstract methods for data access, which are hidden from the users.
 
 > _**[Sprint 3 & 4]** OO Design Principles should span across **all tiers.**_
 
@@ -190,8 +187,7 @@ Pure Fabrication: Every class handles a specific job or responsibility. No addit
 > criteria tests failing, and the number of user stories that
 > have not had any testing yet. Highlight the issues found during
 > acceptance testing and if there are any concerns._
->
-> Sprint 2:
+As of sprint 2, there are currently 3 user stories. One for user, one for helper, and one for admin. User has 2 acceptance criteria tests. Both helper and admin have 6 acceptance criteria tests. All the acceptance criterias have been tested and passed with no issues.
 
 ### Unit Testing and Code Coverage
 
@@ -217,4 +213,5 @@ Pure Fabrication: Every class handles a specific job or responsibility. No addit
 > (2025/03/02): Sprint 2 Finished implementing the test cases for CupboardControllerTest
 > (2025/03/03): Sprint 2 Finished implementing the test cases for CupboardFileDAOTest
 > (2025/03/17): Sprint 2 Created the Login branch, where we we created the controller, mode, and persistence files for Login
-> (2025/03/17): Spring 2 Created the angular ui branch, which would be used for the front end part of our project
+> (2025/03/17): Sprint 2 Created the angular ui branch, which would be used for the front end part of our project
+> (2025/03/18): Sprint 2 Finalized files for basket branch
