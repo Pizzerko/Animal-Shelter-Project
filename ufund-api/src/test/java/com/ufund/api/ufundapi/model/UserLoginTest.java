@@ -116,9 +116,9 @@ public class UserLoginTest {
 
     @Test
     public void testToString() {
-        String expected_string1 = String.format(UserLogin.STRING_FORMAT, users[0].getUsername(), users[0].getRole(), users[0].getRole(), users[0].isLoggedIn());
-        String expected_string2 = String.format(UserLogin.STRING_FORMAT, users[1].getUsername(), users[1].getRole(), users[1].getRole(), users[1].isLoggedIn());
-        String expected_string3 = String.format(UserLogin.STRING_FORMAT, users[2].getUsername(), users[2].getRole(), users[2].getRole(), users[2].isLoggedIn());
+        String expected_string1 = String.format(UserLogin.STRING_FORMAT, users[0].getUsername(), users[0].getRole(), users[0].isLoggedIn());
+        String expected_string2 = String.format(UserLogin.STRING_FORMAT, users[1].getUsername(), users[1].getRole(), users[1].isLoggedIn());
+        String expected_string3 = String.format(UserLogin.STRING_FORMAT, users[2].getUsername(), users[2].getRole(), users[2].isLoggedIn());
 
         String actual_string1 = users[0].toString();
         String actual_string2 = users[1].toString();
