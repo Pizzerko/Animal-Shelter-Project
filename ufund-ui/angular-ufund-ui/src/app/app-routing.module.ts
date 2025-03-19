@@ -11,11 +11,13 @@ import { HelperGuard } from './helper.guard';
 
 const routes: Routes = [
   { path: '', redirectTo: '/login', pathMatch: 'full' },
-  { path: 'admin/cupboard', component: NeedsComponent , canActivate: [AuthGuard] },
+  { path: 'admin/cupboard', component: NeedsComponent , canActivate: [AdminGuard] },
   { path: 'helper/dashboard', component: DashboardComponent , canActivate: [HelperGuard] },
   { path: 'admin/dashboard', component: DashboardComponent , canActivate: [AdminGuard] },
-  { path: 'detail/:id', component: NeedDetailComponent , canActivate: [LoginGuard] },
-  { path: 'login', component: LoginComponent, canActivate: [LoginGuard] },
+  { path: 'admin/detail/:id', component: NeedDetailComponent , canActivate: [AdminGuard] },
+  { path: 'helper/detail/:id', component: NeedDetailComponent , canActivate: [HelperGuard] },
+  { path: 'detail/:id', component: NeedDetailComponent },
+  { path: 'login', component: LoginComponent , canActivate: [LoginGuard] },
   { path: 'logout', redirectTo: '/login' }
 ];
 

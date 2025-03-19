@@ -1,5 +1,5 @@
 <h1 class="center-title">{{title}}</h1>
-<h2 class="center-title" *ngIf="isLoggedIn()">Welcome, {{username}}!</h2>
+<h2 class="center-title" *ngIf="isLoggedIn()">Welcome!</h2>
 <nav *ngIf="isLoggedIn()">
     <a routerLink="/admin/dashboard" *ngIf="isAdmin()">Dashboard</a>
     <a routerLink="/helper/dashboard" *ngIf="!isAdmin()">Dashboard</a>

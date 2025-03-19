@@ -38,6 +38,7 @@ public class UserFileDAO implements UserDAO{
             return null;
         }
         currentUser = new UserLogin(username, password);
+        currentUser.setLoggedIn(true);
         return currentUser;
     }
 

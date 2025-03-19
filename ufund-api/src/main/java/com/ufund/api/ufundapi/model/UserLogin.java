@@ -18,7 +18,7 @@ public class UserLogin {
         if(username.equals("admin")) {
             role = "admin";
         }
-        isLoggedIn = true;
+        isLoggedIn = false;
     }
 
     public String getRole() {

@@ -36,12 +36,9 @@ export class AuthService {
     return this.http.post<any>(this.logoutUrl, {})
       .pipe(
         tap(() => {
-            localStorage.removeItem('token');
-            localStorage.removeItem('currentUser');
-            localStorage.removeItem('currentRole');
+            localStorage.clear();
             this.currentUser = null;
             this.currentRole = null;
-            localStorage.clear();
         })
       );
   }

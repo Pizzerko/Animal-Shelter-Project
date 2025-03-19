@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { Need } from '../need';
 import { NeedService } from '../need.service';
 import { MessageService } from '../message.service';
+import { AuthService } from '../auth.service';
 
 @Component({
   selector: 'app-needs',
@@ -12,7 +13,7 @@ import { MessageService } from '../message.service';
 export class NeedsComponent {
   needs: Need[] = [];
 
-  constructor(private needService: NeedService, private messageService: MessageService) { }
+  constructor(private needService: NeedService, private messageService: MessageService, private authService: AuthService) { }
 
   getNeeds(): void {
     this.needService.getNeeds()
@@ -44,4 +45,9 @@ export class NeedsComponent {
   ngOnInit() {
     this.getNeeds();
   }
+
+  isAdmin(): boolean {
+    return this.authService.getRole() === 'admin';
+  }
+
 }
