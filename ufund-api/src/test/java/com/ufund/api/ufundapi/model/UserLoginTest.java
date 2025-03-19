@@ -6,6 +6,11 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
+/**
+ * The unit test suite for the Need class
+ * 
+ * @author Boya Li
+ */
 @Tag("Model-tier")
 public class UserLoginTest {
     UserLogin[] users = new UserLogin[3];
@@ -51,37 +56,56 @@ public class UserLoginTest {
         assertEquals(expected_login3, users[2].isLoggedIn());
     }
 
-    @Test
-    public void testRole() {
-        String expected_role1 = "admin";
-        String expected_role2 = "helper";
-        String expected_role3 = "helper";
+    // @Test
+    // public void testRole() {
+    //     String expected_role2 = "helper";
+    //     String expected_role3 = "helper";
         
-    }
+    // }
 
-    @Test
-    public void testUsername() {    
-        String expected_username1 = "admin";
-        String expected_username2 = "benson";
-        String expected_username3 = "jimmy";
+    // @Test
+    // public void testUsername() {    
+    //     String expected_username1 = "admin";
+    //     String expected_username2 = "benson";
+    //     String expected_username3 = "jimmy";
         
-    }
+    // }
 
-    @Test
-    public void testPassword() {
-        String expected_password1 = "12345";
-        String expected_password2 = "hello";
-        String expected_password3 = "lol";
+    // @Test
+    // public void testPassword() {
+    //     String expected_password1 = "12345";
+    //     String expected_password2 = "hello";
+    //     String expected_password3 = "lol";
         
-    }
+    // }
     
     @Test
     public void testLoggedIn() {
+        Boolean expected_login1 = false;
+        Boolean expected_login2 = false;
+        Boolean expected_login3 = false;
 
+        users[0].setLoggedIn(false);
+        users[1].setLoggedIn(false);
+        users[2].setLoggedIn(false);
+
+        assertEquals(expected_login1, users[0].isLoggedIn());
+        assertEquals(expected_login2, users[1].isLoggedIn());
+        assertEquals(expected_login3, users[2].isLoggedIn());
     }
 
     @Test
     public void testToString() {
+        String expected_string1 = String.format(UserLogin.STRING_FORMAT, users[0].getUsername(), users[0].getPassword(), users[0].getRole(), users[0].isLoggedIn());
+        String expected_string2 = String.format(UserLogin.STRING_FORMAT, users[1].getUsername(), users[1].getPassword(), users[1].getRole(), users[1].isLoggedIn());
+        String expected_string3 = String.format(UserLogin.STRING_FORMAT, users[2].getUsername(), users[2].getPassword(), users[2].getRole(), users[2].isLoggedIn());
 
+        String actual_string1 = users[0].toString();
+        String actual_string2 = users[1].toString();
+        String actual_string3 = users[2].toString();
+
+        assertEquals(expected_string1, actual_string1);
+        assertEquals(expected_string2, actual_string2);
+        assertEquals(expected_string3, actual_string3);
     }
 }
