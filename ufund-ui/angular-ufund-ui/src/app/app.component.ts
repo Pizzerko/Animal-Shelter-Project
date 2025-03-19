@@ -13,7 +13,6 @@ export class AppComponent {
   username: string | null = null;
 
   constructor(private authService: AuthService, private router: Router) {
-    this.username = this.authService.getRole();
   }
 
   ngOnInit() {
@@ -24,6 +23,7 @@ export class AppComponent {
     this.authService.logout().subscribe(
       response => {
         this.router.navigate(['/login']);
+        this.username = null;
       },
       error => {
         console.error('Error logging out');

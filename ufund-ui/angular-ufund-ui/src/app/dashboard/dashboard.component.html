@@ -7,3 +7,14 @@
 </div>
 
 <app-need-search></app-need-search>
+
+<ul class="needs">
+    <li *ngFor="let need of needs">
+      <a *ngIf="isAdmin()" routerLink="/admin/detail/{{need.id}}">
+        <span class="badge">{{need.id}}</span> {{need.name}}
+      </a>
+      <a *ngIf="!isAdmin()" routerLink="/helper/detail/{{need.id}}">
+        <span class="badge">{{need.id}}</span> {{need.name}}
+      </a>
+    </li>
+  </ul>

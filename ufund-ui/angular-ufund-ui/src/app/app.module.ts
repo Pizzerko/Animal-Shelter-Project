@@ -13,6 +13,7 @@ import { NeedSearchComponent } from './need-search/need-search.component';
 import { LoginComponent } from './login/login.component';
 import { RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
+import { BasketComponent } from './basket/basket.component';
 
 @NgModule({
   declarations: [
@@ -22,7 +23,8 @@ import { CommonModule } from '@angular/common';
     MessagesComponent,
     DashboardComponent,
     NeedSearchComponent,
-    LoginComponent
+    LoginComponent,
+    BasketComponent
   ],
   imports: [
     BrowserModule,

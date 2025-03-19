@@ -11,10 +11,15 @@ export class LoginGuard implements CanActivate {
 
   canActivate(): boolean {
     if (this.authService.isLoggedIn()) {
-      return true;
-    } else {
-      this.router.navigate(['/login']);
+      const role = this.authService.getRole();
+      if (role === 'admin') {
+        this.router.navigate(['/admin/cupboard']);
+      } else {
+        this.router.navigate(['/helper/dashboard']);
+      }
       return false;
+    } else {
+      return true;
     }
   }
 }
