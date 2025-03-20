@@ -41,11 +41,11 @@ public class BasketControllerTest {
         // Setup
         Need need = new Need(1,"Rice",100,5.0);
 
-        when(mockBasketDAO.addNeed(need.getId())).thenReturn(true);
-        ResponseEntity<Need> response = basketController.addNeed(need.getId());
+        when(mockBasketDAO.addNeed(need.getId(), 1)).thenReturn(true);
+        ResponseEntity<Need> response = basketController.addNeed(need.getId(), 1);
 
         // Invoke
-        response = basketController.addNeed(need.getId());
+        response = basketController.addNeed(need.getId(), 1);
 
         // Analyze
         assertEquals(HttpStatus.OK,response.getStatusCode());
@@ -57,10 +57,10 @@ public class BasketControllerTest {
         Need need = new Need(500, "Pencil", 1000, 0.50);
         // when updateNeed is called, return true simulating successful
         // update and save
-        when(mockBasketDAO.addNeed(need.getId())).thenReturn(false);
+        when(mockBasketDAO.addNeed(need.getId(), 1)).thenReturn(false);
 
         // Invoke
-        ResponseEntity<Need> response = basketController.addNeed(need.getId());
+        ResponseEntity<Need> response = basketController.addNeed(need.getId(), 1);
 
         // Analyze
         assertEquals(HttpStatus.NOT_FOUND,response.getStatusCode());
@@ -71,10 +71,10 @@ public class BasketControllerTest {
         // Setup
         Need need = new Need(500, "Pencil", 1000, 0.50);
         // When updateNeed is called on the Mock Need DAO, throw an IOException
-        doThrow(new IOException()).when(mockBasketDAO).addNeed(need.getId());
+        doThrow(new IOException()).when(mockBasketDAO).addNeed(need.getId(), 1);
 
         // Invoke
-        ResponseEntity<Need> response = basketController.addNeed(need.getId());
+        ResponseEntity<Need> response = basketController.addNeed(need.getId(), 1);
 
         // Analyze
         assertEquals(HttpStatus.INTERNAL_SERVER_ERROR,response.getStatusCode());

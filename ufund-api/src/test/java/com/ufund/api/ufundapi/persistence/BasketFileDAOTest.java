@@ -153,7 +153,7 @@ public class BasketFileDAOTest {
         Need need = new Need(99,"Toilet Paper",100,10.00);
 
         // Invoke
-        boolean result = assertDoesNotThrow(() -> basketFileDAO.addNeed(need.getId()),
+        boolean result = assertDoesNotThrow(() -> basketFileDAO.addNeed(need.getId(), 1),
                                 "Unexpected exception thrown");
 
         // Analyze
@@ -176,7 +176,7 @@ public class BasketFileDAOTest {
         Need need = new Need(103, "Lights", 1000, 0.75);
 
         // Invoke
-        boolean result = assertDoesNotThrow(() -> basketFileDAO.addNeed(need.getId()),
+        boolean result = assertDoesNotThrow(() -> basketFileDAO.addNeed(need.getId(), 1),
                                 "Unexpected exception thrown");
 
         // Analyze
@@ -199,7 +199,7 @@ public class BasketFileDAOTest {
         Need need = new Need(102, "Pens", 1000, 0.50);
 
         // Invoke
-        boolean result = assertDoesNotThrow(() -> basketFileDAO.addNeed(need.getId()),
+        boolean result = assertDoesNotThrow(() -> basketFileDAO.addNeed(need.getId(), 1),
                                 "Unexpected exception thrown");
 
         // Analyze
@@ -248,7 +248,7 @@ public class BasketFileDAOTest {
         Need need = new Need(102, "Q-Tips", 500, 0.25);
         
         assertThrows(IOException.class,
-                    () -> exceptionBasketDAO.addNeed(need.getId()),
+                    () -> exceptionBasketDAO.addNeed(need.getId(), 1),
                     "IOException not thrown");
     }
 
