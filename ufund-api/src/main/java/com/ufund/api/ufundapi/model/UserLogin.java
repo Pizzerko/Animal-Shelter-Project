@@ -1,5 +1,6 @@
 package com.ufund.api.ufundapi.model;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 public class UserLogin {
 
@@ -9,6 +10,7 @@ public class UserLogin {
     @JsonProperty("password") private String password;
     @JsonProperty("role") private String role;
     @JsonProperty("isLoggedIn") private boolean isLoggedIn;
+    @JsonProperty("contribution") private int contribution;
 
 
     public UserLogin(@JsonProperty String username, @JsonProperty String password) {
@@ -19,8 +21,9 @@ public class UserLogin {
             role = "admin";
         }
         isLoggedIn = false;
+        contribution = 0;
     }
-
+    
     public String getRole() {
         return role;
     }
@@ -33,14 +36,21 @@ public class UserLogin {
     public boolean isLoggedIn() {
         return isLoggedIn;
     }
+    public int getContribution() {
+        return contribution;
+    }
 
     public void setLoggedIn(boolean isLoggedIn) {
         this.isLoggedIn = isLoggedIn;
     }
 
+    public void setContribution(int contribution) {
+        this.contribution = contribution;
+    }
+
     @Override
     public String toString() {
-        return String.format(STRING_FORMAT, username, role, isLoggedIn);
+        return String.format(STRING_FORMAT, username, role, isLoggedIn, contribution);
     }
 
 }
