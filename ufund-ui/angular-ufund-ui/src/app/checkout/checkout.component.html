@@ -1,0 +1,8 @@
+<h2>Your Basket</h2>
+<ul class="needs">
+  <li *ngFor="let need of basketNeeds">
+    <span class="badge">{{need.id}}</span> Quantity: {{need.quantity}}
+  </li>
+</ul>
+
+<button type="button" class="checkout-button">Checkout</button>
