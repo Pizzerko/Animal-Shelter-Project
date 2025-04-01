@@ -44,6 +44,16 @@ export class BasketService {
     );
   }
 
+  /** DELETE: delete all needs from the basket */
+  // This does not do anything as far as I can tell as of rn -AJ
+  deleteAllNeeds(username: string): Observable<any> {
+    const url = `${this.basketUrl}/${username}`;
+    return this.http.delete(url, this.httpOptions).pipe(
+        tap(_ => this.log(`deleted all needs from user ${username}'s basket`)),
+        catchError(this.handleError<any>('deleteAllNeeds'))
+    );
+  }
+
     /** Log a BasketService message with the MessageService */
     private log(message: string) {
         this.messageService.add(`BasketService: ${message}`);
