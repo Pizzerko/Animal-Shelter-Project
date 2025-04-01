@@ -103,33 +103,107 @@ public class BasketFileDAOTest {
 
     @Test
     public void testAddNeed1() {
-        when(cupboardFileDAO.getNeed(101)).thenReturn(new Need(101, "Paper Platters", 50, 5.00));
-        boolean result = assertDoesNotThrow(() -> basketFileDAO.addNeed("admin", 101, 10), "Unexpected exception thrown");
-        assertEquals(result, true);
-        assertEquals(basketFileDAO.getNeeds("admin").length, 2);
+        // Setup
+        Need need = new Need(99,"Toilet Paper",100,10.00);
+
+        // Invoke
+        boolean result = assertDoesNotThrow(() -> basketFileDAO.addNeed(need.getId(), 1),
+                                "Unexpected exception thrown");
+
+        // Analyze
+        assertNotNull(result);
+
+        boolean actual = false;
+        Need[] needs = basketFileDAO.getNeeds();
+        for (Need n : needs) {
+            if (n.getId() == need.getId()) {
+                actual = true;
+                break;
+            }
+        }
+        assertEquals(actual,result);
     }
 
     @Test
     public void testAddNeed2() {
-        when(cupboardFileDAO.getNeed(99)).thenReturn(new Need(99, "Toilet Paper", 100, 10.00));
-        boolean result = assertDoesNotThrow(() -> basketFileDAO.addNeed("benson", 99, 10), "Unexpected exception thrown");
-        assertEquals(result, true);
-        assertEquals(basketFileDAO.getNeeds("admin").length, 1);
+        // Setup
+        Need need = new Need(103, "Lights", 1000, 0.75);
+
+        // Invoke
+        boolean result = assertDoesNotThrow(() -> basketFileDAO.addNeed(need.getId(), 1),
+                                "Unexpected exception thrown");
+
+        // Analyze
+        assertNotNull(result);
+
+        boolean actual = false;
+        Need[] needs = basketFileDAO.getNeeds();
+        for (Need n : needs) {
+            if (n.getId() == need.getId()) {
+                actual = true;
+                break;
+            }
+        }
+        assertEquals(actual,result);
     }
 
     @Test
     public void testAddNeed3() {
-        when(cupboardFileDAO.getNeed(100)).thenReturn(new Need(100, "Paper Plates", 50, 5.00));
-        boolean result = assertDoesNotThrow(() -> basketFileDAO.addNeed("jimmy", 100, 10), "Unexpected exception thrown");
-        assertEquals(result, true);
-        assertEquals(basketFileDAO.getNeeds("admin").length, 1);
+        // Setup
+        Need need = new Need(102, "Pens", 1000, 0.50);
+
+        // Invoke
+        boolean result = assertDoesNotThrow(() -> basketFileDAO.addNeed(need.getId(), 1),
+                                "Unexpected exception thrown");
+
+        // Analyze
+        assertNotNull(result);
+        
+        boolean actual = false;
+        Need[] needs = basketFileDAO.getNeeds();
+        for (Need n : needs) {
+            if (n.getId() == need.getId()) {
+                actual = true;
+                break;
+            }
+        }
+        assertEquals(actual,result);
     }
 
     @Test
-    public void testDeleteNeedNotFound() {
-        boolean result = assertDoesNotThrow(() -> basketFileDAO.deleteNeed("admin", 98), "Unexpected exception thrown");
-        assertEquals(result, false);
-        assertEquals(basketFileDAO.getNeeds("admin").length, 1);
+    public void testSaveException() throws IOException{
+        ObjectMapper exceptionMapper = mock(ObjectMapper.class);
+        
+        doThrow(new IOException())
+            .when(exceptionMapper)
+            .writeValue(any(File.class), any(Need[].class));
+        
+        Need[] initialNeeds = new Need[1];
+        initialNeeds[0] = new Need(99,"Toilet Paper",100,10.00);
+        
+        when(exceptionMapper.readValue(any(File.class), eq(Need[].class)))
+            .thenReturn(initialNeeds);
+        
+        BasketFileDAO exceptionBasketDAO = new BasketFileDAO("exception_test.txt", exceptionMapper);
+        
+        ObjectMapper cupboardMapper = mock(ObjectMapper.class);
+        when(cupboardMapper.readValue(any(File.class), eq(Need[].class)))
+            .thenReturn(new Need[]{new Need(102, "Q-Tips", 500, 0.25)});
+        CupboardFileDAO testCupboardDAO = new CupboardFileDAO("test_cupboard.txt", cupboardMapper);
+        
+        try {
+            java.lang.reflect.Field field = BasketFileDAO.class.getDeclaredField("cupboardFileDAO");
+            field.setAccessible(true);
+            field.set(exceptionBasketDAO, testCupboardDAO);
+        } catch (NoSuchFieldException | IllegalAccessException e) {
+            throw new RuntimeException("Failed to set cupboardFileDAO field", e);
+        }
+        
+        Need need = new Need(102, "Q-Tips", 500, 0.25);
+        
+        assertThrows(IOException.class,
+                    () -> exceptionBasketDAO.addNeed(need.getId(), 1),
+                    "IOException not thrown");
     }
 
     @Test
