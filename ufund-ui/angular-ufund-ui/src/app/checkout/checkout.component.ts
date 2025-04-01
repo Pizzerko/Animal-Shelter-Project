@@ -35,6 +35,14 @@ export class CheckoutComponent {
   }
 
   /**
+   * getTotalCost - Calculates the total cost of the user's needs.
+   * @returns The total cost of the user's needs.
+   */
+  getTotalCost(): number {
+    return this.basketNeeds.reduce((total, need) => total + (need.cost * need.quantity), 0);
+  }
+
+  /**
    * checkoutNeeds - Initiates the checkout process for the user's needs.
    * @param username - The username of the user whose needs are to be checked out.
    * This method calls the checkout service to delete all the needs from the user's basket, then tallys the total cost of the needs and saves that information to the database.
