@@ -28,8 +28,8 @@ export class BasketService {
 
   /** PUT: add a need to the basket */
   addNeed(username: string, id: number, num: number): Observable<any> {
-    const url = `${this.basketUrl}/${username}/${id}`;
-    return this.http.put(url, { num }, this.httpOptions).pipe(
+    const url = `${this.basketUrl}/${username}/${id}?num=${num}`;
+    return this.http.put(url, {}, this.httpOptions).pipe(
         tap(_ => this.log(`added need id=${id} for user ${username}'s basket`)),
         catchError(this.handleError<any>('addNeed'))
     );

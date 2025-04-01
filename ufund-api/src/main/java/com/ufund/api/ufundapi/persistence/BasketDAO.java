@@ -20,7 +20,7 @@ public interface BasketDAO {
      * 
      * @throws IOException if underlying storage cannot be accessed
      */
-    boolean addNeed(int id, int num) throws IOException;
+    boolean addNeed(String username, int id, int num) throws IOException;
     
     /**
      * Deletes a {@linkplain Need Need} with the given id
@@ -33,7 +33,7 @@ public interface BasketDAO {
      * 
      * @throws IOException if underlying storage cannot be accessed
      */
-    boolean deleteNeed(int id) throws IOException;
+    boolean deleteNeed(String username, int id) throws IOException;
 
     /**
      * Retrieves all {@linkplain Need needs}
@@ -42,5 +42,5 @@ public interface BasketDAO {
      * 
      * @throws IOException if an issue with underlying storage
      */
-    Need[] getNeeds() throws IOException;
+    Need[] getNeeds(String username) throws IOException;
 }

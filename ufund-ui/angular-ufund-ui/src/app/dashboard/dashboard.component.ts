@@ -34,9 +34,10 @@ export class DashboardComponent {
     return this.authService.getRole() === 'admin';
   }
 
-  addNeedToBasket(id: number, quantity: number): void {
-    if (this.username && quantity > 0) {
+  addNeedToBasket(id: number, quantity: number | undefined): void {
+    if (this.username && quantity !== undefined && quantity > 0) {
       this.basketService.addNeed(this.username, id, quantity).subscribe(() => {
+        // Optionally, you can refresh the needs list or show a success message
       });
     }
   }

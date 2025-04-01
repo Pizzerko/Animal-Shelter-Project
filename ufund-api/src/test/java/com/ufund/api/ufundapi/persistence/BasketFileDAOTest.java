@@ -19,45 +19,35 @@ import org.junit.jupiter.api.Test;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.ufund.api.ufundapi.model.Need;
+import com.ufund.api.ufundapi.model.UserLogin;
 
 @Tag("Persistence-tier")
 public class BasketFileDAOTest {
     BasketFileDAO basketFileDAO;
     CupboardFileDAO cupboardFileDAO;
-    Need[] testNeeds;
+    UserFileDAO userFileDAO;
+
+    UserLogin[] testUsers;
     ObjectMapper mockObjectMapper;
 
-    /**
-     * Before each test, we will create and inject a Mock Object Mapper to
-     * isolate the tests from the underlying file
-     * @throws IOException
-     */
     @BeforeEach
     public void setupBasketFileDAO() throws IOException {
         mockObjectMapper = mock(ObjectMapper.class);
-        testNeeds = new Need[3];
-        testNeeds[0] = new Need(99,"Toilet Paper",100,10.00);
-        testNeeds[1] = new Need(100,"Paper Plates",50,5.00);
-        testNeeds[2] = new Need(101,"Paper Platters",50,5.00);
 
-        // When the object mapper is supposed to read from the file
-        // the mock object mapper will return the needs array above
-        when(mockObjectMapper
-            .readValue(new File("doesnt_matter1.txt"),Need[].class))
-                .thenReturn(testNeeds);
-        cupboardFileDAO = new CupboardFileDAO("doesnt_matter1.txt",mockObjectMapper);
+        testUsers = new UserLogin[3];
+        testUsers[0] = new UserLogin("admin", "12345");
+        testUsers[1] = new UserLogin("benson", "hello");
+        testUsers[2] = new UserLogin("Jimmy", "lol");
 
-        mockObjectMapper = mock(ObjectMapper.class);
-        testNeeds = new Need[2];
-        testNeeds[0] = new Need(99,"Toilet Paper",100,10.00);
-        testNeeds[1] = new Need(100,"Paper Plates",50,5.00);
+        when(mockObjectMapper.readValue(new File("doesnt_matter.txt"), UserLogin[].class))
+            .thenReturn(testUsers);
+        
+        basketFileDAO = new BasketFileDAO("doesnt_matter.txt", mockObjectMapper);
 
-        // When the object mapper is supposed to read from the file
-        // the mock object mapper will return the needs array above
-        when(mockObjectMapper
-            .readValue(new File("doesnt_matter2.txt"),Need[].class))
-                .thenReturn(testNeeds);
-        basketFileDAO = new BasketFileDAO("doesnt_matter2.txt",mockObjectMapper);
+        cupboardFileDAO = mock(CupboardFileDAO.class);
+        when(cupboardFileDAO.getNeed(99)).thenReturn(new Need(99, "Toilet Paper", 100, 10.00));
+        when(cupboardFileDAO.getNeed(100)).thenReturn(new Need(100, "Paper Plates", 50, 5.00));
+        when(cupboardFileDAO.getNeed(101)).thenReturn(new Need(101, "Paper Platters", 50, 5.00));
 
         try {
             java.lang.reflect.Field field = BasketFileDAO.class.getDeclaredField("cupboardFileDAO");
@@ -66,85 +56,49 @@ public class BasketFileDAOTest {
         } catch (NoSuchFieldException | IllegalAccessException e) {
             throw new RuntimeException("Failed to set cupboardFileDAO field", e);
         }
+
+        basketFileDAO.addNeed("admin", 99, 100);
+        basketFileDAO.addNeed("benson", 100, 50);
+        basketFileDAO.addNeed("jimmy", 101, 50);
     }
 
     @Test
     public void testDeleteNeed1() {
-        // Invoke
-        boolean result = assertDoesNotThrow(() -> basketFileDAO.deleteNeed(99),
-                            "Unexpected exception thrown");
-
-        // Analzye
-        assertEquals(result,true);
-        // We check the internal tree map size against the length
-        // of the test need array - 1 (because of the delete)
-        // Because need attribute of NeedFileDAO is package private
-        // we can access it directly
-        assertEquals(basketFileDAO.basket.size(),testNeeds.length-1);
+        boolean result = assertDoesNotThrow(() -> basketFileDAO.deleteNeed("admin", 99), "Unexpected exception thrown");
+        assertEquals(result, true);
+        assertEquals(basketFileDAO.getNeeds("admin").length, 0);
     }
 
     @Test
     public void testDeleteNeed2() {
-        // Invoke
-        boolean result = assertDoesNotThrow(() -> basketFileDAO.deleteNeed(100),
-                            "Unexpected exception thrown");
-
-        // Analzye
-        assertEquals(result,true);
-        // We check the internal tree map size against the length
-        // of the test need array - 1 (because of the delete)
-        // Because need attribute of NeedFileDAO is package private
-        // we can access it directly
-        assertEquals(basketFileDAO.basket.size(),testNeeds.length-1);
+        boolean result = assertDoesNotThrow(() -> basketFileDAO.deleteNeed("benson", 100), "Unexpected exception thrown");
+        assertEquals(result, true);
+        assertEquals(basketFileDAO.getNeeds("benson").length, 0);
     }
 
     @Test
     public void testDeleteNeed3() {
-        // Invoke
-        boolean result = assertDoesNotThrow(() -> basketFileDAO.deleteNeed(101),
-                            "Unexpected exception thrown");
-
-        // Analzye
-        assertEquals(result,false);
-        // We check the internal tree map size against the length
-        // of the test need array - 1 (because of the delete)
-        // Because need attribute of NeedFileDAO is package private
-        // we can access it directly
-        assertEquals(basketFileDAO.basket.size(),testNeeds.length);
+        boolean result = assertDoesNotThrow(() -> basketFileDAO.deleteNeed("jimmy", 101), "Unexpected exception thrown");
+        assertEquals(result, true);
+        assertEquals(basketFileDAO.getNeeds("jimmy").length, 0);
     }
 
     @Test
     public void testGetNeeds1() {
-        // Invoke
-        Need[] basket = basketFileDAO.getNeeds();
-
-        // Analyze
-        assertEquals(basket.length,testNeeds.length);
-        for (int i = 0; i < testNeeds.length;++i)
-            assertEquals(basket[i],testNeeds[i]);
+        Need[] basket = basketFileDAO.getNeeds("admin");
+        assertEquals(basket.length, 1);
     }
 
     @Test
     public void testGetNeeds2() {
-        // Invoke
-        Need[] basket = basketFileDAO.getNeeds();
-
-        // Analyze
-        assertEquals(basket.length,testNeeds.length);
-        for (int i = 0; i < testNeeds.length;++i)
-            assertEquals(basket[i],testNeeds[i]);
+        Need[] basket = basketFileDAO.getNeeds("benson");
+        assertEquals(basket.length, 1);
     }
-
 
     @Test
     public void testGetNeeds3() {
-        // Invoke
-        Need[] basket = basketFileDAO.getNeeds();
-
-        // Analyze
-        assertEquals(basket.length,testNeeds.length);
-        for (int i = 0; i < testNeeds.length;++i)
-            assertEquals(basket[i],testNeeds[i]);
+        Need[] basket = basketFileDAO.getNeeds("jimmy");
+        assertEquals(basket.length, 1);
     }
 
     @Test
@@ -253,33 +207,36 @@ public class BasketFileDAOTest {
     }
 
     @Test
-    public void testDeleteNeedNotFound() {
-        // Invoke
-        boolean result = assertDoesNotThrow(() -> basketFileDAO.deleteNeed(98),
-                                                "Unexpected exception thrown");
+    public void testSaveException() throws IOException {
+        when(cupboardFileDAO.getNeed(99)).thenReturn(new Need(99, "Toilet Paper", 100, 10.00));
 
-        // Analyze
-        assertEquals(result,false);
-        assertEquals(basketFileDAO.basket.size(),testNeeds.length);
+        doThrow(new IOException())
+            .when(mockObjectMapper)
+                .writeValue(any(File.class),any(UserLogin[].class));
+
+        assertThrows(IOException.class,
+                        () -> basketFileDAO.addNeed("admin", 102, 100),
+                        "IOException not thrown");
     }
 
     @Test
-    public void testConstructorException() throws IOException {
-        // Setup
+    public void testConstructorException() {
+        // Mock ObjectMapper
         ObjectMapper mockObjectMapper = mock(ObjectMapper.class);
-        // We want to simulate with a Mock Object Mapper that an
-        // exception was raised during JSON object deseerialization
-        // into Java objects
-        // When the Mock Object Mapper readValue method is called
-        // from the HeroFileDAO load method, an IOException is
-        // raised
-        doThrow(new IOException())
-            .when(mockObjectMapper)
-                .readValue(new File("doesnt_matter.txt"),Need[].class);
+        
+        // Force an IOException when readValue is called
+        try {
+            doThrow(new IOException()).when(mockObjectMapper)
+                .readValue(any(File.class), eq(UserLogin[].class));
+        } 
+        catch (IOException e) {
+            throw new RuntimeException("Unexpected exception during test setup", e);
+        }
 
-        // Invoke & Analyze
+        // Verify that constructing BasketFileDAO throws an IOException
         assertThrows(IOException.class,
-                        () -> new BasketFileDAO("doesnt_matter.txt",mockObjectMapper),
-                        "IOException not thrown");
+                () -> new BasketFileDAO("doesnt_matter.txt", mockObjectMapper),
+                "IOException not thrown as expected");
     }
+
 }

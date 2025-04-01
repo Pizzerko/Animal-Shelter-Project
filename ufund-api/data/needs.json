@@ -1,1 +1,1 @@
-[{"id":1,"name":"Cat Food","quantity":100,"cost":5.0},{"id":2,"name":"Dog Food","quantity":200,"cost":25.0},{"id":3,"name":"Apples","quantity":300,"cost":2.0},{"id":4,"name":"Oranges","quantity":400,"cost":1.0},{"id":5,"name":"Dog Toys","quantity":10,"cost":15.0}]
+[{"id":1,"name":"Cat Food","quantity":100,"cost":5.0},{"id":2,"name":"Dog Food","quantity":200,"cost":3.0},{"id":3,"name":"Bandages","quantity":300,"cost":2.0},{"id":4,"name":"Dog Collar","quantity":400,"cost":1.0},{"id":5,"name":"Toys","quantity":15,"cost":25.0}]
