@@ -44,8 +44,8 @@ public class UserLogin {
         this.isLoggedIn = isLoggedIn;
     }
 
-    public void setContribution(int contribution) {
-        this.contribution = contribution;
+    public void addContribution(int contribution) {
+        this.contribution += contribution;
     }
 
     @Override
