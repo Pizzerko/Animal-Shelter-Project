@@ -155,4 +155,12 @@ public class BasketFileDAO implements BasketDAO {
             return getNeedsArray(username);
         }
     }
+
+    @Override
+    public void deleteAllNeeds(String username) throws IOException {
+        synchronized(userBaskets) {
+            userBaskets.remove(username);
+            save();
+        }
+    }
 }

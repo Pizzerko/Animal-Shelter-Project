@@ -43,4 +43,6 @@ public interface BasketDAO {
      * @throws IOException if an issue with underlying storage
      */
     Need[] getNeeds(String username) throws IOException;
+
+    void deleteAllNeeds(String username) throws IOException;
 }
