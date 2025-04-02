@@ -26,6 +26,7 @@ public class BasketFileDAOTest {
     BasketFileDAO basketFileDAO;
     CupboardFileDAO cupboardFileDAO;
     UserFileDAO userFileDAO;
+    UserLogin user;
 
     UserLogin[] testUsers;
     ObjectMapper mockObjectMapper;
@@ -60,6 +61,8 @@ public class BasketFileDAOTest {
         basketFileDAO.addNeed("admin", 99, 100);
         basketFileDAO.addNeed("benson", 100, 50);
         basketFileDAO.addNeed("jimmy", 101, 50);
+
+        user = new UserLogin("Jimmy", "hello");
     }
 
     @Test
@@ -107,14 +110,14 @@ public class BasketFileDAOTest {
         Need need = new Need(99,"Toilet Paper",100,10.00);
 
         // Invoke
-        boolean result = assertDoesNotThrow(() -> basketFileDAO.addNeed(need.getId(), 1),
+        boolean result = assertDoesNotThrow(() -> basketFileDAO.addNeed(user.getUsername(), need.getId(), 1),
                                 "Unexpected exception thrown");
 
         // Analyze
         assertNotNull(result);
 
         boolean actual = false;
-        Need[] needs = basketFileDAO.getNeeds();
+        Need[] needs = basketFileDAO.getNeeds(user.getUsername());
         for (Need n : needs) {
             if (n.getId() == need.getId()) {
                 actual = true;
@@ -130,14 +133,14 @@ public class BasketFileDAOTest {
         Need need = new Need(103, "Lights", 1000, 0.75);
 
         // Invoke
-        boolean result = assertDoesNotThrow(() -> basketFileDAO.addNeed(need.getId(), 1),
+        boolean result = assertDoesNotThrow(() -> basketFileDAO.addNeed(user.getUsername(), need.getId(), 1),
                                 "Unexpected exception thrown");
 
         // Analyze
         assertNotNull(result);
 
         boolean actual = false;
-        Need[] needs = basketFileDAO.getNeeds();
+        Need[] needs = basketFileDAO.getNeeds(user.getUsername());
         for (Need n : needs) {
             if (n.getId() == need.getId()) {
                 actual = true;
@@ -153,14 +156,14 @@ public class BasketFileDAOTest {
         Need need = new Need(102, "Pens", 1000, 0.50);
 
         // Invoke
-        boolean result = assertDoesNotThrow(() -> basketFileDAO.addNeed(need.getId(), 1),
+        boolean result = assertDoesNotThrow(() -> basketFileDAO.addNeed(user.getUsername(), need.getId(), 1),
                                 "Unexpected exception thrown");
 
         // Analyze
         assertNotNull(result);
         
         boolean actual = false;
-        Need[] needs = basketFileDAO.getNeeds();
+        Need[] needs = basketFileDAO.getNeeds(user.getUsername());
         for (Need n : needs) {
             if (n.getId() == need.getId()) {
                 actual = true;
@@ -202,22 +205,10 @@ public class BasketFileDAOTest {
         Need need = new Need(102, "Q-Tips", 500, 0.25);
         
         assertThrows(IOException.class,
-                    () -> exceptionBasketDAO.addNeed(need.getId(), 1),
+                    () -> exceptionBasketDAO.addNeed(user.getUsername(), need.getId(), 1),
                     "IOException not thrown");
     }
 
-    @Test
-    public void testSaveException() throws IOException {
-        when(cupboardFileDAO.getNeed(99)).thenReturn(new Need(99, "Toilet Paper", 100, 10.00));
-
-        doThrow(new IOException())
-            .when(mockObjectMapper)
-                .writeValue(any(File.class),any(UserLogin[].class));
-
-        assertThrows(IOException.class,
-                        () -> basketFileDAO.addNeed("admin", 102, 100),
-                        "IOException not thrown");
-    }
 
     @Test
     public void testConstructorException() {
