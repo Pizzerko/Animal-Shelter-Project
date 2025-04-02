@@ -9,6 +9,7 @@ import java.io.IOException;
 
 import com.ufund.api.ufundapi.persistence.BasketDAO;
 import com.ufund.api.ufundapi.model.Need;
+import com.ufund.api.ufundapi.model.UserLogin;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Tag;
@@ -25,6 +26,7 @@ import org.springframework.http.ResponseEntity;
 public class BasketControllerTest {
     private BasketController basketController;
     private BasketDAO mockBasketDAO;
+    private UserLogin user;
 
     /**
      * Before each test, create a new BasketController object and inject
@@ -34,6 +36,7 @@ public class BasketControllerTest {
     public void setupBasketController() {
         mockBasketDAO = mock(BasketDAO.class);
         basketController = new BasketController(mockBasketDAO);
+        user = new UserLogin("Jimmy", "hello");
     }
 
     @Test
@@ -41,11 +44,11 @@ public class BasketControllerTest {
         // Setup
         Need need = new Need(1,"Rice",100,5.0);
 
-        when(mockBasketDAO.addNeed(need.getId(), 1)).thenReturn(true);
-        ResponseEntity<Need> response = basketController.addNeed(need.getId(), 1);
+        when(mockBasketDAO.addNeed(user.getUsername(), need.getId(), 1)).thenReturn(true);
+        ResponseEntity<Need> response = basketController.addNeed(user.getUsername(), need.getId(), 1);
 
         // Invoke
-        response = basketController.addNeed(need.getId(), 1);
+        response = basketController.addNeed(user.getUsername(), need.getId(), 1);
 
         // Analyze
         assertEquals(HttpStatus.OK,response.getStatusCode());
@@ -57,10 +60,10 @@ public class BasketControllerTest {
         Need need = new Need(500, "Pencil", 1000, 0.50);
         // when updateNeed is called, return true simulating successful
         // update and save
-        when(mockBasketDAO.addNeed(need.getId(), 1)).thenReturn(false);
+        when(mockBasketDAO.addNeed(user.getUsername(), need.getId(), 1)).thenReturn(false);
 
         // Invoke
-        ResponseEntity<Need> response = basketController.addNeed(need.getId(), 1);
+        ResponseEntity<Need> response = basketController.addNeed(user.getUsername(), need.getId(), 1);
 
         // Analyze
         assertEquals(HttpStatus.NOT_FOUND,response.getStatusCode());
@@ -71,10 +74,10 @@ public class BasketControllerTest {
         // Setup
         Need need = new Need(500, "Pencil", 1000, 0.50);
         // When updateNeed is called on the Mock Need DAO, throw an IOException
-        doThrow(new IOException()).when(mockBasketDAO).addNeed(need.getId(), 1);
+        doThrow(new IOException()).when(mockBasketDAO).addNeed(user.getUsername(), need.getId(), 1);
 
         // Invoke
-        ResponseEntity<Need> response = basketController.addNeed(need.getId(), 1);
+        ResponseEntity<Need> response = basketController.addNeed(user.getUsername(), need.getId(), 1);
 
         // Analyze
         assertEquals(HttpStatus.INTERNAL_SERVER_ERROR,response.getStatusCode());
@@ -87,10 +90,10 @@ public class BasketControllerTest {
         needs[0] = new Need(21, "Pencil", 1000, 0.50);
         needs[1] = new Need(22, "Pen", 500, 0.70);
         // When getNeeds is called return the needs created above
-        when(mockBasketDAO.getNeeds()).thenReturn(needs);
+        when(mockBasketDAO.getNeeds(user.getUsername())).thenReturn(needs);
 
         // Invoke
-        ResponseEntity<Need[]> response = basketController.getNeeds();
+        ResponseEntity<Need[]> response = basketController.getNeeds(user.getUsername());
 
         // Analyze
         assertEquals(HttpStatus.OK,response.getStatusCode());
@@ -101,10 +104,10 @@ public class BasketControllerTest {
     public void testGetNeedsHandleException() throws IOException { // getNeeds may throw IOException
         // Setup
         // When getNeeds is called on the Mock Basket DAO, throw an IOException
-        doThrow(new IOException()).when(mockBasketDAO).getNeeds();
+        doThrow(new IOException()).when(mockBasketDAO).getNeeds(user.getUsername());
 
         // Invoke
-        ResponseEntity<Need[]> response = basketController.getNeeds();
+        ResponseEntity<Need[]> response = basketController.getNeeds(user.getUsername());
 
         // Analyze
         assertEquals(HttpStatus.INTERNAL_SERVER_ERROR,response.getStatusCode());
@@ -115,10 +118,10 @@ public class BasketControllerTest {
         // Setup
         int needId = 99;
         // when deleteNeed is called return true, simulating successful deletion
-        when(mockBasketDAO.deleteNeed(needId)).thenReturn(true);
+        when(mockBasketDAO.deleteNeed(user.getUsername(), needId)).thenReturn(true);
 
         // Invoke
-        ResponseEntity<Need> response = basketController.deleteNeed(needId);
+        ResponseEntity<Need> response = basketController.deleteNeed(user.getUsername(), needId);
 
         // Analyze
         assertEquals(HttpStatus.OK,response.getStatusCode());
@@ -129,10 +132,10 @@ public class BasketControllerTest {
         // Setup
         int needId = 99;
         // when deleteNeed is called return false, simulating failed deletion
-        when(mockBasketDAO.deleteNeed(needId)).thenReturn(false);
+        when(mockBasketDAO.deleteNeed(user.getUsername(), needId)).thenReturn(false);
 
         // Invoke
-        ResponseEntity<Need> response = basketController.deleteNeed(needId);
+        ResponseEntity<Need> response = basketController.deleteNeed(user.getUsername(), needId);
 
         // Analyze
         assertEquals(HttpStatus.NOT_FOUND,response.getStatusCode());
@@ -143,10 +146,10 @@ public class BasketControllerTest {
         // Setup
         int needId = 99;
         // When deleteNeed is called on the Mock Need DAO, throw an IOException
-        doThrow(new IOException()).when(mockBasketDAO).deleteNeed(needId);
+        doThrow(new IOException()).when(mockBasketDAO).deleteNeed(user.getUsername(), needId);
 
         // Invoke
-        ResponseEntity<Need> response = basketController.deleteNeed(needId);
+        ResponseEntity<Need> response = basketController.deleteNeed(user.getUsername(), needId);
 
         // Analyze
         assertEquals(HttpStatus.INTERNAL_SERVER_ERROR,response.getStatusCode());
