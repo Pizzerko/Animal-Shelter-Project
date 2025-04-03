@@ -18,7 +18,7 @@ export class BasketService {
   constructor(private http: HttpClient, private messageService: MessageService) { }
 
   /** GET needs from the basket */
-  getNeeds(username: string): Observable<Need[]> {
+  getNeeds(username: string | null): Observable<Need[]> {
     const url = `${this.basketUrl}/${username}`;
     return this.http.get<Need[]>(url).pipe(
        tap(_ => this.log('fetched basket needs')),
@@ -44,27 +44,17 @@ export class BasketService {
     );
   }
 
-  /** DELETE: delete all needs from the basket */
-  // This does not do anything as far as I can tell as of rn -AJ
-  deleteAllNeeds(username: string): Observable<any> {
-    const url = `${this.basketUrl}/${username}/deleteAll`;
-    return this.http.delete(url, this.httpOptions).pipe(
-        tap(_ => this.log(`deleted all needs from user ${username}'s basket`)),
-        catchError(this.handleError<any>('deleteAllNeeds'))
-    );
+  /** Log a BasketService message with the MessageService */
+  private log(message: string) {
+      this.messageService.add(`BasketService: ${message}`);
   }
 
-    /** Log a BasketService message with the MessageService */
-    private log(message: string) {
-        this.messageService.add(`BasketService: ${message}`);
-    }
-
-    private handleError<T>(operation = 'operation', result?: T) {
-        return (error: any): Observable<T> => {
-          console.error(error); // log to console instead
-          this.log(`${operation} failed: ${error.message}`);
-          return of(result as T);
-        };
-      }
+  private handleError<T>(operation = 'operation', result?: T) {
+      return (error: any): Observable<T> => {
+        console.error(error); // log to console instead
+        this.log(`${operation} failed: ${error.message}`);
+        return of(result as T);
+      };
+  }
 
 }

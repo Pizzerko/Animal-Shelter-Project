@@ -42,6 +42,15 @@ a {
   align-self: auto;
 }
 
+#addButton {
+  display: inline-block;
+
+  /* flexbox */
+  order: 0;
+  flex: 0 1 auto;
+  align-self: auto;
+}
+
 @media (min-width: 600px) {
   a {
     width: 18%;

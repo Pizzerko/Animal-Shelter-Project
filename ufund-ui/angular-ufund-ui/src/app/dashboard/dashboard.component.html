@@ -11,14 +11,14 @@
 <ul class="needs">
     <li *ngFor="let need of needs">
       <a *ngIf="isAdmin()" routerLink="/admin/detail/{{need.id}}">
-        <span class="badge">{{need.id}}</span> {{need.name}}
+        <span class="badge">{{need.name}}</span>
       </a>
       <a *ngIf="!isAdmin()" routerLink="/helper/detail/{{need.id}}">
-          <span class="badge">{{need.id}}</span> {{need.name}}
+          <span class="badge">{{need.name}}</span>
       </a>
-      <a *ngIf="!isAdmin()">
+      <div id="addButton" *ngIf="!isAdmin()">
         <input type="number" [(ngModel)]="need.quantityToAdd" placeholder="Enter quantity" />
         <button (click)="addNeedToBasket(need.id, need.quantityToAdd)">+</button>
-      </a>
+      </div>
     </li>
   </ul>

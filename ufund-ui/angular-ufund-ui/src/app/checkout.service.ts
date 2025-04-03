@@ -19,26 +19,33 @@ export class CheckoutService {
   constructor(private http: HttpClient, private messageService: MessageService) { }
 
   /** GET needs from basket */
-  getNeeds(username: string): Observable<Need[]> {
+  getNeeds(username: string | null): Observable<Need[]> {
     const url = `${this.basketUrl}/${username}`;
     return this.http.get<Need[]>(url).pipe(
-      tap(_ => this.log('fetched basket needs')),
+      tap(_ => this.log('Fetched basket needs')),
       catchError(this.handleError<Need[]>('getNeeds', []))
     );
   }
 
-  /** DELETE: delete all needs from basket */
-  // I'm not sure if this is the final implemetation I want, cause we need to log the purchase and update the cupboard before we lose the needs in the basket -AJ
-  deleteAllNeeds(username: string): Observable<any> {
-    const url = `${this.basketUrl}/${username}`;
+  /** DELETE: delete all needs from the basket */
+  // This should delete all the needs now from username's basket -AJ
+  deleteAllNeeds(username: string | null): Observable<any> {
+    const url = `${this.basketUrl}/${username}/deleteAll`;
     return this.http.delete(url, this.httpOptions).pipe(
-      tap(_ => this.log(`deleted all needs from user ${username}'s basket`)),
-      catchError(this.handleError<any>('deleteAllNeeds'))
+        tap(_ => this.log(`Deleted all needs from user ${username}'s basket`)),
+        tap(_ => this.log(`User ${username} has checked out.`)),
+        catchError(this.handleError<any>('deleteAllNeeds'))
     );
   }
 
-  /** POST: Updates the qunatity of affected needs in the cupboard */
-  // I'm not sure what I'm gonna do here, I'm just leaving it here as a placeholder for now -AJ
+  /** PUT: Updates the quantity of need on the server during checkout */
+  checkoutNeed(need: Need): Observable<any> {
+    const url = `${this.cupboardUrl}/checkout/${need.id}`;
+    return this.http.put(url, need, this.httpOptions).pipe(
+      tap(_ => this.log(`Updated need id=${need.id}`)),
+      catchError(this.handleError<any>('checkoutNeed'))
+    );
+  }
 
   /** Log a CheckoutService message with MessageService */
   private log(message: string) {

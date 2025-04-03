@@ -168,6 +168,29 @@ import com.ufund.api.ufundapi.model.Need;
              return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
          }
      }
+
+     /**
+      * Updates the {@linkplain Need need} with the provided {@linkplain Need need} object, if it exists
+      *
+      * @param need The {@link Need need} to update
+      *
+      * @return ResponseEntity with updated {@link Need need} object and HTTP status of OK if updated<br>
+      * ResponseEntity with HTTP status of NOT_FOUND if not found<br>
+      * ResponseEntity with HTTP status of INTERNAL_SERVER_ERROR otherwise
+      */
+     @PutMapping("/checkout/{id}")
+     public ResponseEntity<Need> checkoutNeed(@RequestBody Need need) {
+        try {
+            if (cupboardDao.checkoutNeed(need) != null)
+                return new ResponseEntity<Need>(need,HttpStatus.OK);
+            else
+                return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        }
+        catch(IOException e) {
+            LOG.log(Level.SEVERE,e.getLocalizedMessage());
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+     }
  
      /**
       * Deletes a {@linkplain Need need} with the given id

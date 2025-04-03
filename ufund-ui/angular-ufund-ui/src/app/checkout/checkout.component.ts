@@ -1,8 +1,7 @@
 import { Component } from '@angular/core';
 import { AuthService } from '../auth.service';
-import { BasketService } from '../basket.service';
 import { BasketNeed } from '../BasketNeed';
-import { NeedService } from '../need.service';
+import { CheckoutService } from '../checkout.service';
 
 @Component({
   selector: 'app-checkout',
@@ -14,7 +13,7 @@ export class CheckoutComponent {
   basketNeeds: BasketNeed[] = [];
   username: string | null = null;
 
-  constructor(private basketService: BasketService, private authService: AuthService) { }
+  constructor(private checkoutService: CheckoutService, private authService: AuthService) { }
 
   ngOnInit(): void {
     this.username = this.authService.getCurrentUser();
@@ -28,8 +27,8 @@ export class CheckoutComponent {
    * @param username - The username of the user whose needs are to be fetched.
    * This method retrieves the needs of the user from the basket service and assigns them to the basketNeeds property.
    */
-  getNeeds(username: string): void {
-    this.basketService.getNeeds(username).subscribe(needs =>
+  getNeeds(username: string | null): void {
+    this.checkoutService.getNeeds(username).subscribe(needs =>
       this.basketNeeds = needs)
   }
 
@@ -47,14 +46,19 @@ export class CheckoutComponent {
    * This method calls the checkout service to delete all the needs from the user's basket, then tallys the total cost of the needs and saves that information to the database.
    * It also updates the cupboard to refelect the purchase of needs from the user basket.
    */
-  // Very much still a work in progress, rn it does literally nothing -AJ
-  checkout(username: string): void {
-    this.basketService.deleteAllNeeds(username).subscribe(() => {
-      const totalCost = this.getTotalCost();
-      // Save the purchase information to the database (not implemented yet)
-      console.log(`Total cost of needs: ${totalCost}`);
-      console.log(`User ${username} has checked out.`);
-      // Update the cupboard to reflect the purchase, only needs to update quantity in cupboard (not implemented yet)
-    });
+  // This should update the needs in the cupboard and then delete them all from basket (I pray) -AJ
+  checkout(username: string | null): void {
+    // Update the cupboard with the new quantities of needs
+    for (const need of this.basketNeeds) {
+      this.checkoutService.checkoutNeed(need).subscribe(() => {});
+    }
+
+    // Save the purchase information to the database (not implemented yet)
+
+    // Delete all needs from the basket
+    this.checkoutService.deleteAllNeeds(username).subscribe(() => {});
+
+    // Reload the webpage somehow
+    this.getNeeds(username);
   }
 }

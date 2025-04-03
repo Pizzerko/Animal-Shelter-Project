@@ -68,6 +68,18 @@ public interface CupboardDAO {
     Need updateNeed(Need Need) throws IOException;
 
     /**
+     * Updates and saves a {@linkplain Need Need} during checkout
+     * 
+     * @param {@link Need Need} object to be updated and saved
+     * 
+     * @return updated {@link Need Need} if successful, null if
+     * {@link Need Need} could not be found
+     * 
+     * @throws IOException if underlying storage cannot be accessed
+     */
+    Need checkoutNeed(Need Need) throws IOException;
+
+    /**
      * Deletes a {@linkplain Need Need} with the given id
      * 
      * @param id The id of the {@link Need Need}
