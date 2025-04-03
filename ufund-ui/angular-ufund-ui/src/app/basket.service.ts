@@ -47,7 +47,7 @@ export class BasketService {
   /** DELETE: delete all needs from the basket */
   // This does not do anything as far as I can tell as of rn -AJ
   deleteAllNeeds(username: string): Observable<any> {
-    const url = `${this.basketUrl}/${username}`;
+    const url = `${this.basketUrl}/${username}/deleteAll`;
     return this.http.delete(url, this.httpOptions).pipe(
         tap(_ => this.log(`deleted all needs from user ${username}'s basket`)),
         catchError(this.handleError<any>('deleteAllNeeds'))
