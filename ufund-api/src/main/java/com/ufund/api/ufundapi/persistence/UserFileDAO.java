@@ -3,24 +3,30 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Map;
 
+import java.io.File;
+import java.util.TreeMap;
+
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.ufund.api.ufundapi.model.UserLogin;
+import com.fasterxml.jackson.core.type.TypeReference;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 @Service
 public class UserFileDAO implements UserDAO{
-    Map<Integer, UserLogin> users;
+    Map<String, UserLogin> users;
     private UserLogin currentUser = null;
     private ObjectMapper objectMapper;
     private String filename;
 
-    // public UserFileDAO(@Value("${userlogin.file}") String filename, ObjectMapper objectMapper) throws IOException {
-    //     this.filename = filename;
-    //     this.objectMapper = objectMapper;
-    //     load();
-    // }
+    @Autowired
+    public UserFileDAO(@Value("${users.file}") String filename, ObjectMapper objectMapper) throws IOException {
+        this.filename = filename;
+        this.objectMapper = objectMapper;
+        load();
+    }
     
     // private UserLogin[] getUsersArray() {
     //     return getUsersArray(null);
@@ -33,20 +39,55 @@ public class UserFileDAO implements UserDAO{
     //         if(containsText == null || user.get)
     //     }
     // }
-    public UserLogin logIn(String username, String password) throws IOException{
-        if(password == null || password.isEmpty() || username == null || username.isEmpty()) {
-            return null;
+
+    private boolean save() throws IOException {
+        objectMapper.writeValue(new File(filename), users);
+        return true;
+    }
+
+    private void load() throws IOException {
+        File file = new File(filename);
+        if (file.exists()) {
+            users = objectMapper.readValue(file, new TypeReference<TreeMap<String, UserLogin>>() {});
+        } else {
+            users = new TreeMap<>(); // Initialize an empty map if the file doesn't exist
         }
-        currentUser = new UserLogin(username, password);
-        currentUser.setLoggedIn(true);
-        return currentUser;
+    }
+
+    public UserLogin logIn(String username, String password) throws IOException{
+        synchronized(users) {
+            if (username == null || username.isEmpty() || password == null || password.isEmpty()) {
+                return null;
+            }
+
+            UserLogin user = users.get(username);
+            if (user != null) {
+                if(user.getPassword().equals(password)) {
+                    user.setLoggedIn(true);
+                    currentUser = user;
+                    save(); // Persist the login status
+                    return user;
+                }
+                else {
+                    return null; // Invalid password
+                }
+            }
+            else{
+                createUser(username, password);
+                save();
+                return currentUser;
+            }
+        }
     }
 
     public void logout() throws IOException {
-        if(currentUser != null) {
-            currentUser.setLoggedIn(false);
+        synchronized(users) {
+            if(currentUser != null) {
+                currentUser.setLoggedIn(false);
+            }
+            currentUser = null;
+            save();
         }
-        currentUser = null;
     }
 
     public UserLogin getCurrentUser() {
@@ -54,10 +95,14 @@ public class UserFileDAO implements UserDAO{
     }
 
     public void createUser(String username, String password) throws IOException {
-        if(password == null || password.isEmpty() || username == null || username.isEmpty()) {
-            return;
+        synchronized(users) {
+            if(password == null || password.isEmpty() || username == null || username.isEmpty()) {
+                return;
+            }
+            currentUser = new UserLogin(username, password);
+            users.put(username, currentUser);
+            save();
         }
-        currentUser = new UserLogin(username, password);
     }
 
 }
