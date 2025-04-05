@@ -1,0 +1,20 @@
+<h2>Top Contributors</h2>
+<!-- <div class="needs-menu"> -->
+    <a *ngFor="let user of users"
+        routerLink="/leaderboard/{{user.username}}">
+        {{user.username}}
+    </a>
+<!-- </div> -->
+
+<app-need-search></app-need-search>
+
+<!-- <ul class="needs"> -->
+    <li *ngFor="let user of users">
+      <a *ngIf="isAdmin()" routerLink="/admin/leaderboard/{{user.username}}">
+        <span class="badge">{{user.username}}</span> {{user.contribution}}
+      </a>
+      <a *ngIf="!isAdmin()" routerLink="/helper/leaderboard/{{user.username}}">
+          <span class="badge">{{user.username}}</span> {{user.contribution}}
+      </a>
+    </li>
+  <!-- </ul> -->
