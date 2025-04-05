@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -59,14 +60,14 @@ public class QnAController {
     }
 
     @PostMapping("")
-    public ResponseEntity<Question> createQuestion(@RequestBody String question, String postedBy) {
+    public ResponseEntity<Question> createQuestion(@RequestBody Question question) {
 
         try {
-           Question[] questions = QnADAO.findQuestions(question);
+           Question[] questions = QnADAO.findQuestions(question.getQuestion());
            if(questions.length != 0) {
                return new ResponseEntity<>(HttpStatus.CONFLICT);
            }
-           Question newQuestion = QnADAO.postQuestion(question, postedBy);
+           Question newQuestion = QnADAO.postQuestion(question.getQuestion(), question.getPostedBy());
            return new ResponseEntity<Question>(newQuestion, HttpStatus.CREATED);
         }
         catch(IOException e) {
@@ -86,6 +87,42 @@ public class QnAController {
         }
         catch(IOException e) {
             LOG.log(Level.SEVERE,e.getLocalizedMessage());
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<Question> updateQuestionWithAnswer(@PathVariable int id, @RequestBody String answer) {
+        try {
+            Question question = QnADAO.getQuestionById(id);
+            if (question == null) {
+                return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+            }
+
+            question.setAnswer(answer);
+            QnADAO.postAnswer(id, answer);
+
+            return new ResponseEntity<>(question, HttpStatus.OK);
+        } catch (IOException e) {
+            LOG.log(Level.SEVERE, e.getLocalizedMessage());
+            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+    }
+
+    @DeleteMapping("/{id}/answer")
+    public ResponseEntity<Question> deleteAnswer(@PathVariable int id) {
+        try {
+            Question question = QnADAO.getQuestionById(id);
+            if (question == null) {
+                return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+            }
+
+            question.deleteAnswer();
+            QnADAO.postAnswer(id, null);
+
+            return new ResponseEntity<>(question, HttpStatus.OK);
+        } catch (IOException e) {
+            LOG.log(Level.SEVERE, e.getLocalizedMessage());
             return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }

@@ -65,7 +65,7 @@ public class QnAFileDAO implements QnADAO {
     @Override
     public Question postQuestion(String question, String postedBy) throws IOException {
         synchronized(questions) {
-            Question newQuestion = new Question(nextId(), question);
+            Question newQuestion = new Question(nextId(), question, postedBy);
             questions.put(newQuestion.getId(), newQuestion);
             save();
             return newQuestion;
@@ -109,8 +109,11 @@ public class QnAFileDAO implements QnADAO {
     }
 
     @Override
-    public void postAnswer(int questionId, String answer, String answeredBy) throws IOException {
-        
+    public void postAnswer(int questionId, String answer) throws IOException {
+        synchronized(questions) {
+            questions.get(questionId).setAnswer(answer);;
+            save();
+        }
     }
 
     @Override
@@ -126,7 +129,14 @@ public class QnAFileDAO implements QnADAO {
     }
 
     @Override
-    public void deleteAnswer(int answerId) throws IOException {
-        
+    public boolean deleteAnswer(int questionId) throws IOException {
+        synchronized(questions) {
+            if (questions.containsKey(questionId)) {
+                questions.get(questionId).deleteAnswer();;
+                return save();
+            }
+            else
+                return false;
+        }
     }
 }

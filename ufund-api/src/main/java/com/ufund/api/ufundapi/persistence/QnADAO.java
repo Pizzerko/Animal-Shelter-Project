@@ -15,13 +15,13 @@ public interface QnADAO {
     Question getQuestionById(int questionId) throws IOException;
 
     // Method to post an answer to a question
-    void postAnswer(int questionId, String answer, String answeredBy) throws IOException;
+    void postAnswer(int questionId, String answer) throws IOException;
 
     // Method to delete a question by ID
     boolean deleteQuestion(int questionId) throws IOException;
 
     // Method to delete an answer by ID
-    void deleteAnswer(int answerId) throws IOException;
+    boolean deleteAnswer(int questionId) throws IOException;
 
     Question[] findQuestions(String containsText);
 }

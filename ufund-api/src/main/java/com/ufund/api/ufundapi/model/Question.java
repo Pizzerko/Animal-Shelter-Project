@@ -7,12 +7,13 @@ public class Question {
 
     @JsonProperty("id") private int id;
     @JsonProperty("question") private String question;
+    @JsonProperty("postedBy") private String postedBy;
     @JsonProperty("answer") private String answer;
-    
 
-    public Question(@JsonProperty("id") int id, @JsonProperty("question") String question) {
+    public Question(@JsonProperty("id") int id, @JsonProperty("question") String question, @JsonProperty("postedBy") String postedBy) {
         this.id = id;
         this.question = question;
+        this.postedBy = postedBy;
         this.answer = null;
     }
 
@@ -24,7 +25,19 @@ public class Question {
         return question;
     }
 
+    public String getPostedBy() {
+        return postedBy;
+    }
+
     public String getAnswer() {
         return answer;
+    }
+
+    public void setAnswer(String answer) {
+        this.answer = answer;
+    }
+
+    public void deleteAnswer() {
+        this.answer = null;
     }
 }
