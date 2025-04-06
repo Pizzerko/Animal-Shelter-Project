@@ -15,6 +15,7 @@ import { RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { BasketComponent } from './basket/basket.component';
 import { CheckoutComponent } from './checkout/checkout.component';
+import { QnAComponent } from './qn-a/qn-a.component';
 
 @NgModule({
   declarations: [
@@ -26,7 +27,8 @@ import { CheckoutComponent } from './checkout/checkout.component';
     NeedSearchComponent,
     LoginComponent,
     BasketComponent,
-    CheckoutComponent
+    CheckoutComponent,
+    QnAComponent
   ],
   imports: [
     BrowserModule,

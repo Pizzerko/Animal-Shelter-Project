@@ -1,0 +1,38 @@
+<div class="qna-container">
+  <h1>QnA Page</h1>
+
+  <!-- Form to Add a New Question -->
+  <form (submit)="addQuestion()">
+    <label for="question">Question:</label>
+    <input
+      type="text"
+      id="question"
+      [(ngModel)]="newQuestion.question"
+      name="question"
+      required
+    />
+
+    <button type="submit">Add Question</button>
+  </form>
+
+  <hr />
+
+  <!-- List of Questions -->
+  <div *ngFor="let question of questions" class="question-item">
+    <h3>{{ question.question }}</h3>
+    <p><strong>Posted By:</strong> {{ question.postedBy }}</p>
+    <p><strong>Answer:</strong> {{ question.answer || 'No answer yet' }}</p>
+
+    <!-- Update Answer -->
+    <div *ngIf="!question.answer">
+      <button>
+        Submit Answer
+      </button>
+    </div>
+
+    <!-- Delete Answer -->
+    <div *ngIf="question.answer">
+      <button (click)="deleteAnswer(question.id)">Delete Answer</button>
+    </div>
+  </div>
+</div>
