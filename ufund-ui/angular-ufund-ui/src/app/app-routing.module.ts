@@ -10,6 +10,7 @@ import { LoginGuard } from './login.guard';
 import { HelperGuard } from './helper.guard';
 import { BasketComponent } from './basket/basket.component';
 import { CheckoutComponent } from './checkout/checkout.component';
+import { LeaderboardComponent } from './leaderboard/leaderboard.component';
 
 const routes: Routes = [
   { path: '', redirectTo: '/login', pathMatch: 'full' },
@@ -18,6 +19,8 @@ const routes: Routes = [
   { path: 'admin/dashboard', component: DashboardComponent , canActivate: [AdminGuard] },
   { path: 'admin/detail/:id', component: NeedDetailComponent , canActivate: [AdminGuard] },
   { path: 'helper/detail/:id', component: NeedDetailComponent , canActivate: [HelperGuard] },
+  { path: 'admin/leaderboard', component: LeaderboardComponent, canActivate: [AdminGuard]},
+  { path: 'helper/leaderboard', componenet: LeaderboardComponent, canActivate: [HelperGuard]},
   { path: 'detail/:id', component: NeedDetailComponent },
   { path: 'login', component: LoginComponent , canActivate: [LoginGuard] },
   { path: 'basket', component: BasketComponent, canActivate: [HelperGuard] },

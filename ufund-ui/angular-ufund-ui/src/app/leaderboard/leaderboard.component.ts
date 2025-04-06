@@ -1,9 +1,6 @@
 import { Component } from '@angular/core';
 import { UserLogin } from '../userlogin.model';
-import { UserService } from '../user.service';
-import {}
-//service file to get all users then get all contributions
-
+import { LeaderboardService  } from '../leaderboard.service';
 
 @Component({
   selector: 'app-leaderboard',
@@ -13,15 +10,17 @@ import {}
 })
 export class LeaderboardComponent {
   users: UserLogin[] = [];
-  topContributors: UserLogin[] = [];
 
-  constructor(private userService: UserService) { }
+  constructor(private leaderboardService: LeaderboardService) { }
 
   ngOnInit() {
     this.getTopContributors();
   }
 
   getTopContributors(): void {
-    
+    this.leaderboardService.getTopContributors()
+    .subscribe(users => {
+      this.users = users
+    });
   }
 }

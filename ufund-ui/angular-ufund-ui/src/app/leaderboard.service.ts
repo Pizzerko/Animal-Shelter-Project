@@ -10,12 +10,24 @@ import { catchError, map, tap } from 'rxjs';
 })
 export class LeaderboardService {
 
-  constructor() { }
+  constructor(private messageService: MessageService, private http: HttpClient) { }
+
+  private leaderboardUrl = 'http://localhost:8080/leaderboard';
 
   getTopContributors(): Observable<UserLogin[]> {
-    return this.http.get<UserLogin[]>(this.leaderboardURL)
+    return this.http.get<UserLogin[]>(this.leaderboardUrl)
     .pipe(
       tap(_ => this.log('fetched top contributors'))
     );
   }
+
+  httpOptions = {
+    headers: new HttpHeaders({ 'Content-Type': 'application/json' })
+  };
+
+  /** Log a LeaderboardService message with the MessageService */
+  private log(message: string) {
+    this.messageService.add(`NeedService: ${message}`);
+  }
+
 }
