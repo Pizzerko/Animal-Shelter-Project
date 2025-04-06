@@ -23,12 +23,6 @@ public class LeaderboardFileDAO implements LeaderboardDAO{
         load();
     }
 
-    private boolean save() throws IOException {
-        UserLogin[] userLogins = getUserLogins();
-        objectMapper.writeValue(new File(filename), userLogins);
-        return true;
-    }
-
     private boolean load() throws IOException {
         cache = new TreeMap<>();
         nextId = 0;
