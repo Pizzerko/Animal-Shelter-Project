@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { UserLogin } from '../userlogin.model';
 import { LeaderboardService  } from '../leaderboard.service';
+import { AuthService } from '../auth.service';
 
 @Component({
   selector: 'app-leaderboard',
@@ -11,7 +12,7 @@ import { LeaderboardService  } from '../leaderboard.service';
 export class LeaderboardComponent {
   users: UserLogin[] = [];
 
-  constructor(private leaderboardService: LeaderboardService) { }
+  constructor(private leaderboardService: LeaderboardService,  private authService: AuthService) { }
 
   ngOnInit() {
     this.getTopContributors();
@@ -22,5 +23,9 @@ export class LeaderboardComponent {
     .subscribe(users => {
       this.users = users
     });
+  }
+
+  isAdmin(): boolean {
+    return this.authService.getRole() === 'admin';
   }
 }
