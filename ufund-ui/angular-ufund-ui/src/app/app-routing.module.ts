@@ -9,6 +9,7 @@ import { AdminGuard } from './admin.guard';
 import { LoginGuard } from './login.guard';
 import { HelperGuard } from './helper.guard';
 import { BasketComponent } from './basket/basket.component';
+import { CheckoutComponent } from './checkout/checkout.component';
 
 const routes: Routes = [
   { path: '', redirectTo: '/login', pathMatch: 'full' },
@@ -19,7 +20,8 @@ const routes: Routes = [
   { path: 'helper/detail/:id', component: NeedDetailComponent , canActivate: [HelperGuard] },
   { path: 'detail/:id', component: NeedDetailComponent },
   { path: 'login', component: LoginComponent , canActivate: [LoginGuard] },
-  { path: 'basket', component: BasketComponent, canActivate: [HelperGuard]},
+  { path: 'basket', component: BasketComponent, canActivate: [HelperGuard] },
+  { path: 'checkout', component: CheckoutComponent, canActivate: [HelperGuard] },
   { path: 'logout', redirectTo: '/login' }
 ];
 

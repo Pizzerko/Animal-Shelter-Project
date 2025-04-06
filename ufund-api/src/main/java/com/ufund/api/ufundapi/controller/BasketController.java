@@ -2,14 +2,11 @@ package com.ufund.api.ufundapi.controller;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
@@ -19,7 +16,6 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 
 import com.ufund.api.ufundapi.persistence.BasketDAO;
-import com.ufund.api.ufundapi.persistence.CupboardFileDAO;
 import com.ufund.api.ufundapi.model.Need;
 
 /**
@@ -45,6 +41,7 @@ import com.ufund.api.ufundapi.model.Need;
       * <br>
       * This dependency is injected by the Spring Framework
       */
+    @Autowired
      public BasketController(BasketDAO basketDAO) {
          this.basketDao = basketDAO;
      }
@@ -58,12 +55,12 @@ import com.ufund.api.ufundapi.model.Need;
       * ResponseEntity with HTTP status of NOT_FOUND if not found<br>
       * ResponseEntity with HTTP status of INTERNAL_SERVER_ERROR otherwise
       */
-     @PutMapping("/{id}")
-     public ResponseEntity<Need> addNeed(@PathVariable int id, @PathVariable int num) {
-         // LOG.info("PUT /needs " + need);
+     @PutMapping("/{username}/{id}")
+     public ResponseEntity<Need> addNeed(@PathVariable String username, @PathVariable int id, @RequestParam int num) {
+        LOG.info("PUT /basket/ " + username + "/" + id);
 
          try {
-             if(basketDao.addNeed(id, num)) {
+             if(basketDao.addNeed(username, id, num)) {
                  return new ResponseEntity<>(HttpStatus.OK);
              }
              else {
@@ -85,12 +82,12 @@ import com.ufund.api.ufundapi.model.Need;
       * ResponseEntity with HTTP status of NOT_FOUND if not found<br>
       * ResponseEntity with HTTP status of INTERNAL_SERVER_ERROR otherwise
       */
-     @DeleteMapping("/{id}")
-     public ResponseEntity<Need> deleteNeed(@PathVariable int id) {
-        LOG.info("DELETE /needs/" + id);
+     @DeleteMapping("/{username}/{id}")
+     public ResponseEntity<Need> deleteNeed(@PathVariable String username, @PathVariable int id) {
+        LOG.info("DELETE /basket/" + username + "/" + id);
  
          try {
-             if(basketDao.deleteNeed(id)) {
+             if(basketDao.deleteNeed(username, id)) {
                  return new ResponseEntity<>(HttpStatus.OK);
              }
              else {
@@ -110,13 +107,26 @@ import com.ufund.api.ufundapi.model.Need;
       * HTTP status of OK<br>
       * ResponseEntity with HTTP status of INTERNAL_SERVER_ERROR otherwise
       */
-      @GetMapping("")
-      public ResponseEntity<Need[]> getNeeds() {
+      @GetMapping("/{username}")
+      public ResponseEntity<Need[]> getNeeds(@PathVariable String username) {
           LOG.info("GET /needs");
   
           try {
-              Need[] needs = basketDao.getNeeds();
+              Need[] needs = basketDao.getNeeds(username);
               return new ResponseEntity<Need[]>(needs,HttpStatus.OK);
+          }
+          catch(IOException e) {
+              LOG.log(Level.SEVERE,e.getLocalizedMessage());
+              return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+          }
+      }
+
+      @DeleteMapping("/{username}/deleteAll")
+      public ResponseEntity<Need[]> deleteAllNeeds(@PathVariable String username) {
+          LOG.info("DELETE /basket/" + username + "/deleteAll");
+          try {
+              basketDao.deleteAllNeeds(username);
+              return new ResponseEntity<>(HttpStatus.OK);
           }
           catch(IOException e) {
               LOG.log(Level.SEVERE,e.getLocalizedMessage());
