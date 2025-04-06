@@ -9,14 +9,14 @@ import java.util.TreeMap;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
+import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.ufund.api.ufundapi.model.UserLogin;
 
 @Component
 public class LeaderboardFileDAO implements LeaderboardDAO{
-    Map<Integer, UserLogin> cache;
+    Map<String, UserLogin> cache;
     private ObjectMapper objectMapper;
-    private static int nextId;
     private String filename;
     
     public LeaderboardFileDAO(@Value("${users.file}") String filename,ObjectMapper objectMapper) throws IOException {
@@ -27,22 +27,14 @@ public class LeaderboardFileDAO implements LeaderboardDAO{
 
     private boolean load() throws IOException {
         cache = new TreeMap<>();
-        nextId = 0;
-        UserLogin[] userLogin = objectMapper.readValue(new File(filename), UserLogin[].class);
-        for(UserLogin user : userLogin) {
-            cache.put(nextId++, user);
-        }
+        cache = objectMapper.readValue(new File(filename), new TypeReference<TreeMap<String, UserLogin>>() {});
         return true;
     }
 
 
     @Override
     public UserLogin[] getUserLogins() throws IOException {
-        ArrayList<UserLogin> userArrayList = new ArrayList<>();
-
-        for(UserLogin user : cache.values()) {
-            userArrayList.add(user);
-        }
+        ArrayList<UserLogin> userArrayList = new ArrayList<>(cache.values());
 
         UserLogin[] userLogin = new UserLogin[userArrayList.size()];
         userArrayList.toArray(userLogin);
@@ -56,7 +48,7 @@ public class LeaderboardFileDAO implements LeaderboardDAO{
 
         bubbleSort(userLogin, userLogin.length);
         
-        for(int i = 0; i < 5; i++) {
+        for(int i = 0; i < Math.min(5, userLogin.length); i++) {
             topFiveContributors[i] = userLogin[i];
         }
 
