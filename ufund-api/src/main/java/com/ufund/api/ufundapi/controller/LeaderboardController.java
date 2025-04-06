@@ -15,9 +15,9 @@ import com.ufund.api.ufundapi.model.UserLogin;
 import com.ufund.api.ufundapi.persistence.LeaderboardDAO;
 
 @RestController
-@RequestMapping("leaderboard")
+@RequestMapping("/leaderboard")
 public class LeaderboardController {
-    private static final Logger LOG = Logger.getLogger(CupboardController.class.getName());
+    private static final Logger LOG = Logger.getLogger(LeaderboardController.class.getName());
     private LeaderboardDAO leaderboardDao;
 
     public LeaderboardController(LeaderboardDAO leaderboardDAO) {
