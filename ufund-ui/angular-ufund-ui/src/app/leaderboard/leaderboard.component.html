@@ -1,20 +1,27 @@
 <h2>Top Contributors</h2>
-<!-- <div class="needs-menu"> -->
-    <a *ngFor="let user of users"
-        routerLink="/leaderboard/{{user.username}}">
-        {{user.username}}
-    </a>
-<!-- </div> -->
 
-<app-need-search></app-need-search>
+<!-- If the user is an admin -->
+<a *ngIf="isAdmin()">
+  <div *ngIf="users && users.length > 0">
+    <ul>
+      <li *ngFor="let user of users">
+        <h2>{{ user.username | uppercase }} Details</h2>
+        <div>Username: {{ user.username }}</div>
+        <div>Contribution: {{ user.contribution }}</div>
+      </li>
+    </ul>
+  </div>
+</a>
 
-<!-- <ul class="needs"> -->
-    <li *ngFor="let user of users">
-      <a *ngIf="isAdmin()" routerLink="/admin/leaderboard/{{user.username}}">
-        <span class="badge">{{user.username}}</span> {{user.contribution}}
-      </a>
-      <a *ngIf="!isAdmin()" routerLink="/helper/leaderboard/{{user.username}}">
-          <span class="badge">{{user.username}}</span> {{user.contribution}}
-      </a>
-    </li>
-  <!-- </ul> -->
+<!-- If the user is NOT an admin -->
+<a *ngIf="!isAdmin()">
+  <div *ngIf="users && users.length > 0">
+    <ul>
+      <li *ngFor="let user of users">
+        <h2>{{ user.username | uppercase }} Details</h2>
+        <div>Username: {{ user.username }}</div>
+        <div>Contribution: {{ user.contribution }}</div>
+      </li>
+    </ul>
+  </div>
+</a>

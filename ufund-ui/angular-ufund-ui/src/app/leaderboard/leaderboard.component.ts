@@ -20,9 +20,9 @@ export class LeaderboardComponent {
 
   getTopContributors(): void {
     this.leaderboardService.getTopContributors()
-    .subscribe(users => {
-      this.users = users
-    });
+    .subscribe(userlogins => 
+      this.users = userlogins
+    );
   }
 
   isAdmin(): boolean {

@@ -120,5 +120,18 @@ import com.ufund.api.ufundapi.model.Need;
               return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
           }
       }
+
+      @DeleteMapping("/{username}/deleteAll")
+      public ResponseEntity<Need[]> deleteAllNeeds(@PathVariable String username) {
+          LOG.info("DELETE /basket/" + username + "/deleteAll");
+          try {
+              basketDao.deleteAllNeeds(username);
+              return new ResponseEntity<>(HttpStatus.OK);
+          }
+          catch(IOException e) {
+              LOG.log(Level.SEVERE,e.getLocalizedMessage());
+              return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
+          }
+      }
  }
  

@@ -201,6 +201,25 @@ public class CupboardFileDAO implements CupboardDAO {
     }
 
     /**
+     ** {@inheritDoc}
+     */
+    @Override
+    public Need checkoutNeed(Need Need) throws IOException {
+        synchronized(cupboard) {
+            if(cupboard.containsKey(Need.getId()) == false) {
+                return null;    // need does not exist
+            }
+
+            int id = Need.getId();  // gets the proper id
+            Need cupboardNeedCpy = cupboard.get(id);    // get the need from cupboard
+            cupboardNeedCpy.setQuantity(cupboardNeedCpy.getQuantity() - Need.getQuantity());    // updates just the quantity of copy to be = total - basket.quantity
+            cupboard.put(id, cupboardNeedCpy);
+            save(); // may throw an IOException
+            return cupboardNeedCpy;
+        }
+    }
+
+    /**
     ** {@inheritDoc}
      */
     @Override

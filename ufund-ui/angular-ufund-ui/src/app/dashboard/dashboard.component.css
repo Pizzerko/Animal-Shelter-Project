@@ -22,6 +22,11 @@ h2 {
   align-items: flex-start;
 }
 
+.needs
+{
+  list-style-type: none;
+}
+
 a {
   background-color: #3f525c;
   border-radius: 2px;
@@ -40,6 +45,16 @@ a {
   order: 0;
   flex: 0 1 auto;
   align-self: auto;
+}
+
+#addButton {
+  display: inline-block;
+
+  /* flexbox */
+  order: 0;
+  flex: 0 1 auto;
+  align-self: auto;
+  
 }
 
 @media (min-width: 600px) {

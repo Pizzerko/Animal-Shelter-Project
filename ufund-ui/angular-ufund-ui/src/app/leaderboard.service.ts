@@ -15,9 +15,10 @@ export class LeaderboardService {
   private leaderboardUrl = 'http://localhost:8080/leaderboard';
 
   getTopContributors(): Observable<UserLogin[]> {
+    const url = `${this.leaderboardUrl}`;
     return this.http.get<UserLogin[]>(this.leaderboardUrl)
     .pipe(
-      tap(_ => this.log('fetched top contributors'))
+      tap(_ => this.log(`fetched top contributors`))
     );
   }
 
@@ -27,7 +28,7 @@ export class LeaderboardService {
 
   /** Log a LeaderboardService message with the MessageService */
   private log(message: string) {
-    this.messageService.add(`NeedService: ${message}`);
+    this.messageService.add(`LeaderboardService: ${message}`);
   }
 
 }
