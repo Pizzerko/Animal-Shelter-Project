@@ -25,7 +25,7 @@ public class LeaderboardController {
     }
 
     @GetMapping("")
-    public ResponseEntity<UserLogin[]> getTopContributors() {
+    public ResponseEntity<UserLogin[]> getTopContributors() throws IOException{
         LOG.info("GET /leaderboard");
 
         try {
