@@ -1,27 +1,13 @@
 <h2>Top Contributors</h2>
 
-<!-- If the user is an admin -->
-<a *ngIf="isAdmin()">
-  <div *ngIf="users && users.length > 0">
-    <ul>
-      <li *ngFor="let user of users">
-        <h2>{{ user.username | uppercase }} Details</h2>
+<li *ngFor="let user of users">
+    <a *ngIf="isAdmin()">
         <div>Username: {{ user.username }}</div>
         <div>Contribution: {{ user.contribution }}</div>
-      </li>
-    </ul>
-  </div>
-</a>
+    </a>
 
-<!-- If the user is NOT an admin -->
-<a *ngIf="!isAdmin()">
-  <div *ngIf="users && users.length > 0">
-    <ul>
-      <li *ngFor="let user of users">
-        <h2>{{ user.username | uppercase }} Details</h2>
+    <a *ngIf="!isAdmin()">
         <div>Username: {{ user.username }}</div>
         <div>Contribution: {{ user.contribution }}</div>
-      </li>
-    </ul>
-  </div>
-</a>
+    </a>
+</li>

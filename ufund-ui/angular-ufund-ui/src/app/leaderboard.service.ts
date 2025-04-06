@@ -15,6 +15,7 @@ export class LeaderboardService {
   private leaderboardUrl = 'http://localhost:8080/leaderboard';
 
   getTopContributors(): Observable<UserLogin[]> {
+    console.log('getTopContributors called');
     const url = `${this.leaderboardUrl}`;
     return this.http.get<UserLogin[]>(this.leaderboardUrl)
     .pipe(
