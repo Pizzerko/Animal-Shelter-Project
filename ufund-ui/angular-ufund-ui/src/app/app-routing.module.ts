@@ -5,7 +5,6 @@ import { DashboardComponent } from './dashboard/dashboard.component';
 import { NeedDetailComponent } from './need-detail/need-detail.component';
 import { QnAComponent } from './qn-a/qn-a.component';
 import { LoginComponent } from './login/login.component';
-import { AuthGuard } from './auth.guard';
 import { AdminGuard } from './admin.guard';
 import { LoginGuard } from './login.guard';
 import { HelperGuard } from './helper.guard';
