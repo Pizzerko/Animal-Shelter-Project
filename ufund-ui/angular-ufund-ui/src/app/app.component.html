@@ -6,6 +6,8 @@
     <a routerLink="/basket" *ngIf="!isAdmin()">Basket</a>
     <a routerLink="/admin/leaderboard" *ngIf="isAdmin()">Leaderboard</a>
     <a routerLink="/helper/leaderboard" *ngIf="!isAdmin()">Leaderboard</a>
+    <a routerLink="/admin/qna" *ngIf="isAdmin()">QnA</a>
+    <a routerLink="/helper/qna" *ngIf="!isAdmin()">QnA</a>
     <a routerLink="/logout" (click)="logout()">Logout</a>
 </nav>
 <router-outlet></router-outlet>

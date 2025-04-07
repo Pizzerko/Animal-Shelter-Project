@@ -12,6 +12,7 @@ import org.springframework.stereotype.Component;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.ufund.api.ufundapi.model.Need;
+import com.ufund.api.ufundapi.model.UserLogin;
 
 /**
  * Implements the functionality for JSON file-based peristance for the Basket of Needs

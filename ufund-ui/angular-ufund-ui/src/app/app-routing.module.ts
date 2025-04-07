@@ -3,6 +3,7 @@ import { RouterModule, Routes } from '@angular/router';
 import { NeedsComponent } from './needs/needs.component';
 import { DashboardComponent } from './dashboard/dashboard.component';
 import { NeedDetailComponent } from './need-detail/need-detail.component';
+import { QnAComponent } from './qn-a/qn-a.component';
 import { LoginComponent } from './login/login.component';
 import { AuthGuard } from './auth.guard';
 import { AdminGuard } from './admin.guard';
@@ -25,6 +26,8 @@ const routes: Routes = [
   { path: 'login', component: LoginComponent , canActivate: [LoginGuard] },
   { path: 'basket', component: BasketComponent, canActivate: [HelperGuard] },
   { path: 'checkout', component: CheckoutComponent, canActivate: [HelperGuard] },
+  { path: 'helper/qna', component: QnAComponent , canActivate: [HelperGuard] },
+  { path: 'admin/qna', component: QnAComponent , canActivate: [AdminGuard] },
   { path: 'logout', redirectTo: '/login' }
 ];
 
