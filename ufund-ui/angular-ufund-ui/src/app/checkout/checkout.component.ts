@@ -62,5 +62,6 @@ export class CheckoutComponent {
 
     // Reload the webpage somehow
     this.getNeeds(username);
+    window.location.reload();
   }
 }
