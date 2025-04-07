@@ -34,6 +34,7 @@ public class LeaderboardFileDAO implements LeaderboardDAO{
 
     @Override
     public UserLogin[] getUserLogins() throws IOException {
+        load(); // Reload the data from the file to ensure it's up to date
         ArrayList<UserLogin> userArrayList = new ArrayList<>(cache.values());
 
         UserLogin[] userLogin = new UserLogin[userArrayList.size()];
