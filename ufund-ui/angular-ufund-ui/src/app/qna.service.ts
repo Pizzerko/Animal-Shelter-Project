@@ -33,9 +33,18 @@ export class QnAService {
     );
   }
 
+  /** DELETE: delete the question */
+  deleteQuestion(id: number): Observable<any> {
+    const url = `${this.qnaUrl}/${id}`;
+    return this.http.delete(url, this.httpOptions).pipe(
+      tap(_ => this.log(`deleted question id=${id}`)),
+      catchError(this.handleError<any>('deleteQuestion'))
+    );
+  }
+
   /** PUT: update the answer for a question */
   updateAnswer(id: number, answer: string): Observable<any> {
-    const url = `${this.qnaUrl}/${id}/answer`;
+    const url = `${this.qnaUrl}/${id}`;
     return this.http.put(url, answer, { ...this.httpOptions, responseType: 'text' }).pipe(
       tap(_ => this.log(`updated answer for question id=${id}`)),
       catchError(this.handleError<any>('updateAnswer'))

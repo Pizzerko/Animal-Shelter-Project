@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { QnAService } from '../qna.service';
 import { Question } from '../question';
+import { AuthService } from '../auth.service';
 
 @Component({
   selector: 'app-qn-a',
@@ -10,12 +11,18 @@ import { Question } from '../question';
 })
 export class QnAComponent implements OnInit {
   questions: Question[] = [];
-  newQuestion: Partial<Question> = { question: '', postedBy: '' };
+  newQuestion: Partial<Question> = { question: '', postedBy: ''};
+  username: string | null = null;
+  isAdmin: boolean = false;
+  tempAnswer: string = '';
 
-  constructor(private qnaService: QnAService) {}
+  constructor(private qnaService: QnAService, private authService: AuthService) {}
 
   ngOnInit(): void {
     this.fetchQuestions();
+    this.username = this.authService.getCurrentUser();
+
+    this.isAdmin = this.authService.getRole() === 'admin';
   }
 
   // Fetch all questions
@@ -40,12 +47,25 @@ export class QnAComponent implements OnInit {
     this.qnaService.addQuestion(this.newQuestion as Question).subscribe(
       () => {
         this.fetchQuestions(); // Refresh the list after adding
-        this.newQuestion = { question: '' }; // Reset the form
+        this.newQuestion = { question: '', postedBy: this.username || 'undefined'}; // Reset the form
       },
       (error) => {
         console.error('Error adding question:', error);
       }
     );
+  }
+
+  deleteQuestion(id: number): void {
+    if (confirm('Are you sure you want to delete this question?')) {
+      this.qnaService.deleteQuestion(id).subscribe(
+        () => {
+          this.fetchQuestions();
+        },
+        (error) => {
+          console.error('Error deleting question:', error);
+        }
+      );
+    }
   }
 
   // Update the answer for a question
@@ -54,10 +74,11 @@ export class QnAComponent implements OnInit {
       alert('Please provide an answer.');
       return;
     }
-
+  
     this.qnaService.updateAnswer(id, answer).subscribe(
       () => {
         this.fetchQuestions(); // Refresh the list after updating
+        this.tempAnswer = ''; // Clear the temporary answer
       },
       (error) => {
         console.error('Error updating answer:', error);

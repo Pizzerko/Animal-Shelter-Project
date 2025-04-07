@@ -2,18 +2,20 @@
   <h1>QnA Page</h1>
 
   <!-- Form to Add a New Question -->
-  <form (submit)="addQuestion()">
-    <label for="question">Question:</label>
-    <input
-      type="text"
-      id="question"
-      [(ngModel)]="newQuestion.question"
-      name="question"
-      required
-    />
+  <div *ngIf="!isAdmin">
+    <form (submit)="addQuestion()">
+      <label for="question">Question:</label>
+      <input
+        type="text"
+        id="question"
+        [(ngModel)]="newQuestion.question"
+        name="question"
+        required
+      />
 
-    <button type="submit">Add Question</button>
-  </form>
+      <button type="submit">Add Question</button>
+    </form>
+  </div>
 
   <hr />
 
@@ -23,15 +25,28 @@
     <p><strong>Posted By:</strong> {{ question.postedBy }}</p>
     <p><strong>Answer:</strong> {{ question.answer || 'No answer yet' }}</p>
 
-    <!-- Update Answer -->
-    <div *ngIf="!question.answer">
-      <button>
-        Submit Answer
-      </button>
+    <!-- Delete Question -->
+    <div *ngIf="!isAdmin">
+      <button (click)="deleteQuestion(question.id)">Delete Question</button>
+    </div>
+
+    <!-- Update Answer (Visible only if the user is an admin) -->
+    <div *ngIf="isAdmin">
+      <div *ngIf="!question.answer">
+        <input
+          type="text"
+          [(ngModel)]="tempAnswer"
+          placeholder="Enter your answer"
+          name="answer"
+        />
+        <button type="button" (click)="updateAnswer(question.id, tempAnswer)">
+          Submit Answer
+        </button>
+      </div>
     </div>
 
     <!-- Delete Answer -->
-    <div *ngIf="question.answer">
+    <div *ngIf="question.answer && isAdmin">
       <button (click)="deleteAnswer(question.id)">Delete Answer</button>
     </div>
   </div>
