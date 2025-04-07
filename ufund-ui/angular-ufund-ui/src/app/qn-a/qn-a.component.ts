@@ -21,7 +21,7 @@ export class QnAComponent implements OnInit {
   ngOnInit(): void {
     this.fetchQuestions();
     this.username = this.authService.getCurrentUser();
-
+    console.log('Logged-in username:', this.username);
     this.isAdmin = this.authService.getRole() === 'admin';
   }
 
@@ -29,7 +29,10 @@ export class QnAComponent implements OnInit {
   fetchQuestions(): void {
     this.qnaService.getQuestions().subscribe(
       (data) => {
-        this.questions = data;
+        this.questions = data.map((question) => ({
+          ...question,
+          tempAnswer: '' // Add a tempAnswer property to each question
+        }));
       },
       (error) => {
         console.error('Error fetching questions:', error);
@@ -43,7 +46,7 @@ export class QnAComponent implements OnInit {
       alert('Please fill in the question field');
       return;
     }
-
+    this.newQuestion.postedBy = this.username || 'Anonymous';
     this.qnaService.addQuestion(this.newQuestion as Question).subscribe(
       () => {
         this.fetchQuestions(); // Refresh the list after adding

@@ -3,4 +3,5 @@ export interface Question {
     question: string;
     postedBy: string;
     answer: string;
+    tempAnswer?: string;
 }

@@ -35,11 +35,11 @@
       <div *ngIf="!question.answer">
         <input
           type="text"
-          [(ngModel)]="tempAnswer"
+          [(ngModel)]="question.tempAnswer"
           placeholder="Enter your answer"
-          name="answer"
+          name="answer-{{ question.id }}"
         />
-        <button type="button" (click)="updateAnswer(question.id, tempAnswer)">
+        <button type="button" (click)="updateAnswer(question.id, question.tempAnswer ?? '')">
           Submit Answer
         </button>
       </div>
