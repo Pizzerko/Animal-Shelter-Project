@@ -11,5 +11,5 @@
     <a routerLink="/logout" (click)="logout()">Logout</a>
 </nav>
 <router-outlet></router-outlet>
-<app-messages></app-messages>
+<app-messages *ngIf="isLoggedIn()"></app-messages>
 

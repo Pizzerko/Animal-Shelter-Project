@@ -12,7 +12,7 @@
     border: 2px solid #ccc; /* Light border */
     border-radius: 8px; /* Rounded corners */
     padding: 15px; /* Add padding inside the box */
-    margin-top: 250px;
+    margin-top: 400px;
     margin-bottom: 20px; /* Add spacing below the box */
     width: 100%; /* Full width of the container */
     max-width: 350px; /* Limit the maximum width */
@@ -60,4 +60,12 @@ form input {
     color: red;
     font-size: 14px;
     
+  }
+
+    
+  .app-messages {
+    position:fixed;
+    bottom: 0;
+    left: 0;
+    z-index:1000;
   }
