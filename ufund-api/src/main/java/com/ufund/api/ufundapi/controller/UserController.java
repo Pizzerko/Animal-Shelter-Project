@@ -76,7 +76,7 @@ public class UserController {
      * ResponseEntity with HTTP status of NOT_FOUND if not found<br>
      * ResponseEntity with HTTP status of INTERNAL_SERVER_ERROR otherwise
      */
-    @PutMapping("/{username}/")
+    @PutMapping("/{username}")
     public ResponseEntity<UserLogin> Contribution(@RequestBody int contributuon) {
         LOG.info("PUT /users/{username}");
         try {
