@@ -29,7 +29,6 @@ public class UserLoginTest {
         String expected_role2 = "helper";
         Boolean expected_login2 = false;
 
-
         String expected_username3 = "jimmy";
         String expected_password3 = "lol";
         String expected_role3 = "helper";
@@ -112,6 +111,21 @@ public class UserLoginTest {
         assertEquals(expected_login1, users[0].isLoggedIn());
         assertEquals(expected_login2, users[1].isLoggedIn());
         assertEquals(expected_login3, users[2].isLoggedIn());
+    }
+
+    @Test
+    public void testGetContribution() {
+        int expected_contribution1 = 0;
+        int expected_contribution2 = 50;
+        int expected_contribution3 = 100;
+
+        users[0].addContribution(0);
+        users[1].addContribution(50);   
+        users[2].addContribution(100);
+
+        assertEquals(expected_contribution1, users[0].getContribution());
+        assertEquals(expected_contribution2, users[1].getContribution());
+        assertEquals(expected_contribution3, users[2].getContribution());
     }
 
     @Test

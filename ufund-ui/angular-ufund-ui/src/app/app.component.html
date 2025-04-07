@@ -1,12 +1,15 @@
 <h1 class="center-title">{{title}}</h1>
-<h2 class="center-title" *ngIf="isLoggedIn()">Welcome!</h2>
 <nav *ngIf="isLoggedIn()">
     <a routerLink="/admin/dashboard" *ngIf="isAdmin()">Dashboard</a>
     <a routerLink="/helper/dashboard" *ngIf="!isAdmin()">Dashboard</a>
     <a routerLink="/admin/cupboard" *ngIf="isAdmin()">Cupboard</a>
     <a routerLink="/basket" *ngIf="!isAdmin()">Basket</a>
+    <a routerLink="/admin/leaderboard" *ngIf="isAdmin()">Leaderboard</a>
+    <a routerLink="/helper/leaderboard" *ngIf="!isAdmin()">Leaderboard</a>
+    <a routerLink="/admin/qna" *ngIf="isAdmin()">QnA</a>
+    <a routerLink="/helper/qna" *ngIf="!isAdmin()">QnA</a>
     <a routerLink="/logout" (click)="logout()">Logout</a>
 </nav>
 <router-outlet></router-outlet>
-<app-messages></app-messages>
+<app-messages *ngIf="isLoggedIn()"></app-messages>
 

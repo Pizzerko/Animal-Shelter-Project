@@ -1,0 +1,13 @@
+<h2>Top Contributors</h2>
+
+<li *ngFor="let user of users">
+    <a *ngIf="isAdmin()">
+        <div>Username: {{ user.username }}</div>
+        <div>Contribution: {{ user.contribution }}</div>
+    </a>
+
+    <a *ngIf="!isAdmin()">
+        <div>Username: {{ user.username }}</div>
+        <div>Contribution: {{ user.contribution }}</div>
+    </a>
+</li>

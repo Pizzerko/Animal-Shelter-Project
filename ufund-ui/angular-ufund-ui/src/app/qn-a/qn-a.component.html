@@ -1,0 +1,53 @@
+<div class="qna-container">
+  <h1>QnA Page</h1>
+
+  <!-- Form to Add a New Question -->
+  <div *ngIf="!isAdmin">
+    <form (submit)="addQuestion()">
+      <label for="question">Question:</label>
+      <input
+        type="text"
+        id="question"
+        [(ngModel)]="newQuestion.question"
+        name="question"
+        required
+      />
+
+      <button type="submit">Add Question</button>
+    </form>
+  </div>
+
+  <hr />
+
+  <!-- List of Questions -->
+  <div *ngFor="let question of questions" class="question-item">
+    <h3>{{ question.question }}</h3>
+    <p><strong>Posted By:</strong> {{ question.postedBy }}</p>
+    <p><strong>Answer:</strong> {{ question.answer || 'No answer yet' }}</p>
+
+    <!-- Delete Question -->
+    <div *ngIf="!isAdmin && question.postedBy === username">
+      <button (click)="deleteQuestion(question.id)">Delete Question</button>
+    </div>
+
+    <!-- Update Answer (Visible only if the user is an admin) -->
+    <div *ngIf="isAdmin">
+      <div *ngIf="!question.answer">
+        <input
+          type="text"
+          [(ngModel)]="question.tempAnswer"
+          placeholder="Enter your answer"
+          name="answer-{{ question.id }}"
+        />
+        <button type="button" (click)="updateAnswer(question.id, question.tempAnswer ?? '')">
+          Submit Answer
+        </button>
+      </div>
+    </div>
+
+    <!-- Delete Answer -->
+    <div *ngIf="question.answer && isAdmin">
+      <button (click)="deleteAnswer(question.id)">Delete Answer</button>
+    </div>
+  </div>
+</div>

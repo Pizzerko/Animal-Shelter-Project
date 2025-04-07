@@ -1,5 +1,8 @@
 <div class="login-container">
-    <h2>Login</h2>
+  <div class = "info-box">
+    <p>Welcome to our animal U-fund Shelter! We support the lives of every animal and help provide them with food, warmth, and love. Feel free to support our cause!</p>
+  </div>
+    <h1>Login</h1>
     <form (ngSubmit)="login()">
       <div>
         <label for="username">Username:</label>
@@ -12,4 +15,5 @@
       <div *ngIf="errorMessage" class="error-message">{{ errorMessage }}</div>
       <button type="submit">Login</button>
     </form>
+    <app-messages></app-messages>
   </div>
