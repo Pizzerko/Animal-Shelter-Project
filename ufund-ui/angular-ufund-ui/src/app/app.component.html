@@ -4,8 +4,8 @@
     <a routerLink="/helper/dashboard" *ngIf="!isAdmin()">Dashboard</a>
     <a routerLink="/admin/cupboard" *ngIf="isAdmin()">Cupboard</a>
     <a routerLink="/basket" *ngIf="!isAdmin()">Basket</a>
-    <a routerLink="/admin/leaderboard" *ngIf="isAdmin()">leaderboard</a>
-    <a routerLink="/helper/leaderboard" *ngIf="!isAdmin()">leaderboard</a>
+    <a routerLink="/admin/leaderboard" *ngIf="isAdmin()">Leaderboard</a>
+    <a routerLink="/helper/leaderboard" *ngIf="!isAdmin()">Leaderboard</a>
     <a routerLink="/logout" (click)="logout()">Logout</a>
 </nav>
 <router-outlet></router-outlet>

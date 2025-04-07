@@ -51,7 +51,7 @@ export class CheckoutService {
   /** PUT: Updates the contribution of the user on the server */
   updateContribution(username: string | null, contribution: Number): Observable<any> {
     const url = `${this.userUrl}/${username}`;
-    return this.http.put(url, { contribution }, this.httpOptions).pipe(
+    return this.http.put(url, contribution, this.httpOptions).pipe(
       tap(_ => this.log(`Updated contribution for user ${username}`)),
       catchError(this.handleError<any>('updateContribution'))
     );
