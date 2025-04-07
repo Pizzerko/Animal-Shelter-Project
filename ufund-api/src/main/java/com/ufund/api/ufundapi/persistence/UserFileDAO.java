@@ -96,10 +96,11 @@ public class UserFileDAO implements UserDAO{
 
     public void createUser(String username, String password) throws IOException {
         synchronized(users) {
-            if(password == null || password.isEmpty() || username == null || username.isEmpty()) {
+            if(password == null || password.isEmpty() || username == null || username.isEmpty() || users.containsKey(username)) {
                 return;
             }
             currentUser = new UserLogin(username, password);
+            currentUser.setLoggedIn(true);
             users.put(username, currentUser);
             save();
         }
