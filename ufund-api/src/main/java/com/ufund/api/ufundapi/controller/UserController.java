@@ -77,10 +77,10 @@ public class UserController {
      * ResponseEntity with HTTP status of INTERNAL_SERVER_ERROR otherwise
      */
     @PutMapping("/{username}")
-    public ResponseEntity<UserLogin> Contribution(@RequestBody int contributuon) {
+    public ResponseEntity<UserLogin> Contribution(@RequestBody Number contribution) {
         LOG.info("PUT /users/{username}");
         try {
-            if (userDao.addContribution(contributuon) != 0)
+            if (userDao.addContribution(contribution) != 0)
                 return new ResponseEntity<>(HttpStatus.OK);
             else
                 return new ResponseEntity<>(HttpStatus.NOT_FOUND);
