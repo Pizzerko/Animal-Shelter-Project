@@ -5,6 +5,12 @@
     align-items: center;
     height: 30vh; /* Full viewport height */
     text-align: center;
+    margin-top: 100px;
+  }
+
+  .title-container {
+    height: 10vh; /* Full viewport height */
+    text-align: center;
   }
 
   .info-box {
@@ -12,7 +18,6 @@
     border: 2px solid #ccc; /* Light border */
     border-radius: 8px; /* Rounded corners */
     padding: 15px; /* Add padding inside the box */
-    margin-top: 400px;
     margin-bottom: 20px; /* Add spacing below the box */
     width: 100%; /* Full width of the container */
     max-width: 350px; /* Limit the maximum width */
