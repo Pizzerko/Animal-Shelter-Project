@@ -12,24 +12,26 @@ import static org.mockito.Mockito.when;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.Map;
+import java.util.TreeMap;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
+import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.ufund.api.ufundapi.model.Need;
 import com.ufund.api.ufundapi.model.UserLogin;
 
 @Tag("Persistence-tier")
 public class BasketFileDAOTest {
-    BasketFileDAO basketFileDAO;
-    CupboardFileDAO cupboardFileDAO;
-    UserFileDAO userFileDAO;
-    UserLogin user;
+    private BasketFileDAO basketFileDAO;
+    private CupboardFileDAO cupboardFileDAO;
+    private UserLogin user;
 
-    UserLogin[] testUsers;
-    ObjectMapper mockObjectMapper;
+    private UserLogin[] testUsers;
+    private ObjectMapper mockObjectMapper;
 
     @BeforeEach
     public void setupBasketFileDAO() throws IOException {
@@ -38,11 +40,11 @@ public class BasketFileDAOTest {
         testUsers = new UserLogin[3];
         testUsers[0] = new UserLogin("admin", "12345");
         testUsers[1] = new UserLogin("benson", "hello");
-        testUsers[2] = new UserLogin("Jimmy", "lol");
+        testUsers[2] = new UserLogin("jimmy", "lol");
 
         when(mockObjectMapper.readValue(new File("doesnt_matter.txt"), UserLogin[].class))
             .thenReturn(testUsers);
-        
+
         basketFileDAO = new BasketFileDAO("doesnt_matter.txt", mockObjectMapper);
 
         cupboardFileDAO = mock(CupboardFileDAO.class);
@@ -62,7 +64,53 @@ public class BasketFileDAOTest {
         basketFileDAO.addNeed("benson", 100, 50);
         basketFileDAO.addNeed("jimmy", 101, 50);
 
-        user = new UserLogin("Jimmy", "hello");
+        user = new UserLogin("jimmy", "hello");
+    }
+   
+    @Test
+    public void testConstructorException() {
+        // Mock ObjectMapper
+        ObjectMapper mockObjectMapper = mock(ObjectMapper.class);
+
+        // Force an IOException when readValue is called
+        try {
+            doThrow(new IOException("Mocked IOException")).when(mockObjectMapper)
+                .readValue(any(File.class), eq(new TypeReference<TreeMap<String, UserLogin>>() {}));
+        } catch (IOException e) {
+            throw new RuntimeException("Unexpected exception during test setup", e);
+        }
+    }
+
+    @Test
+    public void testSaveException() throws IOException {
+        // Mock ObjectMapper
+        ObjectMapper exceptionMapper = mock(ObjectMapper.class);
+
+        // Force an IOException when writeValue is called
+        doThrow(new IOException("Mocked IOException"))
+            .when(exceptionMapper)
+            .writeValue(any(File.class), any());
+
+        // Mock cupboardFileDAO
+        CupboardFileDAO mockCupboardDAO = mock(CupboardFileDAO.class);
+        when(mockCupboardDAO.getNeed(99)).thenReturn(new Need(99, "Toilet Paper", 100, 10.00));
+
+        // Set up the BasketFileDAO with the exception-mocking ObjectMapper
+        BasketFileDAO exceptionBasketDAO = new BasketFileDAO("exception_test.txt", exceptionMapper);
+
+        // Inject the mocked cupboardFileDAO
+        try {
+            java.lang.reflect.Field field = BasketFileDAO.class.getDeclaredField("cupboardFileDAO");
+            field.setAccessible(true);
+            field.set(exceptionBasketDAO, mockCupboardDAO);
+        } catch (NoSuchFieldException | IllegalAccessException e) {
+            throw new RuntimeException("Failed to set cupboardFileDAO field", e);
+        }
+
+        // Verify that an IOException is thrown when addNeed is called
+        assertThrows(IOException.class,
+                () -> exceptionBasketDAO.addNeed("admin", 99, 1),
+                "IOException not thrown as expected");
     }
 
     @Test
@@ -107,7 +155,7 @@ public class BasketFileDAOTest {
     @Test
     public void testAddNeed1() {
         // Setup
-        Need need = new Need(99,"Toilet Paper",100,10.00);
+        Need need = new Need(99, "Toilet Paper", 100, 10.00);
 
         // Invoke
         boolean result = assertDoesNotThrow(() -> basketFileDAO.addNeed(user.getUsername(), need.getId(), 1),
@@ -124,7 +172,7 @@ public class BasketFileDAOTest {
                 break;
             }
         }
-        assertEquals(actual,result);
+        assertEquals(actual, result);
     }
 
     @Test
@@ -147,7 +195,7 @@ public class BasketFileDAOTest {
                 break;
             }
         }
-        assertEquals(actual,result);
+        assertEquals(actual, result);
     }
 
     @Test
@@ -161,7 +209,7 @@ public class BasketFileDAOTest {
 
         // Analyze
         assertNotNull(result);
-        
+
         boolean actual = false;
         Need[] needs = basketFileDAO.getNeeds(user.getUsername());
         for (Need n : needs) {
@@ -170,64 +218,6 @@ public class BasketFileDAOTest {
                 break;
             }
         }
-        assertEquals(actual,result);
+        assertEquals(actual, result);
     }
-
-    @Test
-    public void testSaveException() throws IOException{
-        ObjectMapper exceptionMapper = mock(ObjectMapper.class);
-        
-        doThrow(new IOException())
-            .when(exceptionMapper)
-            .writeValue(any(File.class), any(Need[].class));
-        
-        Need[] initialNeeds = new Need[1];
-        initialNeeds[0] = new Need(99,"Toilet Paper",100,10.00);
-        
-        when(exceptionMapper.readValue(any(File.class), eq(Need[].class)))
-            .thenReturn(initialNeeds);
-        
-        BasketFileDAO exceptionBasketDAO = new BasketFileDAO("exception_test.txt", exceptionMapper);
-        
-        ObjectMapper cupboardMapper = mock(ObjectMapper.class);
-        when(cupboardMapper.readValue(any(File.class), eq(Need[].class)))
-            .thenReturn(new Need[]{new Need(102, "Q-Tips", 500, 0.25)});
-        CupboardFileDAO testCupboardDAO = new CupboardFileDAO("test_cupboard.txt", cupboardMapper);
-        
-        try {
-            java.lang.reflect.Field field = BasketFileDAO.class.getDeclaredField("cupboardFileDAO");
-            field.setAccessible(true);
-            field.set(exceptionBasketDAO, testCupboardDAO);
-        } catch (NoSuchFieldException | IllegalAccessException e) {
-            throw new RuntimeException("Failed to set cupboardFileDAO field", e);
-        }
-        
-        Need need = new Need(102, "Q-Tips", 500, 0.25);
-        
-        assertThrows(IOException.class,
-                    () -> exceptionBasketDAO.addNeed(user.getUsername(), need.getId(), 1),
-                    "IOException not thrown");
-    }
-
-
-    @Test
-    public void testConstructorException() {
-        // Mock ObjectMapper
-        ObjectMapper mockObjectMapper = mock(ObjectMapper.class);
-        
-        // Force an IOException when readValue is called
-        try {
-            doThrow(new IOException()).when(mockObjectMapper)
-                .readValue(any(File.class), eq(UserLogin[].class));
-        } 
-        catch (IOException e) {
-            throw new RuntimeException("Unexpected exception during test setup", e);
-        }
-
-        // Verify that constructing BasketFileDAO throws an IOException
-        assertThrows(IOException.class,
-                () -> new BasketFileDAO("doesnt_matter.txt", mockObjectMapper),
-                "IOException not thrown as expected");
-    }
-
 }

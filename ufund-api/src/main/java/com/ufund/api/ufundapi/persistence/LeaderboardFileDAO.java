@@ -25,10 +25,13 @@ public class LeaderboardFileDAO implements LeaderboardDAO{
         load();
     }
 
-    private boolean load() throws IOException {
-        cache = new TreeMap<>();
-        cache = objectMapper.readValue(new File(filename), new TypeReference<TreeMap<String, UserLogin>>() {});
-        return true;
+    public void load() throws IOException {
+        File file = new File(filename);
+        if (file.exists()) {
+            cache = objectMapper.readValue(file, new TypeReference<TreeMap<String, UserLogin>>() {});
+        } else {
+            cache = new TreeMap<>();
+        }
     }
 
 
