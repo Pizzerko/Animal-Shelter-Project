@@ -14,4 +14,6 @@ public interface UserDAO {
     UserLogin getCurrentUser() throws IOException;
 
     void createUser(String username, String pass) throws IOException;
+
+    int addContribution(int contribution) throws IOException;
 }

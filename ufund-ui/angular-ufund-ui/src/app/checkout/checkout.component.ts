@@ -54,6 +54,8 @@ export class CheckoutComponent {
     }
 
     // Save the purchase information to the database (not implemented yet)
+    const totalCost = this.getTotalCost();
+    this.checkoutService.updateContribution(username, totalCost).subscribe(() => {});
 
     // Delete all needs from the basket
     this.checkoutService.deleteAllNeeds(username).subscribe(() => {});

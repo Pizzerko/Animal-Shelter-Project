@@ -60,4 +60,9 @@ public class UserFileDAO implements UserDAO{
         currentUser = new UserLogin(username, password);
     }
 
+    public int addContribution(int contribution) throws IOException {
+        currentUser.addContribution(contribution);
+
+        return 1;
+    }
 }

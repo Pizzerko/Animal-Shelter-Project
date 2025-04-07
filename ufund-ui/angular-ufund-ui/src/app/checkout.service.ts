@@ -11,6 +11,7 @@ import { Need } from './need';
 export class CheckoutService {
   private basketUrl = 'http://localhost:8080/basket';  // URL to basket API
   private cupboardUrl = 'http://localhost:8080/cupboard';  // URL to cupboard API
+  private userUrl = 'http://localhost:8080/users';  // URL to user API
 
   httpOptions = {
     headers: new HttpHeaders({ 'Content-Type': 'application/json' })
@@ -44,6 +45,15 @@ export class CheckoutService {
     return this.http.put(url, need, this.httpOptions).pipe(
       tap(_ => this.log(`Updated need id=${need.id}`)),
       catchError(this.handleError<any>('checkoutNeed'))
+    );
+  }
+
+  /** PUT: Updates the contribution of the user on the server */
+  updateContribution(username: string | null, contribution: Number): Observable<any> {
+    const url = `${this.userUrl}/${username}`;
+    return this.http.put(url, { contribution }, this.httpOptions).pipe(
+      tap(_ => this.log(`Updated contribution for user ${username}`)),
+      catchError(this.handleError<any>('updateContribution'))
     );
   }
 
