@@ -1,4 +1,3 @@
-<h1 class="center-title">{{title}}</h1>
 <nav *ngIf="isLoggedIn()">
     <a routerLink="/admin/dashboard" *ngIf="isAdmin()">Dashboard</a>
     <a routerLink="/helper/dashboard" *ngIf="!isAdmin()">Dashboard</a>
