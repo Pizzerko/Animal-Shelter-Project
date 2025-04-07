@@ -9,6 +9,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
+import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.ufund.api.ufundapi.model.Need;
 
@@ -102,12 +103,14 @@ public class BasketFileDAO implements BasketDAO {
      * 
      * @throws IOException when file cannot be accessed or read from
      */
-    private boolean load() throws IOException {
-        userBaskets = new TreeMap<>();
-        // For now, do not load from file, just initialize an empty TreeMap
-        
-        return true;
-    } 
+    private void load() throws IOException {
+        File file = new File(filename);
+        if (file.exists()) {
+            userBaskets = objectMapper.readValue(file, new TypeReference<TreeMap<String, Map<Integer, Need>>>() {});
+        } else {
+            userBaskets = new TreeMap<>(); // Initialize an empty map if the file doesn't exist
+        }
+    }
 
     /**
     ** {@inheritDoc}

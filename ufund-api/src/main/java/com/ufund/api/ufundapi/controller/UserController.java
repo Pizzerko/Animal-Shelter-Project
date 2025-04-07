@@ -80,10 +80,8 @@ public class UserController {
     public ResponseEntity<UserLogin> Contribution(@RequestBody Number contribution) {
         LOG.info("PUT /users/{username}");
         try {
-            if (userDao.addContribution(contribution) != 0)
-                return new ResponseEntity<>(HttpStatus.OK);
-            else
-                return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+            userDao.addContribution(contribution);
+            return new ResponseEntity<>(HttpStatus.OK);
         }
         catch(IOException e) {
             LOG.log(Level.SEVERE,e.getLocalizedMessage());
