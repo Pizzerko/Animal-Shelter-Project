@@ -1,6 +1,7 @@
 ---
 geometry: margin=1in
 ---
+
 # PROJECT Design Documentation
 
 > _The following template provides the headings for your Design
@@ -60,7 +61,7 @@ This section describes the features of the application.
 
 This section describes the application domain.
 
-![Domain Model](image/DesignDoc/domain-model.png)
+![1742351465805](image/DesignDoc/1742351465805.png)
 
 > _**[Sprint 2 & 4]** Provide a high-level overview of the domain for this application. You can discuss the more important domain entities and their relationship to each other._
 > Currently in sprint 2, the applications includes admin, helper, login, cupboard, need, and basket as part of the domain. The program initially starts at the login stage where users enter in credentials and are given the role as admin or helper. Admin have more control over the system and manages the cupboard by adding or removing any items they see fit. Helpers are the ones that directly interact with the needs. They can view all the needs or search for a specific one while also being able to add or remove needs in the basket. The cupboard is the inventory of all the needs while basket only stores a few temperory needs that more currently being prioritized over others.
@@ -135,6 +136,8 @@ They provide getter and setter methods for modifying and retrieving need-related
 > section will follow the same instructions that are given for the View
 > Tier above._
 > As of sprint 2, the main classes included in the program are BasketController, CupboardController, UserController, Need, User, BasketDAO, BasketFileDAO, CupboardDAO, CupboardFileDAO, UserDAO, and UserFileDAO. The BasketController is responsibile for managing the Basket functionality within the application. It processes requests related to adding, removing, and viewing items in the basket, enabling Helpers to manage needs effectively. The CupboardController handles operations related to the Cupboard class. It manages user requests to interact with the cupboard, such as viewing, adding, or removing needs. The UserController is responsible for managing user authentication and role assignment. It handles requests related to logging in users and assigning roles to users based on their credentials. The Need class represents items that need to be managed within the system. It includes attributes such as id, name, quantity, and cost and provides getter and setter methods for accessing and modifying these attributes. The User class represents a user of the application, with attributes like username and role. The DAO classes are responsible for storing, retrieving, updating, and deleting of their corresponding data. The FileDAO classes are responsible for the persistence part of the application using a file system.
+>
+> As for sprint 3, the main classes added into the program are LeaderboardController, LeaderboardDAO, LeaderboardFileDAO, Question, QnADAO, QnAFileDAO, and QnAController. The LeaderboardController is responsible for managing the Leaderboard functionality within the application. It processes the request to obtain the top contributors, which are the helpers that purchase the most Needs, allowing the top contributors to be displayed in the frontend Leaderboard page. The QnAController handles operations related to the Question class. It manages Helper requests to post questions to the Q&A page, and manages Admin requests to answer questions posted by helpers along with deleting them. The Question class represents questions that are asked by the Helper along with answers from Admins to them, which is represented by attributes called question and answer. The QnADAO and QnAFileDAO classes are responsible for the persistence aspect of the application system related to questions and answers, where all the methods required to post and answer questions are implemented. The LeaderboardDAO and LeaderboardFileDAO classes are responsible for the persistence aspect of the application system related to the leaderboard, where all the methods for obtaining the top contributors are implemented.
 
 > _At appropriate places as part of this narrative provide **one** or more updated and **properly labeled**
 > static models (UML class diagrams) with some details such as associations (connections) between classes, and critical attributes and methods. (**Be sure** to revisit the Static **UML Review Sheet** to ensure your class diagrams are using correct format and syntax.)_
@@ -143,27 +146,21 @@ They provide getter and setter methods for modifying and retrieving need-related
 
 ## OO Design Principles
 
-Single responsibility: Our team considered this since it is important to implement early on and we created classes that would have a single responsibilty, such as the CupboardController.
-
-Low coupling: Instead of having a class with too many responsibilities, we decideded that it would be best if we divided the responsibilities into more classes. For instance, we had a CupboardController, CupboardDAO (The interface), CupboardFileDAO, and Cupboard classes, where they are various relationships are established between them.
-
-Information Expert: We wanted to assign responsibility to the class that has the information needed to fulfill the responsibility because it wouldn't make sense otherwise. In other words, we wanted to place code that uses or processes attribute data in the class that holds the attributes. To accomplish this, we had a Cupboard and Need class with their respective methods in each.
-
-Controller: Since we want a class to have the responsibility to receive and coordinate a system operation, we thought it would make sense for it to be the CupboardController, which would fulfill the duties of the GRASP Controller.
-
-Open/Closed: The need class remainds untouched whenever new features will be developed in the future. Other classes extend Needs so that new functionality can be added in those classes instead.
-
-Dependancy Inversion: Our group met this principle by utilizing an interface, which is CupboardDAO.java. This file holds all the methods to be implemented, leading all the other files to depend on the abstraction instead of concrete implementations.
-
-Law of Demeter: Every class only references methods within its own class or methods of objects passed as parameters. No class was made to method chain.
-
-Pure Fabrication: Every class handles a specific job or responsibility. No additional classes have been made to handle responsibilities that the current classes don't already handle.
-
-> _**[Sprint 2, 3 & 4]** Will eventually address upto **4 key OO Principles** in your final design. Follow guidance in augmenting those completed in previous Sprints as indicated to you by instructor. Be sure to include any diagrams (or clearly refer to ones elsewhere in your Tier sections above) to support your claims._
-> Encapsulation: The Need class encapsulates the attributes like id, name, quantity, and cost and provides getter and setter methods to access and modify these attributes. This prevents direct access to the attributes and ensures that the data is modified in a controlled manner.
-> Abstraction: The DAO classes are examples of abstraction in the current design. These classes provide abstract methods for data access, which are hidden from the users.
+> **[Sprint 2, 3 & 4]** Will eventually address upto **4 key OO Principles** in your final design. Follow guidance in augmenting those completed in previous Sprints as indicated to you by instructor. Be sure to include any diagrams (or clearly refer to ones elsewhere in your Tier sections above) to support your claims.
+>
+> The 4 key OO principles that we have applied are Encapsulation, Single Responsibility, Controller, and Dependency Inversion. The explaination for our claims was similar for the following question, so the response to the next question essentially answers both this and the next question.
 
 > _**[Sprint 3 & 4]** OO Design Principles should span across **all tiers.**_
+>
+> The OO Design Principles have been applied across all tiers.
+>
+> Encapsulation: This was achieved as demonstrated in our model classes, such as Need, UserLogin, and Question. These classes encapsulate their respective attributes, such as id, name, quantity, and cost for Need and provides getter and setter methods to access and modify these attributes. This prevents direct access to the attributes and ensures that the data is modified in a controlled manner. As a result, this allows for secure data and methods.
+>
+> Single Responsibility: Throughout our Sprints, all the classes we created have a single responsibility, which allowed things to be easily understood and maintained. Our various features had their own Controller, DAO, and if needed, model classes. For instance, instead of having one massive class for Cupboard to handle all the user requests and managing all the Needs, such as adding, deleting, and search for Needs, we had four seperate files. They were CupboardController, Need, CupboardDAO, and CupboardFileDAO. The CupboardController handles all the user requests for the front-end, the Need represents a need entity with all of its attributes, CupboardDAO is the interface for CupboardFileDAO, and CupboardFileDAO implements all the features to create, add, delete, update, and search Needs, and more for the back-end. Our other features also follow this principle.
+>
+> Controller: Since we want a class to have the responsibility to receive and coordinate a system operation, we had various Controller classes corresponding to their respective features. For instance, we had BasketController for the basket feature, CupboardController for the cupboard feature, UserController for the user login feature, and QnAController for the Q&A feature. The Controller classes are responsible for handling user requests and invoking the respective methods to either fulfill the request or display the error that results.
+>
+> Dependency Inversion: Our group met this principle by utilizing various interfaces, which are the DAO files, such as CupboardDAO.java, BasketDAO.java, and UserDAO.java. These files hold all the methods to be implemented in their respective FileDAO.java classes, leading all the other files to depend on the abstraction instead of concrete implementations. This allows for flexibility and scalability because by decoupling modules, changes to one module do not require changes to other modules.
 
 ## Static Code Analysis/Future Design Improvements
 
@@ -200,7 +197,7 @@ Pure Fabrication: Every class handles a specific job or responsibility. No addit
 >
 > Sprint 2:
 >
-> ![1744079456284](image/DesignDoc/1744079456284.png)
+> ![1744079876327](image/DesignDoc/1744079876327.png)
 
 ## Ongoing Rationale
 
