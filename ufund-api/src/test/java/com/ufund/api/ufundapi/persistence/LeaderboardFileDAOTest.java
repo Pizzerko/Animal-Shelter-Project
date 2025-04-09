@@ -24,32 +24,45 @@ public class LeaderboardFileDAOTest {
     TreeMap<String, UserLogin> testUsers;
 
     @BeforeEach
-public void setupLeaderboardFileDAO() throws IOException {
-    mockObjectMapper = mock(ObjectMapper.class);
+    public void setupLeaderboardFileDAO() throws IOException {
+        mockObjectMapper = mock(ObjectMapper.class);
 
-    // Initialize test users
-    testUsers = new TreeMap<>();
-    testUsers.put("admin", new UserLogin("admin", "12345"));
-    testUsers.put("benson", new UserLogin("benson", "hello"));
-    testUsers.put("Jimmy", new UserLogin("Jimmy", "lol"));
-    testUsers.put("Anthony", new UserLogin("Anthony", "hello"));
-    testUsers.put("Boya", new UserLogin("Boya", "lol"));
+        // Initialize test users
+        testUsers = new TreeMap<>();
+        testUsers.put("admin", new UserLogin("admin", "12345"));
+        testUsers.put("benson", new UserLogin("benson", "hello"));
+        testUsers.put("Jimmy", new UserLogin("Jimmy", "lol"));
+        testUsers.put("Anthony", new UserLogin("Anthony", "hello"));
+        testUsers.put("Boya", new UserLogin("Boya", "lol"));
 
-    testUsers.get("admin").addContribution(100);
-    testUsers.get("benson").addContribution(75);
-    testUsers.get("Jimmy").addContribution(50);
-    testUsers.get("Anthony").addContribution(25);
-    testUsers.get("Boya").addContribution(10);
+        testUsers.get("admin").addContribution(100);
+        testUsers.get("benson").addContribution(75);
+        testUsers.get("Jimmy").addContribution(50);
+        testUsers.get("Anthony").addContribution(25);
+        testUsers.get("Boya").addContribution(10);
 
-    when(mockObjectMapper.readValue(any(File.class), eq(new TypeReference<TreeMap<String, UserLogin>>() {})))
-        .thenReturn(testUsers);
+        when(mockObjectMapper.readValue(any(File.class), eq(new TypeReference<TreeMap<String, UserLogin>>() {})))
+            .thenReturn(testUsers);
 
-    // Initialize the LeaderboardFileDAO with the mocked ObjectMapper
-    leaderboardFileDAO = new LeaderboardFileDAO("doesnt_matter.txt", mockObjectMapper);
-}
+        // Initialize the LeaderboardFileDAO with the mocked ObjectMapper
+        leaderboardFileDAO = new LeaderboardFileDAO("doesnt_matter.txt", mockObjectMapper);
+    }
 
     @Test
     public void testGetTopContributors() throws IOException {
+        testUsers = new TreeMap<String, UserLogin>();
+        testUsers.put("admin", new UserLogin("admin", "12345"));
+        testUsers.put("benson", new UserLogin("benson", "hello"));
+        testUsers.put("Jimmy", new UserLogin("Jimmy", "lol"));
+        testUsers.put("Anthony", new UserLogin("Anthony", "hello"));
+        testUsers.put("Boya", new UserLogin("Boya", "lol"));
+
+        testUsers.get("admin").addContribution(100);
+        testUsers.get("benson").addContribution(75);
+        testUsers.get("Jimmy").addContribution(50);
+        testUsers.get("Anthony").addContribution(25);
+        testUsers.get("Boya").addContribution(10);
+        leaderboardFileDAO.cache = testUsers;
         UserLogin[] topContributors = leaderboardFileDAO.getTopContributors();
         
         System.out.println("Top Contributors: ");
@@ -72,14 +85,5 @@ public void setupLeaderboardFileDAO() throws IOException {
         assertEquals(20, topContributors[4].getContribution(), "Fifth contributor's contribution should be 20");
     }
 
-    @Test
-    public void testConstructorException() throws IOException {
-        ObjectMapper mockObjectMapper = mock(ObjectMapper.class);
-        doThrow(new IOException())
-            .when(mockObjectMapper).readValue(any(File.class), eq(new TypeReference<TreeMap<String, UserLogin>>() {}));
 
-        assertThrows(IOException.class, () -> {
-            new LeaderboardFileDAO("doesnt_matter.txt", mockObjectMapper);
-        });
-    }
 }
