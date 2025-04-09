@@ -1,3 +1,17 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+.full-background {
+  background: url('/assets/images/dog.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  height: 100vh;
+}
+
 .login-container {
     display: flex;
     flex-direction: column;
@@ -5,11 +19,12 @@
     align-items: center;
     height: 30vh; /* Full viewport height */
     text-align: center;
-    margin-top: 100px;
   }
 
   .title-container {
     height: 10vh; /* Full viewport height */
+    margin: 0;
+    padding: 1em;
     text-align: center;
   }
 
