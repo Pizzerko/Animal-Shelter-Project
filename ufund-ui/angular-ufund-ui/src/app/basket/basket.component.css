@@ -1,0 +1,109 @@
+/* Container styling */
+:host {
+  display: block;
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 2rem;
+  font-family: Arial, sans-serif;
+}
+
+/* General container styling */
+.basket-container {
+  max-width: 600px;
+  margin: 20px auto;
+  padding: 20px;
+  background-color: #007bff; /* Blue background */
+  color: #fff; /* White text */
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+  text-align: center;
+}
+
+/* Headings */
+h2 {
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+}
+
+.basket-container h2 {
+  color: #fff; /* White text for the heading */
+  margin-bottom: 20px;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+h3 {
+  font-size: 1.2rem;
+  margin-top: 1.5rem;
+  color: #fff; /* White text for subheadings */
+}
+
+/* Basket List */
+.needs {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+}
+
+.need-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 15px;
+  margin-bottom: 10px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background-color: #0056b3; /* Darker blue for individual items */
+  color: #fff; /* White text */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Badge for item name */
+.badge {
+  background-color: #003f7f; /* Dark blue badge */
+  color: white;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  font-weight: bold;
+  margin-right: 0.5rem;
+  font-size: 16px;
+}
+
+/* Quantity styling */
+.quantity {
+  font-size: 14px;
+  color: #fff; /* White text for quantity */
+}
+
+/* Delete button styling */
+.delete-button {
+  background-color: #dc3545;
+  color: #fff;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.3s;
+}
+
+.delete-button:hover {
+  background-color: #a71d2a;
+}
+
+/* Checkout button */
+.checkout-button {
+  background-color: #0056b3; /* Darker blue for the button */
+  color: #fff; /* White text */
+  border: none;
+  padding: 10px 20px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  margin-top: 20px;
+  transition: background-color 0.3s;
+}
+
+.checkout-button:hover {
+  background-color: #003f7f; /* Even darker blue on hover */
+}
