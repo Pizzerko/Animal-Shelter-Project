@@ -1,31 +1,49 @@
 /* AppComponent's private CSS styles */
-h1 {
-    margin-bottom: 0;
-  }
-  nav a {
-    padding: 1rem;
-    text-decoration: none;
-    margin-top: 10px;
-    display: inline-block;
-    background-color: #e8e8e8;
-    color: #3d3d3d;
-    border-radius: 4px;
-  }
-  
-  nav a:hover {
-    color: white;
-    background-color: #42545C;
-  }
-  nav a:active {
-    background-color: black;
-  }
-  .center-title {
-    text-align: center;
-  }
-  
-  .app-messages {
-    position:fixed;
-    bottom: 0;
-    left: 0;
-    z-index:1000;
-  }
+
+/* Center the navigation bar */
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 15px; /* Space between links */
+  background-color: rgba(255, 255, 255, 0.9); /* Slightly transparent background */
+  padding: 10px 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+  margin: 20px auto;
+  max-width: 800px;
+}
+
+/* Navigation links */
+nav a {
+  padding: 10px 15px;
+  text-decoration: none;
+  background-color: #e8e8e8;
+  color: #3d3d3d;
+  border-radius: 4px;
+  font-weight: bold;
+  transition: background-color 0.3s, color 0.3s; /* Smooth hover effect */
+}
+
+/* Hover effect for links */
+nav a:hover {
+  color: white;
+  background-color: #42545C;
+}
+
+/* Active link effect */
+nav a:active {
+  background-color: black;
+}
+
+/* Center the title */
+.center-title {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.app-messages {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  z-index: 1000;
+}

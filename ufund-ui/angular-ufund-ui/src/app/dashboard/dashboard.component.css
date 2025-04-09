@@ -22,13 +22,95 @@ h2 {
   align-items: flex-start;
 }
 
-.needs
-{
+/* General container styling */
+.dashboard-container {
+  max-width: 800px;
+  margin: 20px auto;
+  padding: 20px;
+  background-color: #007bff; /* Light blue background */
+  color: #fff; /* White text */
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+}
+
+/* Needs list */
+.needs {
   list-style-type: none;
+  padding: 0;
+  margin: 0;
+}
+
+.need-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 15px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  background-color: white; /* Darker blue for individual items */
+  color: #fff; /* White text */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Need link */
+.need-link {
+  text-decoration: none;
+  color: #fff; /* White text for links */
+  font-weight: bold;
+  transition: color 0.3s;
+}
+
+.need-link:hover {
+  color: #d9eaff; /* Slightly lighter blue on hover */
+}
+
+/* Badge styling */
+.badge {
+  font-size: 16px;
+  font-weight: bold;
+  color: #fff; /* White text */
+}
+
+/* Add to basket section */
+.add-to-basket {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Quantity input */
+.quantity-input {
+  width: 100px;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.quantity-input:focus {
+  outline: none;
+  border-color: #0056b3;
+  box-shadow: 0 0 4px rgba(0, 123, 255, 0.5);
+}
+
+/* Add button */
+.add-button {
+  background-color: #007bff; /* Darker blue for the button */
+  color: #fff; /* White text */
+  border: none;
+  padding: 8px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.3s;
+}
+
+.add-button:hover {
+  background-color: #003f7f; /* Even darker blue on hover */
 }
 
 a {
-  background-color: #3f525c;
+  background-color: #007bff;
   border-radius: 2px;
   padding: 1rem;
   font-size: 1.2rem;
@@ -38,7 +120,7 @@ a {
   text-align: center;
   width: 100%;
   min-width: 70px;
-  margin: .5rem auto;
+  margin: 0.5rem auto;
   box-sizing: border-box;
 
   /* flexbox */
@@ -54,7 +136,6 @@ a {
   order: 0;
   flex: 0 1 auto;
   align-self: auto;
-  
 }
 
 @media (min-width: 600px) {
