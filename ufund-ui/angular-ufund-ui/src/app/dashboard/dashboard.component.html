@@ -1,16 +1,23 @@
-<app-need-search></app-need-search>
+<div class="dashboard-container">
+  <app-need-search></app-need-search>
 
-<ul class="needs">
-    <li *ngFor="let need of needs">
-      <a *ngIf="isAdmin()" routerLink="/admin/detail/{{need.id}}">
-        <span class="badge">{{need.name}}</span>
+  <ul class="needs">
+    <li *ngFor="let need of needs" class="need-item">
+      <a *ngIf="isAdmin()" routerLink="/admin/detail/{{need.id}}" class="need-link">
+        <span class="badge">{{ need.name }}</span>
       </a>
-      <a *ngIf="!isAdmin()" routerLink="/helper/detail/{{need.id}}">
-          <span class="badge">{{need.name}}</span>
+      <a *ngIf="!isAdmin()" routerLink="/helper/detail/{{need.id}}" class="need-link">
+        <span class="badge">{{ need.name }}</span>
       </a>
-      <div id="addButton" *ngIf="!isAdmin()">
-        <input type="number" [(ngModel)]="need.quantityToAdd" placeholder="Enter quantity" />
-        <button (click)="addNeedToBasket(need.id, need.quantityToAdd)">+</button>
+      <div id="addButton" *ngIf="!isAdmin()" class="add-to-basket">
+        <input
+          type="number"
+          [(ngModel)]="need.quantityToAdd"
+          placeholder="Enter quantity"
+          class="quantity-input"
+        />
+        <button (click)="addNeedToBasket(need.id, need.quantityToAdd)" class="add-button">+</button>
       </div>
     </li>
   </ul>
+</div>

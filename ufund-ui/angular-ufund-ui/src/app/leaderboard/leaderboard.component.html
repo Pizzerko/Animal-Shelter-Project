@@ -1,13 +1,24 @@
-<h2>Top Contributors</h2>
-
-<li *ngFor="let user of users">
-    <a *ngIf="isAdmin()">
-        <div>Username: {{ user.username }}</div>
-        <div>Contribution: {{ user.contribution }}</div>
-    </a>
-
-    <a *ngIf="!isAdmin()">
-        <div>Username: {{ user.username }}</div>
-        <div>Contribution: {{ user.contribution }}</div>
-    </a>
-</li>
+<div class="leaderboard-wrapper">
+    <div class="leaderboard-container">
+      <div class="leaderboard-header">
+        <span class="trophy">🏆</span>
+        <h2 class="leaderboard-title">Top Contributors</h2>
+      </div>
+  
+      <div class="leaderboard-entry first" *ngIf="users.length > 0">
+        <div class="rank-circle">1</div>
+        <div class="username">{{ users[0].username }}</div>
+        <div class="contribution">${{ users[0].contribution }}</div>
+      </div>
+  
+      <div
+        class="leaderboard-entry"
+        *ngFor="let user of users.slice(1); let i = index"
+      >
+        <div class="rank-circle">{{ i + 2 }}</div>
+        <div class="username">{{ user.username }}</div>
+        <div class="contribution">${{ user.contribution }}</div>
+      </div>
+    </div>
+  </div>
+  

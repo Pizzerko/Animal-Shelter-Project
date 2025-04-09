@@ -1,7 +1,7 @@
-<h2>Your Basket</h2>
+<h2>Checkout Basket</h2>
 <ul class="needs">
   <li *ngFor="let need of basketNeeds">
-    <span class="badge">{{need.name | uppercase}}</span> Quantity: {{need.quantity}}
+    <span class="badge">{{need.name | uppercase}}</span> Quantity: {{need.quantity}}, Cost Per Item: ${{need.cost}}
   </li>
 </ul>
 
