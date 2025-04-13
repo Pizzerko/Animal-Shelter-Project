@@ -236,6 +236,7 @@ They provide getter and setter methods for modifying and retrieving need-related
 ## Ongoing Rationale
 
 > _**[Sprint 1, 2, 3 & 4]** Throughout the project, provide a time stamp **(yyyy/mm/dd): Sprint # and description** of any _**mayor**_ team decisions or design milestones/changes and corresponding justification._
+
 (2025/02/13): Sprint 1 Created the Cupboard branch, where we created the controller, mode, and persistence files for Cupboard
 (2025/02/14): Sprint 1 Created the Need.java file and implemented its methods
 (2025/02/17): Sprint 1 Finished implementing the various methods and connecting the files with each other
