@@ -61,7 +61,7 @@ This section describes the features of the application.
 
 This section describes the application domain.
 
-![1742351465805](image/DesignDoc/1742351465805.png)
+![Domain Model](image/DesignDoc/domain-model.png)
 
 > _**[Sprint 2 & 4]** Provide a high-level overview of the domain for this application. You can discuss the more important domain entities and their relationship to each other._
 > Currently in sprint 2, the applications includes admin, helper, login, cupboard, need, and basket as part of the domain. The program initially starts at the login stage where users enter in credentials and are given the role as admin or helper. Admin have more control over the system and manages the cupboard by adding or removing any items they see fit. Helpers are the ones that directly interact with the needs. They can view all the needs or search for a specific one while also being able to add or remove needs in the basket. The cupboard is the inventory of all the needs while basket only stores a few temperory needs that more currently being prioritized over others.
@@ -198,7 +198,7 @@ They provide getter and setter methods for modifying and retrieving need-related
 >
 > Sprint 2:
 >
-> ![1744079876327](image/DesignDoc/1744079876327.png)
+> ![Sprint 2 Unit Testing](image/DesignDoc/sprint-2-unit-testing.png)
 
 ## Ongoing Rationale
 
