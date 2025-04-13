@@ -85,6 +85,20 @@ Upon loging in as a helper, the user will be presented with a similar dashboard 
 
 ![Helper Dashboard Page](image/DesignDoc/helper-dashboard-page.png)
 
+The helper can select a need as well to view its details similar to how the admin can, except without the ability to edit attributes.
+
+![Helper Need Details Page](image/DesignDoc/helper-need-detail-page.png)
+
+The helper can also view their basket using the basket tab, which further allows them to remove a need from their basket and proceed to the checkout page.
+
+![Helper Basket Page](image/DesignDoc/helper-basket-page.png)
+
+After clicking the proceed to checkout button, the helper will see a final dashboard of their basket, the total cost of the contributions, and a button to checkout. The checkout funtion updates the quantity of each need in the cupboard, adds the total contribution to that helpers running total for the leaderboard, and clears the user's basket.
+
+![Helper Checkout Page](image/DesignDoc/helper-checkout-page.png)
+
+Finally, upon logging out, the user is taken back to the login page.
+
 ## Architecture and Design
 
 This section describes the application architecture.
