@@ -237,33 +237,33 @@ They provide getter and setter methods for modifying and retrieving need-related
 
 > _**[Sprint 1, 2, 3 & 4]** Throughout the project, provide a time stamp **(yyyy/mm/dd): Sprint # and description** of any _**mayor**_ team decisions or design milestones/changes and corresponding justification._
 
-(2025/02/13): Sprint 1 Created the Cupboard branch, where we created the controller, mode, and persistence files for Cupboard
-(2025/02/14): Sprint 1 Created the Need.java file and implemented its methods
-(2025/02/17): Sprint 1 Finished implementing the various methods and connecting the files with each other
-(2025/02/18): Sprint 1 Debugged the demo file for recording the demo video
-(2025/02/19): Sprint 1 Filmed the demo video and ensured everything works as expected
-(2025/02/26): Sprint 2 Finished implementing the test cases for NeedTest
-(2025/03/02): Sprint 2 Finished implementing the test cases for CupboardControllerTest
-(2025/03/03): Sprint 2 Finished implementing the test cases for CupboardFileDAOTest
-(2025/03/17): Sprint 2 Created the Basket branch
-(2025/03/17): Sprint 2 Created the Login branch, where we we created the controller, mode, and persistence files for Login
-(2025/03/17): Sprint 2 Created and implemented the basics of the angular ui branch, which would be used for the front end part of our project
-(2025/03/18): Sprint 2 Login and Log out features function properly
-(2025/03/18): Sprint 2 Helper and Admin roles were initialized and split
-(2025/03/19): Sprint 2 Finalized files for basket branch and login_feature branches
-(2025/03/19): Sprint 2 Finished the initial Test files for the login_feature branch
-(2025/03/19): Sprint 2 Finialized both front and back-end for the features required for Sprint 2
-(2025/03/19): Sprint 2 Demo for Sprint 2 was recorded
-(2025/03/20): Sprint 2 Finished implementing the Test files for basket
-(2025/04/03): Sprint 3 Checkout feature on the checkout branch is fully implemented
-(2025/04/04): Sprint 3 Leaderboard branch created and initial files implemented for backend
-(2025/04/06): Sprint 3 User persistence completed
-(2025/04/06): Sprint 3 QNA branch created
-(2025/04/06): Sprint 3 Leaderboard frontend fully implemented
-(2025/04/07): Sprint 3 QNA branch fully implemented both frontend and backend
-(2025/04/07): Sprint 3 Checkout feature fully implemented and works
-(2025/04/07): Sprint 3 QNA test files fully implemented
-(2025/04/07): Sprint 3 Various bugs fixed
-(2025/04/07): Sprint 3 Leaderboard test files fully implemented
-(2025/04/07): Sprint 3 QNA Branch
-(2025/04/07): Sprint 3 Demo video recorded
+- (2025/02/13): Sprint 1 Created the Cupboard branch, where we created the controller, mode, and persistence files for Cupboard
+- (2025/02/14): Sprint 1 Created the Need.java file and implemented its methods
+- (2025/02/17): Sprint 1 Finished implementing the various methods and connecting the files with each other
+- (2025/02/18): Sprint 1 Debugged the demo file for recording the demo video
+- (2025/02/19): Sprint 1 Filmed the demo video and ensured everything works as expected
+- (2025/02/26): Sprint 2 Finished implementing the test cases for NeedTest
+- (2025/03/02): Sprint 2 Finished implementing the test cases for CupboardControllerTest
+- (2025/03/03): Sprint 2 Finished implementing the test cases for CupboardFileDAOTest
+- (2025/03/17): Sprint 2 Created the Basket branch
+- (2025/03/17): Sprint 2 Created the Login branch, where we we created the controller, mode, and persistence files for Login
+- (2025/03/17): Sprint 2 Created and implemented the basics of the angular ui branch, which would be used for the front end part of our project
+- (2025/03/18): Sprint 2 Login and Log out features function properly
+- (2025/03/18): Sprint 2 Helper and Admin roles were initialized and split
+- (2025/03/19): Sprint 2 Finalized files for basket branch and login_feature branches
+- (2025/03/19): Sprint 2 Finished the initial Test files for the login_feature branch
+- (2025/03/19): Sprint 2 Finialized both front and back-end for the features required for Sprint 2
+- (2025/03/19): Sprint 2 Demo for Sprint 2 was recorded
+- (2025/03/20): Sprint 2 Finished implementing the Test files for basket
+- (2025/04/03): Sprint 3 Checkout feature on the checkout branch is fully implemented
+- (2025/04/04): Sprint 3 Leaderboard branch created and initial files implemented for backend
+- (2025/04/06): Sprint 3 User persistence completed
+- (2025/04/06): Sprint 3 QNA branch created
+- (2025/04/06): Sprint 3 Leaderboard frontend fully implemented
+- (2025/04/07): Sprint 3 QNA branch fully implemented both frontend and backend
+- (2025/04/07): Sprint 3 Checkout feature fully implemented and works
+- (2025/04/07): Sprint 3 QNA test files fully implemented
+- (2025/04/07): Sprint 3 Various bugs fixed
+- (2025/04/07): Sprint 3 Leaderboard test files fully implemented
+- (2025/04/07): Sprint 3 QNA Branch
+- (2025/04/07): Sprint 3 Demo video recorded
