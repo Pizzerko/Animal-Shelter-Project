@@ -69,6 +69,22 @@ This section describes the application domain.
 > _**[Sprint 2 & 4]** Provide a high-level overview of the domain for this application. You can discuss the more important domain entities and their relationship to each other._
 > Currently in sprint 2, the applications includes admin, helper, login, cupboard, need, and basket as part of the domain. The program initially starts at the login stage where users enter in credentials and are given the role as admin or helper. Admin have more control over the system and manages the cupboard by adding or removing any items they see fit. Helpers are the ones that directly interact with the needs. They can view all the needs or search for a specific one while also being able to add or remove needs in the basket. The cupboard is the inventory of all the needs while basket only stores a few temperory needs that more currently being prioritized over others.
 
+Sprint 4 Domain Analysis: The website starts at the login page for the website, which will allow you to either log in as an admin, helper, or additionally make a new helper account if that username does not exist currently.
+
+![U-Fund Login Page](image/DesignDoc/u-fund-login-page.png)
+
+From the admin homepage, they have the ability to see a list of all the needs in the cupboard and search for a need using the search bar.
+
+![Admin Dashboard Page](image/DesignDoc/admin-dashboard-page.png)
+
+The admin can also directly access the cupboard from a tab on the navigation bar, which allows them to add a new need, remove a current need, or select a need to update it's attributes.
+
+![Admin Update Need Page](image/DesignDoc/admin-update-need-page.png)
+
+Upon loging in as a helper, the user will be presented with a similar dashboard as the admin, but this dashboard also allows the user to add a quantity of that need to their basket.
+
+![Helper Dashboard Page](image/DesignDoc/helper-dashboard-page.png)
+
 ## Architecture and Design
 
 This section describes the application architecture.
