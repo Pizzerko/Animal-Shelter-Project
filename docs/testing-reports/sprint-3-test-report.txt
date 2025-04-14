@@ -1,0 +1,80 @@
+-------------------------------------------------------------------------------
+Test set: com.ufund.api.ufundapi.controller.BasketControllerTest
+-------------------------------------------------------------------------------
+Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.943 s -- in com.ufund.api.ufundapi.controller.BasketControllerTest
+
+-------------------------------------------------------------------------------
+Test set: com.ufund.api.ufundapi.controller.CupboardControllerTest
+-------------------------------------------------------------------------------
+Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.051 s -- in com.ufund.api.ufundapi.controller.CupboardControllerTest
+
+-------------------------------------------------------------------------------
+Test set: com.ufund.api.ufundapi.controller.LeaderboardControllerTest
+-------------------------------------------------------------------------------
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.020 s -- in com.ufund.api.ufundapi.controller.LeaderboardControllerTest
+
+-------------------------------------------------------------------------------
+Test set: com.ufund.api.ufundapi.controller.QnAControllerTest
+-------------------------------------------------------------------------------
+Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.039 s -- in com.ufund.api.ufundapi.controller.QnAControllerTest
+
+-------------------------------------------------------------------------------
+Test set: com.ufund.api.ufundapi.controller.UserControllerTest
+-------------------------------------------------------------------------------
+Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.035 s -- in com.ufund.api.ufundapi.controller.UserControllerTest
+
+-------------------------------------------------------------------------------
+Test set: com.ufund.api.ufundapi.model.NeedTest
+-------------------------------------------------------------------------------
+Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in com.ufund.api.ufundapi.model.NeedTest
+
+-------------------------------------------------------------------------------
+Test set: com.ufund.api.ufundapi.model.QuestionTest
+-------------------------------------------------------------------------------
+Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in com.ufund.api.ufundapi.model.QuestionTest
+
+-------------------------------------------------------------------------------
+Test set: com.ufund.api.ufundapi.model.UserLoginTest
+-------------------------------------------------------------------------------
+Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in com.ufund.api.ufundapi.model.UserLoginTest
+
+-------------------------------------------------------------------------------
+Test set: com.ufund.api.ufundapi.persistence.BasketFileDAOTest
+-------------------------------------------------------------------------------
+Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.344 s -- in com.ufund.api.ufundapi.persistence.BasketFileDAOTest
+
+-------------------------------------------------------------------------------
+Test set: com.ufund.api.ufundapi.persistence.CupboardFileDAOTest
+-------------------------------------------------------------------------------
+Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.021 s -- in com.ufund.api.ufundapi.persistence.CupboardFileDAOTest
+
+-------------------------------------------------------------------------------
+Test set: com.ufund.api.ufundapi.persistence.LeaderboardFileDAOTest
+-------------------------------------------------------------------------------
+Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 0.018 s <<< FAILURE! -- in com.ufund.api.ufundapi.persistence.LeaderboardFileDAOTest
+com.ufund.api.ufundapi.persistence.LeaderboardFileDAOTest.testGetTopContributors -- Time elapsed: 0.012 s <<< ERROR!
+java.lang.NullPointerException: Cannot invoke "com.ufund.api.ufundapi.model.UserLogin.getContribution()" because "topContributors[0]" is null
+	at com.ufund.api.ufundapi.persistence.LeaderboardFileDAOTest.testGetTopContributors(LeaderboardFileDAOTest.java:81)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+-------------------------------------------------------------------------------
+Test set: com.ufund.api.ufundapi.persistence.QnAFileDAOTest
+-------------------------------------------------------------------------------
+Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in com.ufund.api.ufundapi.persistence.QnAFileDAOTest
+
+-------------------------------------------------------------------------------
+Test set: com.ufund.api.ufundapi.persistence.UserFileDAOTest
+-------------------------------------------------------------------------------
+Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s -- in com.ufund.api.ufundapi.persistence.UserFileDAOTest
+
+-------------------------------------------------------------------------------
+Test set: com.ufund.api.ufundapi.UfundApiApplicationTests
+-------------------------------------------------------------------------------
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.241 s -- in com.ufund.api.ufundapi.UfundApiApplicationTests
+
+-------------------------------------------------------------------------------
+Total Test Results:
+-------------------------------------------------------------------------------
+Tests run: 109, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 7.058 s

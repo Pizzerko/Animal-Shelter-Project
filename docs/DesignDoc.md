@@ -20,13 +20,13 @@ geometry: margin=1in
 
 ## Executive Summary
 
-This is a summary of the project.
+> This is a summary of the project.
 
 ### Purpose
 
 > _**[Sprint 2 & 4]** Provide a very brief statement about the project and the most important user group and user goals._
->
-> Our project will be focused on helping animals at an Animal Shelter, where Needs required by the shelter are displayed for Helpers so that they can hopefully be purchased. The most important user groups are the Admin and Helpers. Goals for the Admin would be to create, add, delete, update, and view the Needs in the Cupboard. Along with that, they would answer any questions on the Q&A Forum posted by any Helpers. Goals for the Helper would be the ability to view and search for Needs, posts questions on the Q&A Forum, add and remove Needs from the basket, and ultimately checkout the Needs from their basket.
+
+Sprint 2: Our project will be focused on helping animals at an Animal Shelter, where Needs required by the shelter are displayed for Helpers so that they can hopefully be purchased. The most important user groups are the Admin and Helpers. Goals for the Admin would be to create, add, delete, update, and view the Needs in the Cupboard. Along with that, they would answer any questions on the Q&A Forum posted by any Helpers. Goals for the Helper would be the ability to view and search for Needs, posts questions on the Q&A Forum, add and remove Needs from the basket, and ultimately checkout the Needs from their basket.
 
 ### Glossary and Acronyms
 
@@ -38,11 +38,7 @@ This is a summary of the project.
 
 ## Requirements
 
-This section describes the features of the application.
-
-> _In this section you do not need to be exhaustive and list every
-> story.  Focus on top-level features from the Vision document and
-> maybe Epics and critical Stories._
+> This section describes the features of the application.
 
 ### Definition of MVP
 
@@ -51,7 +47,24 @@ This section describes the features of the application.
 
 ### MVP Features
 
-> _**[Sprint 4]** Provide a list of top-level Epics and/or Stories of the MVP._
+* General MVP Features:
+  * System Login: As a user (either helper or admin), I want to be able to log into my account given I have the right username and password. If the username does not exist, a new helper account should be created.
+  * Data Persistence: Our program properly saves and loads all the data needed for our website. This includes our user baskets, cupboard, users, and questions for our Q&A.
+
+* Admin MVP Features:
+  * Manage Cupboard: As an admin, I want to be able to perform various actions with the cupboard to adjust the data stored.
+    * Create a New Need: As an admin, I want to submit a request to create a new need (name, cost, quantity) so that it is added to the cupboard.
+    * Update a Need: As an admin, I want to submit a request to update a current need so that the need's attributes are different (permitting the need exists in the cupboard).
+    * Delete a Need: As an admin, I want to submit a request to delete an existing need so that it is no longer in the cupboard.
+    * Get Entire Cupboard: As an admin, I want to submit a request to get all the needs in the cupboard so that I can view and/or edit them.
+
+* Helper MVP Features:
+  * Manage Basket: As a helper, I want to be able to perform various actions with my basket.
+    * Add a Need to Basket: As a helper, I want to submit a request to add a specified quantity of a single need to the basket so that I can check out with it later.
+    * Remove a Need from Basket: As a helper, I want to submit a request to remove the full quantity of a single need from the basket so that the need is no longer in my basket.
+    * View All Available Needs: As a helper, I want to submit a request to get all the needs in the cupboard so that I can view them and/or add them to my basket.
+    * View Basket: As a helper, I want to submit a request to view my basket so that I can confirm the items in it before checkout.
+    * Checkout Needs: As a helper, I want to submit a request to checkout the needs in the basket so that they are fully purchased and removed from my basket.
 
 ### Enhancements
 
@@ -61,14 +74,40 @@ Questions and Answers Forum: Our second 10% feature is a Q&A tab on our website.
 
 ## Application Domain
 
-This section describes the application domain.
+> This section describes the application domain.
 
 ![Domain Model](image/DesignDoc/domain-model.png)
 
-> _**[Sprint 2 & 4]** Provide a high-level overview of the domain for this application. You can discuss the more important domain entities and their relationship to each other._
-> Currently in sprint 2, the applications includes admin, helper, login, cupboard, need, and basket as part of the domain. The program initially starts at the login stage where users enter in credentials and are given the role as admin or helper. Admin have more control over the system and manages the cupboard by adding or removing any items they see fit. Helpers are the ones that directly interact with the needs. They can view all the needs or search for a specific one while also being able to add or remove needs in the basket. The cupboard is the inventory of all the needs while basket only stores a few temperory needs that more currently being prioritized over others.
+Sprint 2 Domain Analysis: The application includes admin, helper, login, cupboard, need, and basket as part of the domain. The program initially starts at the login stage where users enter in credentials and are given the role as admin or helper. Admin have more control over the system and manages the cupboard by adding or removing any items they see fit. Helpers are the ones that directly interact with the needs. They can view all the needs or search for a specific one while also being able to add or remove needs in the basket. The cupboard is the inventory of all the needs while basket only stores a few temperory needs that more currently being prioritized over others.
 
-Sprint 4 Domain Analysis: The website starts at the login page for the website, which will allow you to either log in as an admin, helper, or additionally make a new helper account if that username does not exist currently.
+Sprint 4 Domain Analysis: The final application includes admin, helpers, login, cupboard, needs, baskets, checkout, persistence, leaderboard, and Q&A in its domain. The program initally starts at the login stage where users enter their account information to access their account. Admin have control over the cupboard, which stores all of the needs. They can add, update, and remove needs as they see fit. Helpers are able to view needs, add/remove them from their basket, and checkout. The checkout process updates the quantity of each need in the cupboard, updates the total contributions of the user (for the leaderboard), and then empties their cart. All users are able to view the leaderboard and the Q&A forum. Admin are able to answer questions from the forum, and helpers are able to post new questions for the admin. Finally, the persistence makes sure that the cupboard, baskets, user data, and Q&A forum are all saved properly.
+
+## Architecture and Design
+
+> This section describes the application architecture.
+
+### Summary
+
+The following Tiers/Layers model shows a high-level view of the webapp's architecture.
+**NOTE**: detailed diagrams are required in later sections of this document.
+
+![The Tiers & Layers of the Architecture](architecture-tiers-and-layers.png)
+
+The web application, is built using the Model–View–ViewModel (MVVM) architecture pattern.
+
+The Model stores the application data objects including any functionality to provide persistance.
+
+The View is the client-side SPA built with Angular utilizing HTML, CSS and TypeScript. The ViewModel provides RESTful APIs to the client (View) as well as any logic required to manipulate the data objects from the Model.
+
+Both the ViewModel and Model are built using Java and Spring Framework. Details of the components within these tiers are supplied below.
+
+### Overview of User Interface
+
+> This section describes the web interface flow; this is how the user views and interacts with the web application.
+
+Sprint 2: As soon as the application's UI is opened, the user is presented to a login page where they are prompted to enter their username. After they are authenticated, they are given the role helper or admin and are redirected to a dashboard based on their role. The login page's mockups will include a text box for username as well as a login button to submit their info. When a admin logins, they will have two tabs on their navigation bar. One tab is the dashboard with a list of all the needs in the cupboard. The second tab is where the admin can access the cupboard, allowing needs to be added, removed, or edited. When a helper logins, they will also have two tabs on their navigation bar. The first tab is also a dashboard with a list of all the needs but they are able to search for a specific need. The second tab is for editing the basket by adding or removing any need. For each dashboard, each need will be in a clickable box that when clicked, will redirect the user to another page containing the info of that specific need. Searching the need will involve a search box and results will be displayed in a list below. Adding a need will have text boxes for the information and an add button to display the new item.
+
+Sprint 4 Architecture: The website starts at the login page for the website, which will allow you to either log in as an admin, helper, or additionally make a new helper account if that username does not exist currently.
 
 ![U-Fund Login Page](image/DesignDoc/u-fund-login-page.png)
 
@@ -97,33 +136,6 @@ After clicking the proceed to checkout button, the helper will see a final dashb
 ![Helper Checkout Page](image/DesignDoc/helper-checkout-page.png)
 
 Finally, upon logging out, the user is taken back to the login page.
-
-## Architecture and Design
-
-This section describes the application architecture.
-
-### Summary
-
-The following Tiers/Layers model shows a high-level view of the webapp's architecture.
-**NOTE**: detailed diagrams are required in later sections of this document.
-
-![The Tiers & Layers of the Architecture](architecture-tiers-and-layers.png)
-
-The web application, is built using the Model–View–ViewModel (MVVM) architecture pattern.
-
-The Model stores the application data objects including any functionality to provide persistance.
-
-The View is the client-side SPA built with Angular utilizing HTML, CSS and TypeScript. The ViewModel provides RESTful APIs to the client (View) as well as any logic required to manipulate the data objects from the Model.
-
-Both the ViewModel and Model are built using Java and Spring Framework. Details of the components within these tiers are supplied below.
-
-### Overview of User Interface
-
-This section describes the web interface flow; this is how the user views and interacts with the web application.
-
-> _Provide a summary of the application's user interface.  Describe, from the user's perspective, the flow of the pages/navigation in the web application.
-> (Add low-fidelity mockups prior to initiating your **[Sprint 2]**  work so you have a good idea of the user interactions.) Eventually replace with representative screen shots of your high-fidelity results as these become available and finally include future recommendations improvement recommendations for your **[Sprint 4]**
-> As soon as the application's UI is opened, the user is presented to a login page where they are prompted to enter their username. After they are authenticated, they are given the role helper or admin and are redirected to a dashboard based on their role. The login page's mockups will include a text box for username as well as a login button to submit their info. When a admin logins, they will have two tabs on their navigation bar. One tab is the dashboard with a list of all the needs in the cupboard. The second tab is where the admin can access the cupboard, allowing needs to be added, removed, or edited. When a helper logins, they will also have two tabs on their navigation bar. The first tab is also a dashboard with a list of all the needs but they are able to search for a specific need. The second tab is for editing the basket by adding or removing any need. For each dashboard, each need will be in a clickable box that when clicked, will redirect the user to another page containing the info of that specific need. Searching the need will involve a search box and results will be displayed in a list below. Adding a need will have text boxes for the information and an add button to display the new item. Lastly, there will also be messages at the bottom that shows the history of the user's actions.
 
 ### View Tier
 
@@ -180,20 +192,20 @@ They provide getter and setter methods for modifying and retrieving need-related
 ## OO Design Principles
 
 > **[Sprint 2, 3 & 4]** Will eventually address upto **4 key OO Principles** in your final design. Follow guidance in augmenting those completed in previous Sprints as indicated to you by instructor. Be sure to include any diagrams (or clearly refer to ones elsewhere in your Tier sections above) to support your claims.
->
-> The 4 key OO principles that we have applied are Encapsulation, Single Responsibility, Controller, and Dependency Inversion. The explaination for our claims was similar for the following question, so the response to the next question essentially answers both this and the next question.
+
+The 4 key OO principles that we have applied are Encapsulation, Single Responsibility, Controller, and Dependency Inversion. The explaination for our claims was similar for the following question, so the response to the next question essentially answers both this and the next question.
 
 > _**[Sprint 3 & 4]** OO Design Principles should span across **all tiers.**_
->
-> The OO Design Principles have been applied across all tiers.
->
-> Encapsulation: This was achieved as demonstrated in our model classes, such as Need, UserLogin, and Question. These classes encapsulate their respective attributes, such as id, name, quantity, and cost for Need and provides getter and setter methods to access and modify these attributes. This prevents direct access to the attributes and ensures that the data is modified in a controlled manner. As a result, this allows for secure data and methods.
->
-> Single Responsibility: Throughout our Sprints, all the classes we created have a single responsibility, which allowed things to be easily understood and maintained. Our various features had their own Controller, DAO, and if needed, model classes. For instance, instead of having one massive class for Cupboard to handle all the user requests and managing all the Needs, such as adding, deleting, and search for Needs, we had four seperate files. They were CupboardController, Need, CupboardDAO, and CupboardFileDAO. The CupboardController handles all the user requests for the front-end, the Need represents a need entity with all of its attributes, CupboardDAO is the interface for CupboardFileDAO, and CupboardFileDAO implements all the features to create, add, delete, update, and search Needs, and more for the back-end. Our other features also follow this principle.
->
-> Controller: Since we want a class to have the responsibility to receive and coordinate a system operation, we had various Controller classes corresponding to their respective features. For instance, we had BasketController for the basket feature, CupboardController for the cupboard feature, UserController for the user login feature, and QnAController for the Q&A feature. The Controller classes are responsible for handling user requests and invoking the respective methods to either fulfill the request or display the error that results.
->
-> Dependency Inversion: Our group met this principle by utilizing various interfaces, which are the DAO files, such as CupboardDAO.java, BasketDAO.java, and UserDAO.java. These files hold all the methods to be implemented in their respective FileDAO.java classes, leading all the other files to depend on the abstraction instead of concrete implementations. This allows for flexibility and scalability because by decoupling modules, changes to one module do not require changes to other modules.
+
+The OO Design Principles have been applied across all tiers.
+
+Encapsulation: This was achieved as demonstrated in our model classes, such as Need, UserLogin, and Question. These classes encapsulate their respective attributes, such as id, name, quantity, and cost for Need and provides getter and setter methods to access and modify these attributes. This prevents direct access to the attributes and ensures that the data is modified in a controlled manner. As a result, this allows for secure data and methods.
+
+Single Responsibility: Throughout our Sprints, all the classes we created have a single responsibility, which allowed things to be easily understood and maintained. Our various features had their own Controller, DAO, and if needed, model classes. For instance, instead of having one massive class for Cupboard to handle all the user requests and managing all the Needs, such as adding, deleting, and search for Needs, we had four seperate files. They were CupboardController, Need, CupboardDAO, and CupboardFileDAO. The CupboardController handles all the user requests for the front-end, the Need represents a need entity with all of its attributes, CupboardDAO is the interface for CupboardFileDAO, and CupboardFileDAO implements all the features to create, add, delete, update, and search Needs, and more for the back-end. Our other features also follow this principle.
+
+Controller: Since we want a class to have the responsibility to receive and coordinate a system operation, we had various Controller classes corresponding to their respective features. For instance, we had BasketController for the basket feature, CupboardController for the cupboard feature, UserController for the user login feature, and QnAController for the Q&A feature. The Controller classes are responsible for handling user requests and invoking the respective methods to either fulfill the request or display the error that results.
+
+Dependency Inversion: Our group met this principle by utilizing various interfaces, which are the DAO files, such as CupboardDAO.java, BasketDAO.java, and UserDAO.java. These files hold all the methods to be implemented in their respective FileDAO.java classes, leading all the other files to depend on the abstraction instead of concrete implementations. This allows for flexibility and scalability because by decoupling modules, changes to one module do not require changes to other modules.
 
 ## Static Code Analysis/Future Design Improvements
 
@@ -218,6 +230,8 @@ They provide getter and setter methods for modifying and retrieving need-related
 > acceptance testing and if there are any concerns._
 > As of sprint 2, there are currently 3 user stories. One for user, one for helper, and one for admin. User has 2 acceptance criteria tests. Both helper and admin have 6 acceptance criteria tests. All the acceptance criterias have been tested and passed with no issues.
 
+Sprint 4: All user stories have passed all acceptance criteria tests, except there is an issue with the leaderboard testing. However, leaderboard does work as intended in the build.
+
 ### Unit Testing and Code Coverage
 
 > _**[Sprint 4]** Discuss your unit testing strategy. Report on the code coverage
@@ -227,10 +241,13 @@ They provide getter and setter methods for modifying and retrieving need-related
 
 > _**[Sprint 2, 3 & 4]** **Include images of your code coverage report.** If there are any anomalies, discuss
 > those._
->
-> Sprint 2:
->
-> ![Sprint 2 Unit Testing](image/DesignDoc/sprint-2-unit-testing.png)
+
+Sprint 2:
+![Sprint 2 Unit Testing](image/DesignDoc/sprint-2-unit-testing.png)
+
+Sprint 3:
+![Sprint 3 Unit Testing Pg. 1](image/DesignDoc/sprint-3-test-results-pg1.png)
+![Sprint 3 Unit Testing Pg. 2](image/DesignDoc/sprint-3-test-results-pg2.png)
 
 ## Ongoing Rationale
 
