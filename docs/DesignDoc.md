@@ -61,7 +61,7 @@ Sprint 4: Our Minimum Viable Product generally revolves around two key "groups" 
 
 ### Enhancements
 
-Top Contributor Leaderboard: Our first 10% feautre is a leaderboard tab on our website. This leaderboard displays the account usernames and contribution amounts of the helper accounts that have donated the most to the organization. This feautre is designed to help promote donating to the organization, as then your username will go up on the leaderboard for all other users to see.
+Top Contributor Leaderboard: Our first 10% feature is a leaderboard tab on our website. This leaderboard displays the account usernames and contribution amounts of the helper accounts that have donated the most to the organization. This feature is designed to help promote donating to the organization, as then your username will go up on the leaderboard for all other users to see.
 
 Questions and Answers Forum: Our second 10% feature is a Q&A tab on our website. This Q&A is a form of communication between the admin and the helper accounts to answer any questions. The helper accounts are allowed to post a new question, delete a question that they wrote previously, and view a list of all other questions. As an admin, you can view a list of the questions, answer a question and post that response, or delete an answer to a question they had previously answered.
 
