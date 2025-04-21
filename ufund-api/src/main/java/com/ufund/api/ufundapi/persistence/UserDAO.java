@@ -6,7 +6,6 @@ import com.ufund.api.ufundapi.model.UserLogin;
 
 public interface UserDAO {
 
-    
     UserLogin logIn(String username, String pass) throws IOException;
 
     void logout() throws IOException;
