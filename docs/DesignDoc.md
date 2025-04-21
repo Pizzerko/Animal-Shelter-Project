@@ -138,6 +138,8 @@ Finally, upon logging out, the user is taken back to the login page.
 > responsibilities.  This should be a narrative description, i.e. it has
 > a flow or "story line" that the reader can follow._
 
+The View Tier UI of our project is the angular portion in the frontend. With a combination of typescript, HTML, and CSS, we were able to portray the design of our website and call necessary information from our backend through HTTP requests. We have various components showing different parts/features of our application with the necessary security to ensure that helpers only have access to helper related pages, and admin only has access to admin related pages.
+
 > _**[Sprint 4]** You must  provide at least **2 sequence diagrams** as is relevant to a particular aspects
 > of the design that you are describing.  (**For example**, in a shopping experience application you might create a
 > sequence diagram of a customer searching for an item and adding to their cart.)
@@ -164,10 +166,12 @@ While the view tier is not implemented yet, the class is also mainly responsible
 > section will follow the same instructions that are given for the View
 > Tier above._
 
+
+
 > _At appropriate places as part of this narrative provide **one** or more updated and **properly labeled**
 > static models (UML class diagrams) with some details such as associations (connections) between classes, and critical attributes and methods. (**Be sure** to revisit the Static **UML Review Sheet** to ensure your class diagrams are using correct format and syntax.)_
 
-![Replace with your ViewModel Tier class diagram 1, etc.](model-placeholder.png)
+![Replace with your ViewModel Tier class diagram 1, etc.](image\DesignDoc\ViewModel-diagram.png)
 
 ### Model Tier
 
@@ -176,15 +180,12 @@ They provide getter and setter methods for modifying and retrieving need-related
 
 > As of sprint 2, the main classes included in the program are BasketController, CupboardController, UserController, Need, User, BasketDAO, BasketFileDAO, CupboardDAO, CupboardFileDAO, UserDAO, and UserFileDAO. The BasketController is responsibile for managing the Basket functionality within the application. It processes requests related to adding, removing, and viewing items in the basket, enabling Helpers to manage needs effectively. The CupboardController handles operations related to the Cupboard class. It manages user requests to interact with the cupboard, such as viewing, adding, or removing needs. The UserController is responsible for managing user authentication and role assignment. It handles requests related to logging in users and assigning roles to users based on their credentials. The Need class represents items that need to be managed within the system. It includes attributes such as id, name, quantity, and cost and provides getter and setter methods for accessing and modifying these attributes. The User class represents a user of the application, with attributes like username and role. The DAO classes are responsible for storing, retrieving, updating, and deleting of their corresponding data. The FileDAO classes are responsible for the persistence part of the application using a file system.
 
-<<<<<<< HEAD
-=======
 > As for sprint 3, the main classes added into the program are LeaderboardController, LeaderboardDAO, LeaderboardFileDAO, Question, QnADAO, QnAFileDAO, and QnAController. The LeaderboardController is responsible for managing the Leaderboard functionality within the application. It processes the request to obtain the top contributors, which are the helpers that purchase the most Needs, allowing the top contributors to be displayed in the frontend Leaderboard page. The QnAController handles operations related to the Question class. It manages Helper requests to post questions to the Q&A page, and manages Admin requests to answer questions posted by helpers along with deleting them. The Question class represents questions that are asked by the Helper along with answers from Admins to them, which is represented by attributes called question and answer. The QnADAO and QnAFileDAO classes are responsible for the persistence aspect of the application system related to questions and answers, where all the methods required to post and answer questions are implemented. The LeaderboardDAO and LeaderboardFileDAO classes are responsible for the persistence aspect of the application system related to the leaderboard, where all the methods for obtaining the top contributors are implemented.
 
->>>>>>> b2144198b570d87df823fc2c5662daa74ff81318
 > _At appropriate places as part of this narrative provide **one** or more updated and **properly labeled**
 > static models (UML class diagrams) with some details such as associations (connections) between classes, and critical attributes and methods. (**Be sure** to revisit the Static **UML Review Sheet** to ensure your class diagrams are using correct format and syntax.)_
 
-![Replace with your Model Tier class diagram 1, etc.](model-placeholder.png)
+![Replace with your Model Tier class diagram 1, etc.](image\DesignDoc\Model-diagram.png)
 
 ## OO Design Principles
 
@@ -211,7 +212,16 @@ Dependency Inversion: Our group met this principle by utilizing various interfac
 > Analysis Tool (SonarQube) and provide your analysis and recommendations.
 > Include any relevant screenshot(s) with each area._
 
+Three areas that have been flagged by the Static Code Analysis Tool was the: mockito tests, unnecessary imports, variable renaming, and redundant code conditions.
+Mockito tests and unnecessary imports were already fixed by this point, so there are only photos for variable renaming and redundant code conditions.
+
+![Variable Renaming](image\DesignDoc\variable-renaming.png)
+![Redundant Code Conditions](image\DesignDoc\redundant-code.png)
+
+
 > _**[Sprint 4]** Discuss **future** refactoring and other design improvements your team would explore if the team had additional time._
+
+If we had additional time, we would look to add more pictures and refreshing UI to make our website more appealing. Plus, we would clear out more issues that SonarQube has brought up to ensure our program's code quality is high and secure.
 
 ## Testing
 
@@ -240,6 +250,8 @@ Sprint 2:
 Sprint 3:
 ![Sprint 3 Unit Testing Pg. 1](image/DesignDoc/sprint-3-test-results-pg1.png)
 ![Sprint 3 Unit Testing Pg. 2](image/DesignDoc/sprint-3-test-results-pg2.png)
+
+![Sprint 4 Unit Testing](image\DesignDoc\Sprint-4-Code-Coverage.png)
 
 ## Ongoing Rationale
 
@@ -273,3 +285,6 @@ Sprint 3:
 - (2025/04/07): Sprint 3 Leaderboard test files fully implemented
 - (2025/04/07): Sprint 3 QNA Branch
 - (2025/04/07): Sprint 3 Demo video recorded
+  (2025/04/18): Sprint 4 More UI added to the pages for updating needs
+  (2025/04/19): Sprint 4 Presentation started
+  (2025/04/21): Sprint 4 Presentation Complete

@@ -1,0 +1,6 @@
+projectKey=Ufund-UI
+serverUrl=http://localhost:9000
+serverVersion=25.3.0.104237
+dashboardUrl=http://localhost:9000/dashboard?id=Ufund-UI
+ceTaskId=8c60b160-156f-488d-b135-8e5f105d84f1
+ceTaskUrl=http://localhost:9000/api/ce/task?id=8c60b160-156f-488d-b135-8e5f105d84f1
