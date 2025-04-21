@@ -15,7 +15,7 @@ geometry: margin=1in
 
 ## Executive Summary
 
-> This is a summary of the project.
+> Our project is a U-Fund Animal Shelter. We created a web application that simulates a system where users/helpers can purchase or checkout needs that are required of the shelter. Admins of the system can manage the needs and any specific details of each need. A Q&A system is implemented to allow helpers to ask questions that admins can answer. Lastly, a leaderboard system is implemented to show users who has provided the most support.
 
 ### Purpose
 

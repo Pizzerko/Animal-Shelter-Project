@@ -1,5 +1,4 @@
 package com.ufund.api.ufundapi.persistence;
-import java.util.List;
 import com.ufund.api.ufundapi.model.Question;
 import java.io.IOException;
 
