@@ -7,6 +7,7 @@ import java.io.File;
 import java.util.TreeMap;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.ufund.api.ufundapi.model.Need;
 import com.ufund.api.ufundapi.model.UserLogin;
 import com.fasterxml.jackson.core.type.TypeReference;
 
@@ -14,6 +15,14 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
+/**
+ * Implements the functionality for JSON file-based persistence for the UserLogins
+ * 
+ * {@literal @}Component Spring annotation instantiates a single instance of this
+ * class and injects the instance into other classes as needed
+ * 
+ * @author Team 9
+ */
 @Service
 public class UserFileDAO implements UserDAO{
     Map<String, UserLogin> users;
@@ -21,6 +30,14 @@ public class UserFileDAO implements UserDAO{
     private ObjectMapper objectMapper;
     private String filename;
 
+    /**
+     * Creates a User File Data Access Object
+     * 
+     * @param filename Filename to read from and write to
+     * @param objectMapper Provides JSON Object to/from Java Object serialization and deserialization
+     * 
+     * @throws IOException when file cannot be accessed or read from
+     */
     @Autowired
     public UserFileDAO(@Value("${users.file}") String filename, ObjectMapper objectMapper) throws IOException {
         this.filename = filename;
@@ -40,11 +57,23 @@ public class UserFileDAO implements UserDAO{
     //     }
     // }
 
+    /**
+     * Saves the {@linkplain UserLogin users} from the map into the file as an array of JSON objects
+     * 
+     * @return true if the {@link Need needs} were written successfully
+     * 
+     * @throws IOException when file cannot be accessed or written to
+     */
     private boolean save() throws IOException {
         objectMapper.writeValue(new File(filename), users);
         return true;
     }
 
+    /**
+     * Loads {@linkplain UserLogin users} from the JSON file into the map
+     * 
+     * @throws IOException when file cannot be accessed or read from
+     */
     private void load() throws IOException {
         File file = new File(filename);
         if (file.exists()) {
@@ -54,6 +83,9 @@ public class UserFileDAO implements UserDAO{
         }
     }
 
+    /**
+    ** {@inheritDoc}
+     */
     public UserLogin logIn(String username, String password) throws IOException{
         synchronized(users) {
             if (username == null || username.isEmpty() || password == null || password.isEmpty()) {
@@ -80,6 +112,9 @@ public class UserFileDAO implements UserDAO{
         }
     }
 
+    /**
+    ** {@inheritDoc}
+     */
     public void logout() throws IOException {
         synchronized(users) {
             if(currentUser != null) {
@@ -90,10 +125,16 @@ public class UserFileDAO implements UserDAO{
         }
     }
 
+    /**
+    ** {@inheritDoc}
+     */
     public UserLogin getCurrentUser() {
         return currentUser;
     }
 
+    /**
+    ** {@inheritDoc}
+     */
     public void createUser(String username, String password) throws IOException {
         synchronized(users) {
             if(password == null || password.isEmpty() || username == null || username.isEmpty() || users.containsKey(username)) {
@@ -106,6 +147,9 @@ public class UserFileDAO implements UserDAO{
         }
     }
 
+    /**
+    ** {@inheritDoc}
+     */
     public void addContribution(Number contribution) throws IOException {
         synchronized(users) {
             currentUser.addContribution(contribution.intValue());

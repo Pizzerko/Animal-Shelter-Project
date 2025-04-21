@@ -14,6 +14,11 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
+/**
+ * Test the QnA File DAO class
+ * 
+ * @author Team 9
+ */
 @Tag("Persistence-tier")
 public class QnAFileDAOTest {
 

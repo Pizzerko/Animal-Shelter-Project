@@ -1,7 +1,6 @@
 ---
 geometry: margin=1in
 ---
-
 # PROJECT Design Documentation
 
 ## Team Information
@@ -15,7 +14,8 @@ geometry: margin=1in
 
 ## Executive Summary
 
-> Our project is a U-Fund Animal Shelter. We created a web application that simulates a system where users/helpers can purchase or checkout needs that are required of the shelter. Admins of the system can manage the needs and any specific details of each need. A Q&A system is implemented to allow helpers to ask questions that admins can answer. Lastly, a leaderboard system is implemented to show users who has provided the most support.
+> Our team has decided to create an application to help animals in need, where the name is U-Fund Animal Shelter. Users are referred to as helpers and they have the option to help our cause by choosing to purchase various needs. To make it as user-friendly as possible, there are search options to search for a specific need and a Q&A Dashboard that will allow users to post questions that can be answered by our knowledgeable staff. Moreover, since this application is pertains to ecommerce, there will be a basket feature that saves even upon
+> logout that allows users to add needs to and checkout whenever they are ready. There is also a leaderboard feature that allows users to see the current top contributors, who are users who have contributed the most amount of money towards the cause. This acts as an incentive for users to compete with other users, while contributing towards a good cause.
 
 ### Purpose
 
@@ -41,17 +41,18 @@ Sprint 4: Our Minimum Viable Product generally revolves around two key "groups" 
 ### MVP Features
 
 * General MVP Features:
+
   * System Login: As a user (either helper or admin), I want to be able to log into my account given I have the right username and password. If the username does not exist, a new helper account should be created.
   * Data Persistence: Our program properly saves and loads all the data needed for our website. This includes our user baskets, cupboard, users, and questions for our Q&A.
-
 * Admin MVP Features:
+
   * Manage Cupboard: As an admin, I want to be able to perform various actions with the cupboard to adjust the data stored.
     * Create a New Need: As an admin, I want to submit a request to create a new need (name, cost, quantity) so that it is added to the cupboard.
     * Update a Need: As an admin, I want to submit a request to update a current need so that the need's attributes are different (permitting the need exists in the cupboard).
     * Delete a Need: As an admin, I want to submit a request to delete an existing need so that it is no longer in the cupboard.
     * Get Entire Cupboard: As an admin, I want to submit a request to get all the needs in the cupboard so that I can view and/or edit them.
-
 * Helper MVP Features:
+
   * Manage Basket: As a helper, I want to be able to perform various actions with my basket.
     * Add a Need to Basket: As a helper, I want to submit a request to add a specified quantity of a single need to the basket so that I can check out with it later.
     * Remove a Need from Basket: As a helper, I want to submit a request to remove the full quantity of a single need from the basket so that the need is no longer in my basket.
@@ -61,7 +62,7 @@ Sprint 4: Our Minimum Viable Product generally revolves around two key "groups" 
 
 ### Enhancements
 
-Top Contributor Leaderboard: Our first 10% feautre is a leaderboard tab on our website. This leaderboard displays the account usernames and contribution amounts of the helper accounts that have donated the most to the organization. This feautre is designed to help promote donating to the organization, as then your username will go up on the leaderboard for all other users to see.
+Top Contributor Leaderboard: Our first 10% feature is a leaderboard tab on our website. This leaderboard displays the account usernames and contribution amounts of the helper accounts that have donated the most to the organization. This feature is designed to help promote donating to the organization, as then your username will go up on the leaderboard for all other users to see.
 
 Questions and Answers Forum: Our second 10% feature is a Q&A tab on our website. This Q&A is a form of communication between the admin and the helper accounts to answer any questions. The helper accounts are allowed to post a new question, delete a question that they wrote previously, and view a list of all other questions. As an admin, you can view a list of the questions, answer a question and post that response, or delete an answer to a question they had previously answered.
 
@@ -142,6 +143,10 @@ Finally, upon logging out, the user is taken back to the login page.
 > sequence diagram of a customer searching for an item and adding to their cart.)
 > As these can span multiple tiers, be sure to include an relevant HTTP requests from the client-side to the server-side
 > to help illustrate the end-to-end flow._
+>
+> ![1745199438486](image/DesignDoc/1745199438486.png)
+>
+> ![1745199319622](image/DesignDoc/1745199319622.png)
 
 > _**[Sprint 4]** To adequately show your system, you will need to present the **class diagrams** where relevant in your design. Some additional tips:_
 >
@@ -171,8 +176,11 @@ They provide getter and setter methods for modifying and retrieving need-related
 
 > As of sprint 2, the main classes included in the program are BasketController, CupboardController, UserController, Need, User, BasketDAO, BasketFileDAO, CupboardDAO, CupboardFileDAO, UserDAO, and UserFileDAO. The BasketController is responsibile for managing the Basket functionality within the application. It processes requests related to adding, removing, and viewing items in the basket, enabling Helpers to manage needs effectively. The CupboardController handles operations related to the Cupboard class. It manages user requests to interact with the cupboard, such as viewing, adding, or removing needs. The UserController is responsible for managing user authentication and role assignment. It handles requests related to logging in users and assigning roles to users based on their credentials. The Need class represents items that need to be managed within the system. It includes attributes such as id, name, quantity, and cost and provides getter and setter methods for accessing and modifying these attributes. The User class represents a user of the application, with attributes like username and role. The DAO classes are responsible for storing, retrieving, updating, and deleting of their corresponding data. The FileDAO classes are responsible for the persistence part of the application using a file system.
 
+<<<<<<< HEAD
+=======
 > As for sprint 3, the main classes added into the program are LeaderboardController, LeaderboardDAO, LeaderboardFileDAO, Question, QnADAO, QnAFileDAO, and QnAController. The LeaderboardController is responsible for managing the Leaderboard functionality within the application. It processes the request to obtain the top contributors, which are the helpers that purchase the most Needs, allowing the top contributors to be displayed in the frontend Leaderboard page. The QnAController handles operations related to the Question class. It manages Helper requests to post questions to the Q&A page, and manages Admin requests to answer questions posted by helpers along with deleting them. The Question class represents questions that are asked by the Helper along with answers from Admins to them, which is represented by attributes called question and answer. The QnADAO and QnAFileDAO classes are responsible for the persistence aspect of the application system related to questions and answers, where all the methods required to post and answer questions are implemented. The LeaderboardDAO and LeaderboardFileDAO classes are responsible for the persistence aspect of the application system related to the leaderboard, where all the methods for obtaining the top contributors are implemented.
 
+>>>>>>> b2144198b570d87df823fc2c5662daa74ff81318
 > _At appropriate places as part of this narrative provide **one** or more updated and **properly labeled**
 > static models (UML class diagrams) with some details such as associations (connections) between classes, and critical attributes and methods. (**Be sure** to revisit the Static **UML Review Sheet** to ensure your class diagrams are using correct format and syntax.)_
 

@@ -20,6 +20,11 @@ import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 
+/**
+ * Test the User Controller class
+ * 
+ * @author Team 9
+ */
 @Tag("Controller-tier")
 public class UserControllerTest {
     private UserController userController;

@@ -24,6 +24,11 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.ufund.api.ufundapi.model.Need;
 import com.ufund.api.ufundapi.model.UserLogin;
 
+/**
+ * Test the Basket File DAO class
+ * 
+ * @author Team 9
+ */
 @Tag("Persistence-tier")
 public class BasketFileDAOTest {
     private BasketFileDAO basketFileDAO;
