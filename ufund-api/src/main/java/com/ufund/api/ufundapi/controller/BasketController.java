@@ -121,6 +121,15 @@ import com.ufund.api.ufundapi.model.Need;
           }
       }
 
+      /**
+      * Deletes all {@linkplain Need need}
+      * 
+      * @param username The username of the user whose basket needs to be emptied
+      * 
+      * @return ResponseEntity HTTP status of OK if deleted<br>
+      * ResponseEntity with HTTP status of NOT_FOUND if not found<br>
+      * ResponseEntity with HTTP status of INTERNAL_SERVER_ERROR otherwise
+      */
       @DeleteMapping("/{username}/deleteAll")
       public ResponseEntity<Need[]> deleteAllNeeds(@PathVariable String username) {
           LOG.info("DELETE /basket/" + username + "/deleteAll");
