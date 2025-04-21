@@ -48,7 +48,7 @@ public class LeaderboardFileDAO implements LeaderboardDAO{
      * 
      * @throws IOException when file cannot be accessed or read from
      */
-    public void load() throws IOException {
+    private void load() throws IOException {
         File file = new File(filename);
         if (file.exists()) {
             cache = objectMapper.readValue(file, new TypeReference<TreeMap<String, UserLogin>>() {});
@@ -94,7 +94,7 @@ public class LeaderboardFileDAO implements LeaderboardDAO{
      * @param n The number of UserLogins
      * 
      */
-    public static void bubbleSort(UserLogin[] arr, int n){
+    private static void bubbleSort(UserLogin[] arr, int n){
         int i, j;
         UserLogin temp;
         boolean swapped;

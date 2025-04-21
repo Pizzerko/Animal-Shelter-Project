@@ -56,6 +56,7 @@ public class UserFileDAOTest {
         assertEquals("hello", user.getPassword());
     }
 
+    @Test
     public void testLogInCorrectPass() throws IOException {
         userFileDAO.createUser("benson", "hello");
         UserLogin user1 = userFileDAO.logIn("benson", "hello");
@@ -72,6 +73,7 @@ public class UserFileDAOTest {
         assertNull(user);
     }
 
+    @Test
     public void testLogInFail2() throws IOException {
         userFileDAO.createUser("benson", "hello");
         UserLogin user1 = userFileDAO.logIn("benson", "wrongpassword");

@@ -320,4 +320,31 @@ public class CupboardFileDAOTest {
                         () -> new CupboardFileDAO("doesnt_matter.txt",mockObjectMapper),
                         "IOException not thrown");
     }
+
+    @Test
+    public void testCheckout() {
+        // Setup
+        Need need = new Need(99, "Toilet Paper", 100, 10.00);
+        cupboardFileDAO.cupboard.put(99, need);
+
+        // Invoke
+        Need result = assertDoesNotThrow(() -> cupboardFileDAO.checkoutNeed(need),
+                            "Unexpected exception thrown");
+
+        // Analyze
+        assertNotNull(result);
+    }
+
+    @Test
+    public void testCheckoutNotFound() {
+        // Setup
+        Need need = new Need(98, "Toilet Paper", 100, 10.00);
+
+        // Invoke
+        Need result = assertDoesNotThrow(() -> cupboardFileDAO.checkoutNeed(need),
+                            "Unexpected exception thrown");
+
+        // Analyze
+        assertNull(result);
+    }
 }

@@ -78,4 +78,10 @@ public class UserControllerTest {
         assertEquals(HttpStatus.INTERNAL_SERVER_ERROR, response.getStatusCode());
         verify(mockUserDAO, times(1)).logout();
     }
+
+    @Test
+    public void testContribution() {
+        ResponseEntity<UserLogin> response = userController.Contribution(100);
+        assertEquals(HttpStatus.OK, response.getStatusCode()); 
+    }
 }

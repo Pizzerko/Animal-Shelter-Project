@@ -3,6 +3,7 @@ package com.ufund.api.ufundapi.persistence;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
@@ -140,6 +141,19 @@ public class BasketFileDAOTest {
     }
 
     @Test
+    public void testDeleteNeed4() {
+        boolean result = assertDoesNotThrow(() -> basketFileDAO.deleteNeed("admin", 100), "Unexpected exception thrown");
+        assertEquals(result, false);
+        assertEquals(basketFileDAO.getNeeds("admin").length, 1);
+    }
+
+    @Test
+    public void testDeleteAllNeeds() throws IOException {
+        basketFileDAO.deleteAllNeeds("admin");
+        assertEquals(basketFileDAO.getNeeds("admin").length, 0);
+    }
+
+    @Test
     public void testGetNeeds1() {
         Need[] basket = basketFileDAO.getNeeds("admin");
         assertEquals(basket.length, 1);
@@ -204,7 +218,7 @@ public class BasketFileDAOTest {
     }
 
     @Test
-    public void testAddNeed3() {
+    public void testAddNeed3() throws IOException {
         // Setup
         Need need = new Need(102, "Pens", 1000, 0.50);
 
@@ -214,6 +228,9 @@ public class BasketFileDAOTest {
 
         // Analyze
         assertNotNull(result);
+
+        basketFileDAO.addNeed(user.getUsername(), need.getId(), 5);
+        basketFileDAO.addNeed(user.getUsername(), need.getId(), 5);
 
         boolean actual = false;
         Need[] needs = basketFileDAO.getNeeds(user.getUsername());
