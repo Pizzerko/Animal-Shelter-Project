@@ -3,11 +3,6 @@ geometry: margin=1in
 ---
 # PROJECT Design Documentation
 
-> _The following template provides the headings for your Design
-> Documentation.  As you edit each section make sure you remove these
-> commentary 'blockquotes'; the lines that start with a > character
-> and appear in the generated PDF in italics but do so only **after** all team members agree that the requirements for that section and current Sprint have been met. **Do not** delete future Sprint expectations._
-
 ## Team Information
 
 * Team name: TEAMNAME
@@ -24,17 +19,14 @@ geometry: margin=1in
 
 ### Purpose
 
-> _**[Sprint 2 & 4]** Provide a very brief statement about the project and the most important user group and user goals._
-
-Sprint 2: Our project will be focused on helping animals at an Animal Shelter, where Needs required by the shelter are displayed for Helpers so that they can hopefully be purchased. The most important user groups are the Admin and Helpers. Goals for the Admin would be to create, add, delete, update, and view the Needs in the Cupboard. Along with that, they would answer any questions on the Q&A Forum posted by any Helpers. Goals for the Helper would be the ability to view and search for Needs, posts questions on the Q&A Forum, add and remove Needs from the basket, and ultimately checkout the Needs from their basket.
+Sprint 2 & 4: Our project will be focused on helping animals at an Animal Shelter, where needs required by the shelter are displayed for helpers so that they can hopefully be purchased. The most important user groups are the admin and helpers. Goals for the admin would be to create, add, delete, update, and view the needs in the cupboard. Along with that, they would answer any questions on the Q&A forum posted by any helpers. Goals for the helpers would be the ability to view and search for needs, posts questions on the Q&A forum, add/remove needs from their basket, and ultimately checkout the needs from their basket.
 
 ### Glossary and Acronyms
-
-> _**[Sprint 2 & 4]** Provide a table of terms and acronyms._
 
 | Term | Definition  |
 | ---- | ----------- |
 | SPA  | Single Page |
+| Q&A  | Questions and Answers |
 
 ## Requirements
 
@@ -42,8 +34,9 @@ Sprint 2: Our project will be focused on helping animals at an Animal Shelter, w
 
 ### Definition of MVP
 
-> _**[Sprint 2 & 4]** Provide a simple description of the Minimum Viable Product._
-> Our Minimum Viable Product for Sprint 2 is basically the foundation of system. It implements the essentials features we need to start the program which includes basic user interactions and functions. To start off, we build a login page that allows users to login with their credentials. From this, the system determines if the account is linked to a helper or admin role. Based on the role, the user will have permission to different functions and responsibilities. In addition, we created a basket feature that allows helpers to add or remove needs for efficient access to important needs. Lastly, the angular part of the program allows us to create a user web interface, providing a smooth experience for users. The website will include all the features and overall will make the application easier to use.
+Our Minimum Viable Product for Sprint 2 is basically the foundation of system. It implements the essentials features we need to start the program which includes basic user interactions and functions. To start off, we build a login page that allows users to login with their credentials. From this, the system determines if the account is linked to a helper or admin role. Based on the role, the user will have permission to different functions and responsibilities. In addition, we created a basket feature that allows helpers to add or remove needs for efficient access to important needs. Lastly, the angular part of the program allows us to create a user web interface, providing a smooth experience for users. The website will include all the features and overall will make the application easier to use.
+
+Sprint 4: Our Minimum Viable Product generally revolves around two key "groups" with a login and persistence to keep everything updated. Our first "group" (which is only one account) is the admin, who's job is to manage the cupboard, update its inventory, and respond to messages on the Q&A forum. The second "group" consists of helpers, whose goal is to shop for needs that our shelter has and fund them by checking their basket out. The helpers can also ask questions of the admin in the forum. All of this functionality is underneath our webpage and UI, which allows the user to easily perform all of these functions in an easy-to-understand way.
 
 ### MVP Features
 
@@ -69,7 +62,7 @@ Sprint 2: Our project will be focused on helping animals at an Animal Shelter, w
 
 ### Enhancements
 
-Top Contributor Leaderboard: Our first 10% feautre is a leaderboard tab on our website. This leaderboard displays the account usernames and contribution amounts of the helper accounts that have donated the most to the organization. This feautre is designed to help promote donating to the organization, as then your username will go up on the leaderboard for all other users to see.
+Top Contributor Leaderboard: Our first 10% feature is a leaderboard tab on our website. This leaderboard displays the account usernames and contribution amounts of the helper accounts that have donated the most to the organization. This feature is designed to help promote donating to the organization, as then your username will go up on the leaderboard for all other users to see.
 
 Questions and Answers Forum: Our second 10% feature is a Q&A tab on our website. This Q&A is a form of communication between the admin and the helper accounts to answer any questions. The helper accounts are allowed to post a new question, delete a question that they wrote previously, and view a list of all other questions. As an admin, you can view a list of the questions, answer a question and post that response, or delete an answer to a question they had previously answered.
 
@@ -79,7 +72,7 @@ Questions and Answers Forum: Our second 10% feature is a Q&A tab on our website.
 
 ![Domain Model](image/DesignDoc/domain-model.png)
 
-> Sprint 2 Domain Analysis: The application includes admin, helper, login, cupboard, need, and basket as part of the domain. The program initially starts at the login stage where users enter in credentials and are given the role as admin or helper. Admin have more control over the system and manages the cupboard by adding or removing any items they see fit. Helpers are the ones that directly interact with the needs. They can view all the needs or search for a specific one while also being able to add or remove needs in the basket. The cupboard is the inventory of all the needs while basket only stores a few temperory needs that more currently being prioritized over others.
+Sprint 2 Domain Analysis: The application includes admin, helper, login, cupboard, need, and basket as part of the domain. The program initially starts at the login stage where users enter in credentials and are given the role as admin or helper. Admin have more control over the system and manages the cupboard by adding or removing any items they see fit. Helpers are the ones that directly interact with the needs. They can view all the needs or search for a specific one while also being able to add or remove needs in the basket. The cupboard is the inventory of all the needs while basket only stores a few temperory needs that more currently being prioritized over others.
 
 Sprint 4 Domain Analysis: The final application includes admin, helpers, login, cupboard, needs, baskets, checkout, persistence, leaderboard, and Q&A in its domain. The program initally starts at the login stage where users enter their account information to access their account. Admin have control over the cupboard, which stores all of the needs. They can add, update, and remove needs as they see fit. Helpers are able to view needs, add/remove them from their basket, and checkout. The checkout process updates the quantity of each need in the cupboard, updates the total contributions of the user (for the leaderboard), and then empties their cart. All users are able to view the leaderboard and the Q&A forum. Admin are able to answer questions from the forum, and helpers are able to post new questions for the admin. Finally, the persistence makes sure that the cupboard, baskets, user data, and Q&A forum are all saved properly.
 
@@ -181,13 +174,13 @@ While the view tier is not implemented yet, the class is also mainly responsible
 The Model Tier consists of classes that define the program's core data structures and logic. They act as the foundation of the application's data handling. The Need class represents an essential item that is required with attributes: id, name, quantity, and cost.
 They provide getter and setter methods for modifying and retrieving need-related data. The cupboard class represents a storage unit that holds various Need items. Additionally, the CupboardDao and CupboardFileDAO classes facilitate the abstraction and implementation of the methods for the basic functions required for Sprint 1.
 
-> _**[Sprint 2, 3 & 4]** Provide a summary of this tier of your architecture. This
-> section will follow the same instructions that are given for the View
-> Tier above._
 > As of sprint 2, the main classes included in the program are BasketController, CupboardController, UserController, Need, User, BasketDAO, BasketFileDAO, CupboardDAO, CupboardFileDAO, UserDAO, and UserFileDAO. The BasketController is responsibile for managing the Basket functionality within the application. It processes requests related to adding, removing, and viewing items in the basket, enabling Helpers to manage needs effectively. The CupboardController handles operations related to the Cupboard class. It manages user requests to interact with the cupboard, such as viewing, adding, or removing needs. The UserController is responsible for managing user authentication and role assignment. It handles requests related to logging in users and assigning roles to users based on their credentials. The Need class represents items that need to be managed within the system. It includes attributes such as id, name, quantity, and cost and provides getter and setter methods for accessing and modifying these attributes. The User class represents a user of the application, with attributes like username and role. The DAO classes are responsible for storing, retrieving, updating, and deleting of their corresponding data. The FileDAO classes are responsible for the persistence part of the application using a file system.
->
+
+<<<<<<< HEAD
+=======
 > As for sprint 3, the main classes added into the program are LeaderboardController, LeaderboardDAO, LeaderboardFileDAO, Question, QnADAO, QnAFileDAO, and QnAController. The LeaderboardController is responsible for managing the Leaderboard functionality within the application. It processes the request to obtain the top contributors, which are the helpers that purchase the most Needs, allowing the top contributors to be displayed in the frontend Leaderboard page. The QnAController handles operations related to the Question class. It manages Helper requests to post questions to the Q&A page, and manages Admin requests to answer questions posted by helpers along with deleting them. The Question class represents questions that are asked by the Helper along with answers from Admins to them, which is represented by attributes called question and answer. The QnADAO and QnAFileDAO classes are responsible for the persistence aspect of the application system related to questions and answers, where all the methods required to post and answer questions are implemented. The LeaderboardDAO and LeaderboardFileDAO classes are responsible for the persistence aspect of the application system related to the leaderboard, where all the methods for obtaining the top contributors are implemented.
 
+>>>>>>> b2144198b570d87df823fc2c5662daa74ff81318
 > _At appropriate places as part of this narrative provide **one** or more updated and **properly labeled**
 > static models (UML class diagrams) with some details such as associations (connections) between classes, and critical attributes and methods. (**Be sure** to revisit the Static **UML Review Sheet** to ensure your class diagrams are using correct format and syntax.)_
 
@@ -227,12 +220,7 @@ Dependency Inversion: Our group met this principle by utilizing various interfac
 
 ### Acceptance Testing
 
-> _**[Sprint 2 & 4]** Report on the number of user stories that have passed all their
-> acceptance criteria tests, the number that have some acceptance
-> criteria tests failing, and the number of user stories that
-> have not had any testing yet. Highlight the issues found during
-> acceptance testing and if there are any concerns._
-> As of sprint 2, there are currently 3 user stories. One for user, one for helper, and one for admin. User has 2 acceptance criteria tests. Both helper and admin have 6 acceptance criteria tests. All the acceptance criterias have been tested and passed with no issues.
+As of sprint 2, there are currently 3 user stories. One for user, one for helper, and one for admin. User has 2 acceptance criteria tests. Both helper and admin have 6 acceptance criteria tests. All the acceptance criterias have been tested and passed with no issues.
 
 Sprint 4: All user stories have passed all acceptance criteria tests, except there is an issue with the leaderboard testing. However, leaderboard does work as intended in the build.
 
@@ -254,8 +242,6 @@ Sprint 3:
 ![Sprint 3 Unit Testing Pg. 2](image/DesignDoc/sprint-3-test-results-pg2.png)
 
 ## Ongoing Rationale
-
-> _**[Sprint 1, 2, 3 & 4]** Throughout the project, provide a time stamp **(yyyy/mm/dd): Sprint # and description** of any _**mayor**_ team decisions or design milestones/changes and corresponding justification._
 
 - (2025/02/13): Sprint 1 Created the Cupboard branch, where we created the controller, mode, and persistence files for Cupboard
 - (2025/02/14): Sprint 1 Created the Need.java file and implemented its methods
