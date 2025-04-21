@@ -138,7 +138,7 @@ Finally, upon logging out, the user is taken back to the login page.
 > responsibilities.  This should be a narrative description, i.e. it has
 > a flow or "story line" that the reader can follow._
 
-The View Tier UI of our project is the angular portion in the frontend. With a combination of typescript, HTML, and CSS, we were able to portray the design of our website and call necessary information from our backend through HTTP requests. We have various components showing different parts/features of our application with the necessary security to ensure that helpers only have access to helper related pages, and admin only has access to admin related pages.
+The View Tier UI of our project is the angular portion in the frontend. With a combination of typescript, HTML, and CSS, we were able to portray the design of our website and call necessary information from our backend through HTTP requests. We have various components showing different parts/features of our application with the necessary security to ensure that helpers only have access to helper related pages, and admin only has access to admin related pages. Some components we have are the leaderboard, dashboard, and login component. These components are specific to a feature and allows for eeasy readability and organization.
 
 > _**[Sprint 4]** You must  provide at least **2 sequence diagrams** as is relevant to a particular aspects
 > of the design that you are describing.  (**For example**, in a shopping experience application you might create a
@@ -166,7 +166,7 @@ While the view tier is not implemented yet, the class is also mainly responsible
 > section will follow the same instructions that are given for the View
 > Tier above._
 
-
+This tier acts as the middleground between our View tier and model tier. There are several controller classes that allow the frontend to access methods and backend logic from the multitude of DAO files. To do this, the controller classes receive HTTP calls that the frontend calls, handles them by calling the backend, and provides an according response back to the frontend. 
 
 > _At appropriate places as part of this narrative provide **one** or more updated and **properly labeled**
 > static models (UML class diagrams) with some details such as associations (connections) between classes, and critical attributes and methods. (**Be sure** to revisit the Static **UML Review Sheet** to ensure your class diagrams are using correct format and syntax.)_
@@ -213,7 +213,8 @@ Dependency Inversion: Our group met this principle by utilizing various interfac
 > Include any relevant screenshot(s) with each area._
 
 Three areas that have been flagged by the Static Code Analysis Tool was the: mockito tests, unnecessary imports, variable renaming, and redundant code conditions.
-Mockito tests and unnecessary imports were already fixed by this point, so there are only photos for variable renaming and redundant code conditions.
+Mockito tests and unnecessary imports were already fixed by this point, so there are only photos for variable renaming and redundant code conditions. 
+Based on the static code analysis tool, I realized our program had a lot of unnecessary lines of code that needed to be cleaned through and a lot of open visibility. To combat this, I removed many public access modifiers to ensure our tests were in "package-private."
 
 ![Variable Renaming](image\DesignDoc\variable-renaming.png)
 ![Redundant Code Conditions](image\DesignDoc\redundant-code.png)
@@ -240,6 +241,8 @@ Sprint 4: All user stories have passed all acceptance criteria tests, except the
 > achieved from unit testing of the code base. Discuss the team's
 > coverage targets, why you selected those values, and how well your
 > code coverage met your targets._
+
+We test method by method and ensure that we test every condition that a method has. We aimed to achieve at least 85% coverage for every architecture tier since it ensures that MAJORITY of our code is tested and works as planned. Our code coverage reached well above 85% and most reaching past 90%.
 
 > _**[Sprint 2, 3 & 4]** **Include images of your code coverage report.** If there are any anomalies, discuss
 > those._
