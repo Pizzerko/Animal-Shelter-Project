@@ -17,6 +17,11 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.*;
 
+/**
+ * Test the Leaderboard File DAO class
+ * 
+ * @author Team 9
+ */
 @Tag("Persistence-tier")
 public class LeaderboardFileDAOTest {
     private LeaderboardFileDAO leaderboardFileDAO;

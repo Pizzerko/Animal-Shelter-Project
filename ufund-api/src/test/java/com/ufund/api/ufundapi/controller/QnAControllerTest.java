@@ -14,6 +14,11 @@ import java.io.IOException;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
+/**
+ * Test the QnA Controller class
+ * 
+ * @author Team 9
+ */
 @Tag("Controller-tier")
 public class QnAControllerTest {
 

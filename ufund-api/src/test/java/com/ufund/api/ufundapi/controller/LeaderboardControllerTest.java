@@ -13,6 +13,11 @@ import java.io.IOException;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
+/**
+ * Test the Leaderboard Controller class
+ * 
+ * @author Team 9
+ */
 @Tag("Controller-tier")
 public class LeaderboardControllerTest {
     private LeaderboardController leaderboardController;

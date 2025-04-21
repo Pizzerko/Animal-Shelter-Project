@@ -6,6 +6,11 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
+/**
+ * The unit test suite for the UserLogin class
+ * 
+ * @author Team 9
+ */
 @Tag("Model-tier")
 public class UserLoginTest {
     UserLogin[] users = new UserLogin[3];

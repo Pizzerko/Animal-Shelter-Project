@@ -19,6 +19,8 @@ import org.junit.jupiter.api.Test;
 
 /**
  * Test the User File DAO class
+ * 
+ * @author Team 9
  */
 @Tag("Persistence-tier")
 public class UserFileDAOTest {

@@ -6,6 +6,11 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
+/**
+ * The unit test suite for the Question class
+ * 
+ * @author Team 9
+ */
 @Tag("Model-tier")
 public class QuestionTest {
     Question[] questions = new Question[3];
