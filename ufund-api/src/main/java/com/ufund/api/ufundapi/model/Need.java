@@ -1,7 +1,5 @@
 package com.ufund.api.ufundapi.model;
 
-import java.io.IOException;
-
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 /**

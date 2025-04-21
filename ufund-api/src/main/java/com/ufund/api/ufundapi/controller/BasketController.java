@@ -57,7 +57,7 @@ import com.ufund.api.ufundapi.model.Need;
       */
      @PutMapping("/{username}/{id}")
      public ResponseEntity<Need> addNeed(@PathVariable String username, @PathVariable int id, @RequestParam int num) {
-        LOG.info("PUT /basket/ " + username + "/" + id);
+        String.format("PUT /basket/%s/%d", username, id);
 
          try {
              if(basketDao.addNeed(username, id, num)) {
@@ -84,7 +84,7 @@ import com.ufund.api.ufundapi.model.Need;
       */
      @DeleteMapping("/{username}/{id}")
      public ResponseEntity<Need> deleteNeed(@PathVariable String username, @PathVariable int id) {
-        LOG.info("DELETE /basket/" + username + "/" + id);
+        LOG.info(String.format("DELETE /basket/%s/%d", username, id));
  
          try {
              if(basketDao.deleteNeed(username, id)) {
@@ -132,7 +132,7 @@ import com.ufund.api.ufundapi.model.Need;
       */
       @DeleteMapping("/{username}/deleteAll")
       public ResponseEntity<Need[]> deleteAllNeeds(@PathVariable String username) {
-          LOG.info("DELETE /basket/" + username + "/deleteAll");
+        LOG.info(String.format("DELETE /basket/%s/deleteAll", username));
           try {
               basketDao.deleteAllNeeds(username);
               return new ResponseEntity<>(HttpStatus.OK);

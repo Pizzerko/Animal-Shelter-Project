@@ -12,18 +12,18 @@ import org.junit.jupiter.api.Test;
  * @author Team 9
  */
 @Tag("Model-tier")
-public class QuestionTest {
+class QuestionTest {
     Question[] questions = new Question[3];
     
     @BeforeEach
-    public void setUp() {
+    void setUp() {
         questions[0] = new Question(1, "Test Question 1?", "User1");
         questions[1] = new Question(2, "Test Question 2?", "User2");
         questions[2] = new Question(3, "Test Question 3?", "User3");
     }
 
     @Test
-    public void testCtor() {
+    void testCtor() {
         int expected_id1 = 1;
         String expected_question1 = "Test Question 1?";
         String expected_postedBy1 = "User1";
@@ -47,7 +47,7 @@ public class QuestionTest {
     }
 
     @Test
-    public void testGetID() {
+    void testGetID() {
         int id1 = questions[0].getId();
         assertEquals(id1, 1);
 
@@ -59,7 +59,7 @@ public class QuestionTest {
     }
 
     @Test
-    public void testGetQuestion() {
+    void testGetQuestion() {
         String question1 = questions[0].getQuestion();
         assertEquals(question1, "Test Question 1?");
 
@@ -71,7 +71,7 @@ public class QuestionTest {
     }
 
     @Test
-    public void testGetPostedBy() {
+    void testGetPostedBy() {
         String postedBy1 = questions[0].getPostedBy();
         assertEquals(postedBy1, "User1");
 
@@ -83,7 +83,7 @@ public class QuestionTest {
     }
 
     @Test
-    public void testGetAnswer() {
+    void testGetAnswer() {
         String answer1 = questions[0].getAnswer();
         assertEquals(answer1, null);
 
@@ -95,7 +95,7 @@ public class QuestionTest {
     }
 
     @Test
-    public void testSetAnswer() {
+    void testSetAnswer() {
         questions[0].setAnswer("Answer 1");
         assertEquals(questions[0].getAnswer(), "Answer 1");
 
@@ -107,7 +107,7 @@ public class QuestionTest {
     }
 
     @Test
-    public void testDeleteAnswer() {
+    void testDeleteAnswer() {
         questions[0].setAnswer("Answer 1");
         questions[0].deleteAnswer();
         assertEquals(questions[0].getAnswer(), null);

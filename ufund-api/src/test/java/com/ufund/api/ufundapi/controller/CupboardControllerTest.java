@@ -22,7 +22,7 @@ import org.springframework.http.ResponseEntity;
  * @author Anthony Jayson (Courtesy of: SWEN Faculty)
  */
 @Tag("Controller-tier")
-public class CupboardControllerTest {
+class CupboardControllerTest {
     private CupboardController cupboardController;
     private CupboardDAO mockCupboardDAO;
 
@@ -31,13 +31,13 @@ public class CupboardControllerTest {
      * a mock Need DAO
      */
     @BeforeEach
-    public void setupCupboardController() {
+    void setupCupboardController() {
         mockCupboardDAO = mock(CupboardDAO.class);
         cupboardController = new CupboardController(mockCupboardDAO);
     }
 
     @Test
-    public void testGetNeed() throws IOException { // getNeed may throw IOException
+    void testGetNeed() throws IOException { // getNeed may throw IOException
         // Setup
         Need[] needArray = new Need[1];
         needArray[0] = new Need(21, "Paper Towels", 100, 10.00);
@@ -55,7 +55,7 @@ public class CupboardControllerTest {
     }
 
     @Test
-    public void testGetNeedNotFound() throws Exception { // createNeed may throw IOException
+    void testGetNeedNotFound() throws Exception { // createNeed may throw IOException
         // Setup
         int needId = 99;
         // When the same id is passed in, our mock Need DAO will return null, simulating
@@ -70,7 +70,7 @@ public class CupboardControllerTest {
     }
 
     @Test
-    public void testGetNeedHandleException() throws Exception { // createNeed may throw IOException
+    void testGetNeedHandleException() throws Exception { // createNeed may throw IOException
         // Setup
         int needId = 99;
         // When getNeed is called on the Mock Need DAO, throw an IOException
@@ -89,7 +89,7 @@ public class CupboardControllerTest {
      ****************************************************************/
 
     @Test
-    public void testCreateNeed() throws IOException { // createNeed may throw IOException
+    void testCreateNeed() throws IOException { // createNeed may throw IOException
         // Setup
         Need need = new Need(21, "Pencil Sharpener", 20, 30.00);
         // when createNeed is called, return true simulating successful
@@ -106,7 +106,7 @@ public class CupboardControllerTest {
     }
 
     @Test
-    public void testCreateNeedFailed() throws IOException { // createNeed may throw IOException
+    void testCreateNeedFailed() throws IOException { // createNeed may throw IOException
         // Setup
         Need need = new Need(21, "Pencil", 1000, 0.50);
         // when createNeed is called, return false simulating failed
@@ -122,7 +122,7 @@ public class CupboardControllerTest {
     }
 
     @Test
-    public void testCreateNeedHandleException() throws IOException { // createNeed may throw IOException
+    void testCreateNeedHandleException() throws IOException { // createNeed may throw IOException
         // Setup
         Need need = new Need(21, "Pencil", 1000, 0.50);
 
@@ -138,7 +138,7 @@ public class CupboardControllerTest {
     }
 
     @Test
-    public void testUpdateNeed() throws IOException { // updateNeed may throw IOException
+    void testUpdateNeed() throws IOException { // updateNeed may throw IOException
         // Setup
         Need need = new Need(21, "Pencil", 1000, 0.50);
         // when updateNeed is called, return true simulating successful
@@ -156,7 +156,7 @@ public class CupboardControllerTest {
     }
 
     @Test
-    public void testUpdateNeedFailed() throws IOException { // updateNeed may throw IOException
+    void testUpdateNeedFailed() throws IOException { // updateNeed may throw IOException
         // Setup
         Need need = new Need(21, "Pencil", 1000, 0.50);
         // when updateNeed is called, return true simulating successful
@@ -171,7 +171,7 @@ public class CupboardControllerTest {
     }
 
     @Test
-    public void testUpdateNeedHandleException() throws IOException { // updateNeed may throw IOException
+    void testUpdateNeedHandleException() throws IOException { // updateNeed may throw IOException
         // Setup
         Need need = new Need(21, "Pencil", 1000, 0.50);
         // When updateNeed is called on the Mock Need DAO, throw an IOException
@@ -185,7 +185,7 @@ public class CupboardControllerTest {
     }
 
     @Test
-    public void testGetNeeds() throws IOException { // getNeeds may throw IOException
+    void testGetNeeds() throws IOException { // getNeeds may throw IOException
         // Setup
         Need[] needs = new Need[2];
         needs[0] = new Need(21, "Pencil", 1000, 0.50);
@@ -202,7 +202,7 @@ public class CupboardControllerTest {
     }
 
     @Test
-    public void testGetNeedsHandleException() throws IOException { // getNeeds may throw IOException
+    void testGetNeedsHandleException() throws IOException { // getNeeds may throw IOException
         // Setup
         // When getNeeds is called on the Mock Cupboard DAO, throw an IOException
         doThrow(new IOException()).when(mockCupboardDAO).getNeeds();
@@ -215,7 +215,7 @@ public class CupboardControllerTest {
     }
 
     @Test
-    public void testSearchNeeds() throws IOException { // findNeeds may throw IOException
+    void testSearchNeeds() throws IOException { // findNeeds may throw IOException
         // Setup
         String searchString = "en";
         Need[] needs = new Need[2];
@@ -234,7 +234,7 @@ public class CupboardControllerTest {
     }
 
     @Test
-    public void testSearchNeedsHandleException() throws IOException { // findNeeds may throw IOException
+    void testSearchNeedsHandleException() throws IOException { // findNeeds may throw IOException
         // Setup
         String searchString = "an";
         // When createNeed is called on the Mock Need DAO, throw an IOException
@@ -248,7 +248,7 @@ public class CupboardControllerTest {
     }
 
     @Test
-    public void testDeleteNeed() throws IOException { // deleteNeed may throw IOException
+    void testDeleteNeed() throws IOException { // deleteNeed may throw IOException
         // Setup
         int needId = 99;
         // when deleteNeed is called return true, simulating successful deletion
@@ -262,7 +262,7 @@ public class CupboardControllerTest {
     }
 
     @Test
-    public void testDeleteNeedNotFound() throws IOException { // deleteNeed may throw IOException
+    void testDeleteNeedNotFound() throws IOException { // deleteNeed may throw IOException
         // Setup
         int needId = 99;
         // when deleteNeed is called return false, simulating failed deletion
@@ -276,7 +276,7 @@ public class CupboardControllerTest {
     }
 
     @Test
-    public void testDeleteNeedHandleException() throws IOException { // deleteNeed may throw IOException
+    void testDeleteNeedHandleException() throws IOException { // deleteNeed may throw IOException
         // Setup
         int needId = 99;
         // When deleteNeed is called on the Mock Need DAO, throw an IOException

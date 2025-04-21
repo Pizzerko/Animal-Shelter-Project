@@ -1,6 +1,5 @@
 package com.ufund.api.ufundapi.model;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 /**
  * Represents a UserLogin entity with attributes for username, password, role, login status, and contribution.

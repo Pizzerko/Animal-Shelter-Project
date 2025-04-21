@@ -26,18 +26,18 @@ import org.springframework.http.ResponseEntity;
  * @author Team 9
  */
 @Tag("Controller-tier")
-public class UserControllerTest {
+class UserControllerTest {
     private UserController userController;
     private UserDAO mockUserDAO;
 
     @BeforeEach
-    public void setupUserController() {
+    void setupUserController() {
         mockUserDAO = mock(UserDAO.class);
         userController = new UserController(mockUserDAO);
     }
 
     @Test
-    public void testLogin1() throws IOException{
+    void testLogin1() throws IOException{
         UserLogin mockUser = new UserLogin("admin", "12345");
         when(mockUserDAO.logIn("admin", "12345")).thenReturn(mockUser);
         ResponseEntity<String> response = userController.Login(mockUser);
@@ -47,7 +47,7 @@ public class UserControllerTest {
     }
 
     @Test
-    public void testLogin2() throws IOException {
+    void testLogin2() throws IOException {
         UserLogin mockUser = new UserLogin("user", "wrongpassword");
         when(mockUserDAO.logIn("user", "wrongpassword")).thenReturn(null);
         ResponseEntity<String> response = userController.Login(mockUser);
@@ -56,7 +56,7 @@ public class UserControllerTest {
     }
 
     @Test
-    public void testLogin3() throws IOException {
+    void testLogin3() throws IOException {
         UserLogin mockUser = new UserLogin("admin", "12345");
         when(mockUserDAO.logIn(anyString(), anyString())).thenThrow(new RuntimeException());
         ResponseEntity<String> response = userController.Login(mockUser);
@@ -65,14 +65,14 @@ public class UserControllerTest {
     }
 
     @Test
-    public void testLogout1() throws IOException {
+    void testLogout1() throws IOException {
         ResponseEntity<UserLogin> response = userController.Logout();
         assertEquals(HttpStatus.OK, response.getStatusCode()); 
         verify(mockUserDAO, times(1)).logout();
     }
 
     @Test
-    public void testLogout2() throws IOException {
+    void testLogout2() throws IOException {
         doThrow(new RuntimeException()).when(mockUserDAO).logout();
         ResponseEntity<UserLogin> response = userController.Logout();
         assertEquals(HttpStatus.INTERNAL_SERVER_ERROR, response.getStatusCode());
@@ -80,7 +80,7 @@ public class UserControllerTest {
     }
 
     @Test
-    public void testContribution() {
+    void testContribution() {
         ResponseEntity<UserLogin> response = userController.Contribution(100);
         assertEquals(HttpStatus.OK, response.getStatusCode()); 
     }

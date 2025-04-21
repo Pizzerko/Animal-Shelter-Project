@@ -5,8 +5,6 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Map;
 import java.util.TreeMap;
-import java.util.logging.Logger;
-
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 import org.springframework.beans.factory.annotation.Value;
@@ -24,7 +22,6 @@ import com.ufund.api.ufundapi.model.Need;
  */
 @Component
 public class CupboardFileDAO implements CupboardDAO {
-    private static final Logger LOG = Logger.getLogger(CupboardFileDAO.class.getName());
     Map<Integer,Need> cupboard;   // Provides a local cache of the need objects
                                 // so that we don't need to read from the file
                                 // each time
@@ -133,7 +130,7 @@ public class CupboardFileDAO implements CupboardDAO {
                 nextId = need.getId();
         }
         // Make the next id one greater than the maximum from the file
-        ++nextId;
+        nextId();
         return true;
     }
 

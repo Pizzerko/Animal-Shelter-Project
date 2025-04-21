@@ -23,7 +23,7 @@ import org.springframework.http.ResponseEntity;
  * @author Boya Li (Courtesy of: SWEN Faculty)
  */
 @Tag("Controller-tier")
-public class BasketControllerTest {
+class BasketControllerTest {
     private BasketController basketController;
     private BasketDAO mockBasketDAO;
     private UserLogin user;
@@ -33,14 +33,14 @@ public class BasketControllerTest {
      * a mock Need DAO
      */
     @BeforeEach
-    public void setupBasketController() {
+    void setupBasketController() {
         mockBasketDAO = mock(BasketDAO.class);
         basketController = new BasketController(mockBasketDAO);
         user = new UserLogin("Jimmy", "hello");
     }
 
     @Test
-    public void testAddNeed() throws IOException { // updateNeed may throw IOException
+    void testAddNeed() throws IOException { // updateNeed may throw IOException
         // Setup
         Need need = new Need(1,"Rice",100,5.0);
 
@@ -55,7 +55,7 @@ public class BasketControllerTest {
     }
 
     @Test
-    public void testAddNeedFailed() throws IOException { // updateNeed may throw IOException
+    void testAddNeedFailed() throws IOException { // updateNeed may throw IOException
         // Setup
         Need need = new Need(500, "Pencil", 1000, 0.50);
         // when updateNeed is called, return true simulating successful
@@ -70,7 +70,7 @@ public class BasketControllerTest {
     }
 
     @Test
-    public void testAddNeedHandleException() throws IOException { // updateNeed may throw IOException
+    void testAddNeedHandleException() throws IOException { // updateNeed may throw IOException
         // Setup
         Need need = new Need(500, "Pencil", 1000, 0.50);
         // When updateNeed is called on the Mock Need DAO, throw an IOException
@@ -84,7 +84,7 @@ public class BasketControllerTest {
     }
 
     @Test
-    public void testGetNeeds() throws IOException { // getNeeds may throw IOException
+    void testGetNeeds() throws IOException { // getNeeds may throw IOException
         // Setup
         Need[] needs = new Need[2];
         needs[0] = new Need(21, "Pencil", 1000, 0.50);
@@ -101,7 +101,7 @@ public class BasketControllerTest {
     }
 
     @Test
-    public void testGetNeedsHandleException() throws IOException { // getNeeds may throw IOException
+    void testGetNeedsHandleException() throws IOException { // getNeeds may throw IOException
         // Setup
         // When getNeeds is called on the Mock Basket DAO, throw an IOException
         doThrow(new IOException()).when(mockBasketDAO).getNeeds(user.getUsername());
@@ -114,7 +114,7 @@ public class BasketControllerTest {
     }
 
     @Test
-    public void testDeleteNeed() throws IOException { // deleteNeed may throw IOException
+    void testDeleteNeed() throws IOException { // deleteNeed may throw IOException
         // Setup
         int needId = 99;
         // when deleteNeed is called return true, simulating successful deletion
@@ -128,7 +128,7 @@ public class BasketControllerTest {
     }
 
     @Test
-    public void testDeleteNeedNotFound() throws IOException { // deleteNeed may throw IOException
+    void testDeleteNeedNotFound() throws IOException { // deleteNeed may throw IOException
         // Setup
         int needId = 99;
         // when deleteNeed is called return false, simulating failed deletion
@@ -142,7 +142,7 @@ public class BasketControllerTest {
     }
 
     @Test
-    public void testDeleteNeedHandleException() throws IOException { // deleteNeed may throw IOException
+    void testDeleteNeedHandleException() throws IOException { // deleteNeed may throw IOException
         // Setup
         int needId = 99;
         // When deleteNeed is called on the Mock Need DAO, throw an IOException

@@ -6,7 +6,6 @@ import java.io.*;
 import java.util.ArrayList;
 import java.util.Map;
 import java.util.TreeMap;
-import java.util.logging.Logger;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
@@ -25,7 +24,6 @@ import org.springframework.stereotype.Component;
  */
 @Component
 public class QnAFileDAO implements QnADAO {
-    private static final Logger LOG = Logger.getLogger(QnAFileDAO.class.getName());
     private Map<Integer, Question> questions;
     private ObjectMapper objectMapper;
     private static int nextId;
@@ -171,7 +169,7 @@ public class QnAFileDAO implements QnADAO {
                 nextId = question.getId();
             }
         }
-        ++nextId;
+        nextId();
         return true;
     }
 

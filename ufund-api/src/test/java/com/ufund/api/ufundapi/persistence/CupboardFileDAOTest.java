@@ -53,7 +53,7 @@ public class CupboardFileDAOTest {
     }
 
     @Test
-    public void testGetNeeds1() {
+    void testGetNeeds1() {
         // Invoke
         Need[] cupboard = cupboardFileDAO.getNeeds();
 
@@ -64,7 +64,7 @@ public class CupboardFileDAOTest {
     }
 
     @Test
-    public void testFindNeeds1() {
+    void testFindNeeds1() {
         // Invoke
         Need[] cupboard = cupboardFileDAO.findNeeds("la");
 
@@ -73,8 +73,8 @@ public class CupboardFileDAOTest {
         assertEquals(cupboard[0],testNeeds[1]);
         assertEquals(cupboard[1],testNeeds[2]);
     }
-
-    public void testFindNeeds2() {
+    @Test
+    void testFindNeeds2() {
         // Invoke
         Need[] cupboard = cupboardFileDAO.findNeeds("bh");
 
@@ -82,17 +82,18 @@ public class CupboardFileDAOTest {
         assertEquals(cupboard.length,0);
     }
 
-    public void testFindNeeds3() {
+    @Test
+    void testFindNeeds3() {
         // Invoke
         Need[] cupboard = cupboardFileDAO.findNeeds("oi");
 
         // Analyze
-        assertEquals(cupboard.length,2);
+        assertEquals(1,cupboard.length);
         assertEquals(cupboard[0],testNeeds[0]);
     }
 
     @Test
-    public void testGetNeed1() {
+    void testGetNeed1() {
         // Invoke
         Need need = cupboardFileDAO.getNeed(99);
 
@@ -101,7 +102,7 @@ public class CupboardFileDAOTest {
     }
 
     @Test
-    public void testDeleteNeed1() {
+    void testDeleteNeed1() {
         // Invoke
         boolean result = assertDoesNotThrow(() -> cupboardFileDAO.deleteNeed(99),
                             "Unexpected exception thrown");
@@ -114,11 +115,13 @@ public class CupboardFileDAOTest {
         // we can access it directly
         assertEquals(cupboardFileDAO.cupboard.size(),testNeeds.length-1);
     }
-    public void testDeleteNeed2() {
+
+    @Test
+    void testDeleteNeed2() throws IOException {
         // Invoke
         boolean result = assertDoesNotThrow(() -> cupboardFileDAO.deleteNeed(100),
                             "Unexpected exception thrown");
-
+        cupboardFileDAO.deleteNeed(99);
         // Analzye
         assertEquals(result,true);
         // We check the internal tree map size against the length
@@ -127,11 +130,14 @@ public class CupboardFileDAOTest {
         // we can access it directly
         assertEquals(cupboardFileDAO.cupboard.size(),testNeeds.length-2);
     }
-    public void testDeleteNeed3() {
+
+    @Test
+    void testDeleteNeed3() throws IOException {
         // Invoke
         boolean result = assertDoesNotThrow(() -> cupboardFileDAO.deleteNeed(101),
                             "Unexpected exception thrown");
-
+        cupboardFileDAO.deleteNeed(99);
+        cupboardFileDAO.deleteNeed(100);
         // Analzye
         assertEquals(result,true);
         // We check the internal tree map size against the length
@@ -142,7 +148,7 @@ public class CupboardFileDAOTest {
     }
 
     @Test
-    public void testCreateNeed1() {
+    void testCreateNeed1() {
         // Setup
         Need need = new Need(102, "Pencils", 1000, 0.50);
 
@@ -159,7 +165,8 @@ public class CupboardFileDAOTest {
         assertEquals(actual.getCost(),need.getCost());
     }
 
-    public void testCreateNeed2() {
+    @Test
+    void testCreateNeed2() {
         // Setup
         Need need = new Need(103, "Lamps", 1000, 1);
 
@@ -168,32 +175,15 @@ public class CupboardFileDAOTest {
                                 "Unexpected exception thrown");
         // Analyze
         assertNotNull(result);
-        Need actual = cupboardFileDAO.getNeed(need.getId());
-        assertEquals(actual.getId(),need.getId());
-        assertEquals(actual.getName(),need.getName());
-        assertEquals(actual.getQuantity(),need.getQuantity());
-        assertEquals(actual.getCost(),need.getCost());
-    }
-
-    public void testCreateNeed3() {
-        // Setup
-        Need need = new Need(104, "Mics", 1000, 2);
-
-        // Invoke
-        Need result = assertDoesNotThrow(() -> cupboardFileDAO.createNeed(need),
-                                "Unexpected exception thrown");
-
-        // Analyze
-        assertNotNull(result);
-        Need actual = cupboardFileDAO.getNeed(need.getId());
-        assertEquals(actual.getId(),need.getId());
-        assertEquals(actual.getName(),need.getName());
-        assertEquals(actual.getQuantity(),need.getQuantity());
-        assertEquals(actual.getCost(),need.getCost());
+        Need actual = cupboardFileDAO.getNeed(need.getId() - 1);
+        assertEquals(need.getId() - 1,actual.getId());
+        assertEquals(need.getName(),actual.getName());
+        assertEquals(need.getQuantity(),actual.getQuantity());
+        assertEquals(need.getCost(),actual.getCost());
     }
 
     @Test
-    public void testGetNeeds3() {
+    void testGetNeeds3() {
         // Invoke
         Need[] cupboard = cupboardFileDAO.getNeeds();
 
@@ -204,7 +194,7 @@ public class CupboardFileDAOTest {
     }
 
     @Test
-    public void testGetNeed3() {
+    void testGetNeed3() {
         // Invoke
         Need need = cupboardFileDAO.getNeed(102);
 
@@ -213,7 +203,7 @@ public class CupboardFileDAOTest {
     }
 
     @Test
-    public void testUpdateNeed1() {
+    void testUpdateNeed1() {
         // Setup
         Need need = new Need(99, "Pens", 1000, 0.75);
 
@@ -227,36 +217,24 @@ public class CupboardFileDAOTest {
         assertEquals(actual,need);
     }
 
-    public void testUpdateNeed2() {
+    @Test
+    void testUpdateNeed2() throws IOException {
         // Setup
         Need need = new Need(103, "Lights", 1000, 0.75);
-
+        cupboardFileDAO.createNeed(need);
+        Need need1 = new Need(102, "Lights", 500, 1); // Index increases by 1
         // Invoke
-        Need result = assertDoesNotThrow(() -> cupboardFileDAO.updateNeed(need),
+        Need result = assertDoesNotThrow(() -> cupboardFileDAO.updateNeed(need1),
                                 "Unexpected exception thrown");
 
         // Analyze
         assertNotNull(result);
-        Need actual = cupboardFileDAO.getNeed(need.getId());
-        assertEquals(actual,need);
-    }
-
-    public void testUpdateNeed3() {
-        // Setup
-        Need need = new Need(102, "Pens", 1000, 0.50);
-
-        // Invoke
-        Need result = assertDoesNotThrow(() -> cupboardFileDAO.updateNeed(need),
-                                "Unexpected exception thrown");
-
-        // Analyze
-        assertNotNull(result);
-        Need actual = cupboardFileDAO.getNeed(need.getId());
-        assertEquals(actual,need);
+        Need actual = cupboardFileDAO.getNeed(need1.getId());
+        assertEquals(need1, actual);
     }
 
     @Test
-    public void testSaveException() throws IOException{
+    void testSaveException() throws IOException{
         doThrow(new IOException())
             .when(mockObjectMapper)
                 .writeValue(any(File.class),any(Need[].class));
@@ -269,7 +247,7 @@ public class CupboardFileDAOTest {
     }
 
     @Test
-    public void testGetNeedNotFound() {
+    void testGetNeedNotFound() {
         // Invoke
         Need need = cupboardFileDAO.getNeed(98);
 
@@ -278,7 +256,7 @@ public class CupboardFileDAOTest {
     }
 
     @Test
-    public void testDeleteNeedNotFound() {
+    void testDeleteNeedNotFound() {
         // Invoke
         boolean result = assertDoesNotThrow(() -> cupboardFileDAO.deleteNeed(98),
                                                 "Unexpected exception thrown");
@@ -289,7 +267,7 @@ public class CupboardFileDAOTest {
     }
 
     @Test
-    public void testUpdateNeedNotFound() {
+    void testUpdateNeedNotFound() {
         // Setup
         Need need = new Need(98, "Steak", 50, 15.00);
 
@@ -302,7 +280,7 @@ public class CupboardFileDAOTest {
     }
 
     @Test
-    public void testConstructorException() throws IOException {
+    void testConstructorException() throws IOException {
         // Setup
         ObjectMapper mockObjectMapper = mock(ObjectMapper.class);
         // We want to simulate with a Mock Object Mapper that an
@@ -322,7 +300,7 @@ public class CupboardFileDAOTest {
     }
 
     @Test
-    public void testCheckout() {
+    void testCheckout() {
         // Setup
         Need need = new Need(99, "Toilet Paper", 100, 10.00);
         cupboardFileDAO.cupboard.put(99, need);
@@ -336,7 +314,7 @@ public class CupboardFileDAOTest {
     }
 
     @Test
-    public void testCheckoutNotFound() {
+    void testCheckoutNotFound() {
         // Setup
         Need need = new Need(98, "Toilet Paper", 100, 10.00);
 

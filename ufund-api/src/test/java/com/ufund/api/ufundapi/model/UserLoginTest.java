@@ -12,18 +12,18 @@ import org.junit.jupiter.api.Test;
  * @author Team 9
  */
 @Tag("Model-tier")
-public class UserLoginTest {
+class UserLoginTest {
     UserLogin[] users = new UserLogin[3];
     
     @BeforeEach
-    public void setUp() {
+    void setUp() {
         users[0] = new UserLogin("admin", "12345");
         users[1] = new UserLogin("benson", "hello");
         users[2] = new UserLogin("jimmy", "lol");
     }
 
     @Test
-    public void testCtor() {
+    void testCtor() {
         String expected_username1 = "admin";
         String expected_password1 = "12345";
         String expected_role1 = "admin";
@@ -56,7 +56,7 @@ public class UserLoginTest {
     }
 
     @Test
-    public void testGetRole() {
+    void testGetRole() {
         String role1 = users[0].getRole();
         assertEquals(role1, "admin");
 
@@ -68,7 +68,7 @@ public class UserLoginTest {
     }
 
     @Test
-    public void testGetUsername() {
+    void testGetUsername() {
         String username1 = users[0].getUsername();
         assertEquals(username1, "admin");
 
@@ -80,7 +80,7 @@ public class UserLoginTest {
     }
 
     @Test
-    public void testGetPassword() {
+    void testGetPassword() {
         String password1 = users[0].getPassword();
         assertEquals(password1, "12345");
 
@@ -92,7 +92,7 @@ public class UserLoginTest {
     }
 
     @Test
-    public void testIsLoggedIn() {
+    void testIsLoggedIn() {
         boolean isLoggedIn1 = users[0].isLoggedIn();
         assertEquals(isLoggedIn1, false);
 
@@ -104,7 +104,7 @@ public class UserLoginTest {
     }
 
     @Test
-    public void testSetLoggedIn() {
+    void testSetLoggedIn() {
         Boolean expected_login1 = true;
         Boolean expected_login2 = true;
         Boolean expected_login3 = true;
@@ -119,7 +119,7 @@ public class UserLoginTest {
     }
 
     @Test
-    public void testGetContribution() {
+    void testGetContribution() {
         int expected_contribution1 = 0;
         int expected_contribution2 = 50;
         int expected_contribution3 = 100;
@@ -134,7 +134,7 @@ public class UserLoginTest {
     }
 
     @Test
-    public void testToString() {
+    void testToString() {
         String expected_string1 = String.format(UserLogin.STRING_FORMAT, users[0].getUsername(), users[0].getRole(), users[0].isLoggedIn());
         String expected_string2 = String.format(UserLogin.STRING_FORMAT, users[1].getUsername(), users[1].getRole(), users[1].isLoggedIn());
         String expected_string3 = String.format(UserLogin.STRING_FORMAT, users[2].getUsername(), users[2].getRole(), users[2].isLoggedIn());

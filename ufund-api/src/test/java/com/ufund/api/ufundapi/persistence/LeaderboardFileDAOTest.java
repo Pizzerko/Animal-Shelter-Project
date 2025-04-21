@@ -9,7 +9,6 @@ import org.junit.jupiter.api.Test;
 
 import java.io.File;
 import java.io.IOException;
-import java.util.Map;
 import java.util.TreeMap;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -23,13 +22,13 @@ import static org.mockito.Mockito.*;
  * @author Team 9
  */
 @Tag("Persistence-tier")
-public class LeaderboardFileDAOTest {
+class LeaderboardFileDAOTest {
     private LeaderboardFileDAO leaderboardFileDAO;
     private ObjectMapper mockObjectMapper;
     TreeMap<String, UserLogin> testUsers;
 
     @BeforeEach
-    public void setupLeaderboardFileDAO() throws IOException {
+    void setupLeaderboardFileDAO() throws IOException {
         mockObjectMapper = mock(ObjectMapper.class);
 
         // Initialize test users
@@ -54,7 +53,7 @@ public class LeaderboardFileDAOTest {
     }
 
     @Test
-    public void testGetTopContributors() throws IOException {
+    void testGetTopContributors() throws IOException {
         testUsers = new TreeMap<String, UserLogin>();
         testUsers.put("admin", new UserLogin("admin", "12345"));
         testUsers.put("benson", new UserLogin("benson", "hello"));

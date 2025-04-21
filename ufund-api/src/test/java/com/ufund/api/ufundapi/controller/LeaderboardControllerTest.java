@@ -19,7 +19,7 @@ import static org.mockito.Mockito.*;
  * @author Team 9
  */
 @Tag("Controller-tier")
-public class LeaderboardControllerTest {
+class LeaderboardControllerTest {
     private LeaderboardController leaderboardController;
     private LeaderboardDAO mockLeaderboardDAO;
 
@@ -28,13 +28,13 @@ public class LeaderboardControllerTest {
      * a mock LeaderboardDAO.
      */
     @BeforeEach
-    public void setupLeaderboardController() {
+    void setupLeaderboardController() {
         mockLeaderboardDAO = mock(LeaderboardDAO.class);
         leaderboardController = new LeaderboardController(mockLeaderboardDAO);
     }
 
     @Test
-    public void testGetTopContributors() throws IOException {
+    void testGetTopContributors() throws IOException {
         // Setup
         UserLogin[] topContributors = new UserLogin[3];
         topContributors[0] = new UserLogin("admin", "12345");
@@ -55,7 +55,7 @@ public class LeaderboardControllerTest {
     }
 
     @Test
-    public void testGetTopContributorsHandleException() throws IOException {
+    void testGetTopContributorsHandleException() throws IOException {
         // Setup
         doThrow(new IOException()).when(mockLeaderboardDAO).getTopContributors();
 

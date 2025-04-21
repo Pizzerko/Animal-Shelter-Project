@@ -1,7 +1,6 @@
 package com.ufund.api.ufundapi.persistence;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.ufund.api.ufundapi.model.Need;
 import com.ufund.api.ufundapi.model.Question;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Tag;
@@ -20,13 +19,13 @@ import static org.mockito.Mockito.when;
  * @author Team 9
  */
 @Tag("Persistence-tier")
-public class QnAFileDAOTest {
+class QnAFileDAOTest {
 
     private QnAFileDAO qnaFileDAO;
     private ObjectMapper objectMapper;
 
     @BeforeEach
-    public void setUp() throws IOException {
+    void setUp() throws IOException {
         objectMapper = mock(ObjectMapper.class);
 
         // Create a test file with initial data
@@ -43,7 +42,7 @@ public class QnAFileDAOTest {
     }
 
     @Test
-    public void testPostQuestion() throws IOException {
+    void testPostQuestion() throws IOException {
         Question newQuestion = qnaFileDAO.postQuestion("Question4", "User4");
 
         assertNotNull(newQuestion);
@@ -57,7 +56,7 @@ public class QnAFileDAOTest {
     }
 
     @Test
-    public void testGetAllQuestions() {
+    void testGetAllQuestions() {
         Question[] allQuestions = qnaFileDAO.getAllQuestions(null);
 
         assertEquals(3, allQuestions.length);
@@ -67,7 +66,7 @@ public class QnAFileDAOTest {
     }
 
     @Test
-    public void testFindQuestions() {
+    void testFindQuestions() {
         Question[] foundQuestions = qnaFileDAO.findQuestions("Question1");
 
         assertEquals(1, foundQuestions.length);
@@ -75,7 +74,7 @@ public class QnAFileDAOTest {
     }
 
     @Test
-    public void testGetQuestionById() throws IOException {
+    void testGetQuestionById() throws IOException {
         Question question = qnaFileDAO.getQuestionById(1);
 
         assertNotNull(question);
@@ -87,7 +86,7 @@ public class QnAFileDAOTest {
     }
 
     @Test
-    public void testPostAnswer() throws IOException {
+    void testPostAnswer() throws IOException {
         qnaFileDAO.postAnswer(1, "Answer1");
 
         Question question = qnaFileDAO.getQuestionById(1);
@@ -96,7 +95,7 @@ public class QnAFileDAOTest {
     }
 
     @Test
-    public void testDeleteQuestion() throws IOException {
+    void testDeleteQuestion() throws IOException {
         boolean deleted = qnaFileDAO.deleteQuestion(1);
 
         assertTrue(deleted);
@@ -109,7 +108,7 @@ public class QnAFileDAOTest {
     }
 
     @Test
-    public void testDeleteAnswer() throws IOException {
+    void testDeleteAnswer() throws IOException {
         qnaFileDAO.postAnswer(1, "Answer1");
         boolean deleted = qnaFileDAO.deleteAnswer(1);
 

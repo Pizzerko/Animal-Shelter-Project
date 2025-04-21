@@ -11,9 +11,9 @@ import org.junit.jupiter.api.Test;
  * @author Team 9
  */
 @Tag("Model-tier")
-public class NeedTest {
+class NeedTest {
     @Test
-    public void testCtor() {
+    void testCtor() {
         //First Test Case
         int expected_id1 = 21;
         String expected_name1 = "Paper Towels";
@@ -57,7 +57,7 @@ public class NeedTest {
     }
 
     @Test
-    public void testName() {
+    void testName() {
         //First Test Case
         int id1 = 21;
         String name1 = "Paper Towels";
@@ -101,7 +101,7 @@ public class NeedTest {
     }
 
     @Test
-    public void testCost() {
+    void testCost() {
         //First Test Case
         int id1 = 21;
         String name1 = "Paper Towels";
@@ -145,7 +145,7 @@ public class NeedTest {
     }
 
     @Test
-    public void testQuantity() {
+    void testQuantity() {
        //First Test Case
        int id1 = 21;
        String name1 = "Paper Towels";
@@ -190,7 +190,7 @@ public class NeedTest {
 
 
     @Test
-    public void testToString() {
+    void testToString() {
         //First Test Case
         int id1 = 21;
         String name1 = "Paper Towels";

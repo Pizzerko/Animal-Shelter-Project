@@ -12,7 +12,6 @@ import org.springframework.stereotype.Component;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.ufund.api.ufundapi.model.Need;
-import com.ufund.api.ufundapi.model.UserLogin;
 
 /**
  * Implements the functionality for JSON file-based peristance for the Basket of Needs
@@ -39,11 +38,9 @@ public class BasketFileDAO implements BasketDAO {
      * 
      * @throws IOException when file cannot be accessed or read from
      */
-    @Autowired
     public BasketFileDAO(@Value("${basket.file}") String filename, ObjectMapper objectMapper) throws IOException {
         this.filename = filename;
         this.objectMapper = objectMapper;
-        // this.cupboardFileDAO = cupboardFileDAO;
         load(); 
     }
     
@@ -59,29 +56,6 @@ public class BasketFileDAO implements BasketDAO {
         }
         return basket.values().toArray(new Need[0]);
     }
-
-    /**
-     * Generates an array of {@linkplain Need needs} from the tree map for any
-     * {@linkplain Need needs} that contains the text specified by containsText
-     * <br>
-     * If containsText is null, the array contains all of the {@linkplain Need needs}
-     * in the tree map
-     * 
-     * @return  The array of {@link Need needs}, may be empty
-     
-    private Need[] getNeedsArray(String containsText) {
-        ArrayList<Need> needArrayList = new ArrayList<>();
-
-        for(Need need : basket.values()) {
-            if(containsText == null || need.getName().contains(containsText)) {
-                needArrayList.add(need);
-            }
-        }
-
-        Need[] needArray = new Need[needArrayList.size()];
-        needArrayList.toArray(needArray);
-        return needArray;
-    } */
 
     /**
      * Saves the {@linkplain Need needs} from the map into the file as an array of JSON objects
