@@ -1,7 +1,6 @@
 # Animal Shelter Application
 
-An online U-Fund system built in Java **21** and ___ _replace with other platform requirements_ ___
-  
+An online U-Fund system built in Java **21** 
 ## Team
 
 - Anthony Jayson
